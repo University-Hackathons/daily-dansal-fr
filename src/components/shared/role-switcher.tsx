@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { CheckIcon, ChevronsUpDownIcon, InfoIcon, SlidersHorizontalIcon } from "lucide-react";
+import { CheckIcon, ChevronsUpDownIcon, InfoIcon, LogOutIcon, SlidersHorizontalIcon } from "lucide-react";
+import { toast } from "sonner";
 import { DisplaySettings } from "@/components/shared/display-settings";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
@@ -28,6 +29,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { useT } from "@/lib/i18n/use-t";
+import { useSession } from "@/lib/store/session";
 import {
   DASHBOARD_BY_ROLE,
   ROLE_ICONS,
@@ -57,6 +59,8 @@ export function RoleSwitcher({ role }: { role: Role }) {
   const router = useRouter();
   const { isMobile, setOpenMobile } = useSidebar();
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const signedIn = useSession((s) => s.account !== null);
+  const signOut = useSession((s) => s.signOut);
   const name = t(ROLE_PERSONAS[role].name);
   const roleLabel = t(ROLE_LABELS[role]);
 
@@ -129,6 +133,18 @@ export function RoleSwitcher({ role }: { role: Role }) {
                 <InfoIcon aria-hidden className="size-5" />
                 {t("workspace.backToLanding")}
               </DropdownMenuItem>
+              {signedIn ? (
+                <DropdownMenuItem
+                  onClick={() => {
+                    signOut();
+                    toast.success(t("workspace.signedOut"));
+                    go("/");
+                  }}
+                >
+                  <LogOutIcon aria-hidden className="size-5" />
+                  {t("workspace.signOut")}
+                </DropdownMenuItem>
+              ) : null}
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>

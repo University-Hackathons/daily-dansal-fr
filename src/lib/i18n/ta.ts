@@ -35,6 +35,8 @@ export const ta: PartialDictionary = {
     mainNav: "முதன்மை வழிசெலுத்தல்", // TODO verify
     toggleSidebar: "பக்கப்பட்டியைக் காட்டு/மறை", // TODO verify
     switchRole: "பங்கை மாற்று", // TODO verify
+    signOut: "வெளியேறு", // TODO verify
+    signedOut: "வெளியேறினீர்கள்.", // TODO verify
     viewingAs: "இவராகப் பார்க்கிறீர்கள்", // TODO verify
     displaySettings: "காட்சி அமைப்புகள்", // TODO verify
     displaySettingsDescription:
@@ -114,6 +116,7 @@ export const ta: PartialDictionary = {
       roles: "பங்குகள்", // TODO verify
       designSystem: "வடிவமைப்பு அமைப்பு", // TODO verify
       startDemo: "வழிகாட்டப்பட்ட காட்சியைத் தொடங்கு", // TODO verify
+      signIn: "உள்நுழை", // TODO verify
     },
     hero: {
       eyebrow: "கொழும்பு–மொரட்டுவை · பாதுகாப்பான மீதி உணவு", // TODO verify
@@ -180,5 +183,58 @@ export const ta: PartialDictionary = {
     title: "வழிகாட்டப்பட்ட காட்சி", // TODO verify
     description: "ஒரு நன்கொடையைப் பட்டியலிடுவதிலிருந்து பொருத்தம், சேகரிப்பு மற்றும் தாக்கம் வரை பின்தொடருங்கள். வழிகாட்டப்பட்ட பயணம் பிந்தைய கட்டத்தில் உருவாக்கப்படும்.", // TODO verify
     backHome: "முகப்புப் பக்கத்திற்குத் திரும்பு", // TODO verify
+  },
+  auth: {
+    backHome: "முகப்புக்குத் திரும்பு", // TODO verify
+    demoNotice: "டெமோ மட்டும்: எதுவும் எங்கும் அனுப்பப்படாது, உங்கள் கடவுச்சொல் ஒருபோதும் சேமிக்கப்படாது.", // TODO verify
+    fields: {
+      name: "முழுப் பெயர்", // TODO verify
+      phone: "மொபைல் எண்", // TODO verify
+      phonePlaceholder: "07X XXX XXXX", // TODO verify
+      emailOptional: "மின்னஞ்சல் (விருப்பத்தேர்வு)", // TODO verify
+      password: "கடவுச்சொல்", // TODO verify
+      passwordHint: "குறைந்தது 8 எழுத்துகள்.", // TODO verify
+      showPassword: "கடவுச்சொல்லைக் காட்டு", // TODO verify
+      hidePassword: "கடவுச்சொல்லை மறை", // TODO verify
+      roleSignIn: "இவராக உள்நுழை", // TODO verify
+      roleRegister: "நான் இணைய விரும்புவது", // TODO verify
+    },
+    login: {
+      title: "உள்நுழை", // TODO verify
+      description: "மீண்டும் வருக. உங்கள் பணியிடத்தைத் திறக்க உள்நுழையுங்கள்.", // TODO verify
+      submit: "உள்நுழை", // TODO verify
+      success: "உள்நுழைந்தீர்கள். உங்கள் பணியிடம் திறக்கிறது.", // TODO verify
+      noAccount: "Daily Dansal க்குப் புதியவரா?", // TODO verify
+      switch: "கணக்கை உருவாக்கு", // TODO verify
+    },
+    register: {
+      title: "கணக்கை உருவாக்கு", // TODO verify
+      description: "உணவு வணிகங்கள், தன்னார்வலர்கள் மற்றும் தன்சல் மையங்களுக்கு. உணவு பெற ஒருபோதும் கணக்கு தேவையில்லை.", // TODO verify
+      submit: "கணக்கை உருவாக்கு", // TODO verify
+      success: "கணக்கு உருவாக்கப்பட்டது. உங்கள் பணியிடம் திறக்கிறது.", // TODO verify
+      haveAccount: "ஏற்கனவே கணக்கு உள்ளதா?", // TODO verify
+      switch: "உள்நுழை", // TODO verify
+    },
+    panel: {
+      registerTitle: "Daily Dansal க்குப் புதியவரா?", // TODO verify
+      registerBody: "நன்கொடையாளர், தன்னார்வலர் அல்லது தன்சல் மைய நடத்துநராக இணைந்து பாதுகாப்பான மீதி உணவு இன்றிரவே மக்களைச் சென்றடைய உதவுங்கள்.", // TODO verify
+      loginTitle: "ஏற்கனவே எங்களுடன் உள்ளீர்களா?", // TODO verify
+      loginBody: "நீங்கள் நிறுத்திய இடத்திலிருந்து தொடர உள்நுழையுங்கள்: பட்டியல்கள், பணிகள் அல்லது வரும் உணவு.", // TODO verify
+    },
+    demo: {
+      title: "விரைவு டெமோ அணுகல்", // TODO verify
+      description: "முன்மாதிரியை மதிப்பாய்வு செய்கிறீர்களா? கணக்கு இல்லாமல் எந்தப் பங்கையும் திறக்கவும்.", // TODO verify
+      continueAs: "{role} ஆகத் தொடர்", // TODO verify
+      recipientNote: "உணவு பெறுகிறீர்களா? கணக்கு தேவையில்லை. தன்சல் மையங்கள் யாருக்கும் சேவை செய்கின்றன, புதுப்பிப்புகள் SMS மூலம் வரும்.", // TODO verify
+    },
+    errors: {
+      phoneRequired: "உங்கள் மொபைல் எண்ணை உள்ளிடவும்.", // TODO verify
+      phone: "077 123 4567 போன்ற இலங்கை மொபைல் எண்ணை உள்ளிடவும்.", // TODO verify
+      passwordRequired: "உங்கள் கடவுச்சொல்லை உள்ளிடவும்.", // TODO verify
+      passwordShort: "குறைந்தது 8 எழுத்துகளைப் பயன்படுத்தவும்.", // TODO verify
+      name: "உங்கள் பெயரை உள்ளிடவும்.", // TODO verify
+      email: "சரியான மின்னஞ்சலை உள்ளிடவும், அல்லது காலியாக விடவும்.", // TODO verify
+      role: "ஒரு பங்கைத் தேர்ந்தெடுக்கவும்.", // TODO verify
+    },
   },
 };

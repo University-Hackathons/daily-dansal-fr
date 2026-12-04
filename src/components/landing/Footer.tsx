@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { GUIDED_DEMO_HREF, landingSectionIds } from "@/components/landing/sections";
+import { GUIDED_DEMO_HREF, SIGN_IN_HREF, landingSectionIds } from "@/components/landing/sections";
 import { BrandMark } from "@/components/shared/layout/brand-mark";
 import { useT } from "@/lib/i18n/use-t";
 import { DASHBOARD_BY_ROLE, ROLE_LABELS, ROLES } from "@/lib/navigation";
@@ -55,6 +55,9 @@ export const Footer = () => {
             </Link>
             <Link href={GUIDED_DEMO_HREF} className={linkClass}>
               {t("landing.nav.startDemo")}
+            </Link>
+            <Link href={SIGN_IN_HREF} className={linkClass}>
+              {t("landing.nav.signIn")}
             </Link>
           </nav>
         </div>

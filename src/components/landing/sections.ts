@@ -7,3 +7,6 @@ export const landingSectionIds = {
 
 /** The guided demo walks reviewers through one donation end to end. */
 export const GUIDED_DEMO_HREF = "/test";
+
+/** Demo sign-in / register (frontend only). */
+export const SIGN_IN_HREF = "/auth";

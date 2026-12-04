@@ -6,3 +6,4 @@ export {
   type TextSize,
   type Theme,
 } from "./preferences";
+export { SESSION_STORAGE_KEY, useSession, type DemoAccount, type SessionState } from "./session";

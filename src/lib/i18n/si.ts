@@ -35,6 +35,8 @@ export const si: PartialDictionary = {
     mainNav: "ප්‍රධාන සංචාලනය", // TODO verify
     toggleSidebar: "පැති තීරුව පෙන්වන්න/සඟවන්න", // TODO verify
     switchRole: "භූමිකාව මාරු කරන්න", // TODO verify
+    signOut: "නික්මෙන්න", // TODO verify
+    signedOut: "නික්මුණා.", // TODO verify
     viewingAs: "ලෙස බලමින්", // TODO verify
     displaySettings: "දර්ශන සැකසුම්", // TODO verify
     displaySettingsDescription:
@@ -114,6 +116,7 @@ export const si: PartialDictionary = {
       roles: "භූමිකා", // TODO verify
       designSystem: "නිර්මාණ පද්ධතිය", // TODO verify
       startDemo: "මඟ පෙන්වන ආදර්ශනය අරඹන්න", // TODO verify
+      signIn: "පිවිසෙන්න", // TODO verify
     },
     hero: {
       eyebrow: "කොළඹ–මොරටුව · ආරක්ෂිත ඉතිරි ආහාර", // TODO verify
@@ -180,5 +183,58 @@ export const si: PartialDictionary = {
     title: "මඟ පෙන්වන ආදර්ශනය", // TODO verify
     description: "එක් පරිත්‍යාගයක් ලැයිස්තුගත කිරීමේ සිට ගැළපීම, රැගෙන යාම සහ බලපෑම දක්වා අනුගමනය කරන්න. මඟ පෙන්වන ගමන පසු පියවරකදී ගොඩනැගේ.", // TODO verify
     backHome: "මුල් පිටුවට ආපසු", // TODO verify
+  },
+  auth: {
+    backHome: "මුල් පිටුවට ආපසු", // TODO verify
+    demoNotice: "ආදර්ශනය පමණි: කිසිවක් කොතැනකටවත් යවන්නේ නැත, ඔබේ මුරපදය කිසිදා සුරැකෙන්නේ නැත.", // TODO verify
+    fields: {
+      name: "සම්පූර්ණ නම", // TODO verify
+      phone: "ජංගම දුරකථන අංකය", // TODO verify
+      phonePlaceholder: "07X XXX XXXX", // TODO verify
+      emailOptional: "ඊමේල් (අත්‍යවශ්‍ය නැත)", // TODO verify
+      password: "මුරපදය", // TODO verify
+      passwordHint: "අවම වශයෙන් අක්ෂර 8ක්.", // TODO verify
+      showPassword: "මුරපදය පෙන්වන්න", // TODO verify
+      hidePassword: "මුරපදය සඟවන්න", // TODO verify
+      roleSignIn: "මෙලෙස පිවිසෙන්න", // TODO verify
+      roleRegister: "මම එක්වීමට කැමති", // TODO verify
+    },
+    login: {
+      title: "පිවිසෙන්න", // TODO verify
+      description: "නැවත සාදරයෙන් පිළිගනිමු. ඔබේ වැඩබිම විවෘත කිරීමට පිවිසෙන්න.", // TODO verify
+      submit: "පිවිසෙන්න", // TODO verify
+      success: "පිවිසුණා. ඔබේ වැඩබිම විවෘත වෙමින්.", // TODO verify
+      noAccount: "Daily Dansal වෙත අලුත්ද?", // TODO verify
+      switch: "ගිණුමක් සාදන්න", // TODO verify
+    },
+    register: {
+      title: "ගිණුමක් සාදන්න", // TODO verify
+      description: "ආහාර ව්‍යාපාර, ස්වේච්ඡා සේවකයන් සහ දන්සල් ස්ථාන සඳහා. ආහාර ලබා ගැනීමට කිසිදා ගිණුමක් අවශ්‍ය නැත.", // TODO verify
+      submit: "ගිණුම සාදන්න", // TODO verify
+      success: "ගිණුම සෑදුණා. ඔබේ වැඩබිම විවෘත වෙමින්.", // TODO verify
+      haveAccount: "දැනටමත් ගිණුමක් තිබේද?", // TODO verify
+      switch: "පිවිසෙන්න", // TODO verify
+    },
+    panel: {
+      registerTitle: "Daily Dansal වෙත අලුත්ද?", // TODO verify
+      registerBody: "දායකයෙකු, ස්වේච්ඡා සේවකයෙකු හෝ දන්සල් ස්ථාන සත්කාරකයෙකු ලෙස එක්වී ආරක්ෂිත ඉතිරි ආහාර අද රාත්‍රියේම අවශ්‍ය අයට ලබා දීමට උදව් කරන්න.", // TODO verify
+      loginTitle: "දැනටමත් අප සමඟද?", // TODO verify
+      loginBody: "ඔබ නතර කළ තැනින් ඉදිරියට යාමට පිවිසෙන්න: ලැයිස්තු, මෙහෙයුම් හෝ පැමිණෙන ආහාර.", // TODO verify
+    },
+    demo: {
+      title: "ඉක්මන් ආදර්ශන ප්‍රවේශය", // TODO verify
+      description: "මූලාකෘතිය සමාලෝචනය කරනවාද? ගිණුමක් නොමැතිව ඕනෑම භූමිකාවක් විවෘත කරන්න.", // TODO verify
+      continueAs: "{role} ලෙස ඉදිරියට", // TODO verify
+      recipientNote: "ආහාර ලබා ගන්නවාද? ගිණුමක් අවශ්‍ය නැත. දන්සල් ස්ථාන ඕනෑම කෙනෙකුට සේවය කරන අතර යාවත්කාලීන SMS මගින් ලැබේ.", // TODO verify
+    },
+    errors: {
+      phoneRequired: "ඔබේ ජංගම අංකය ඇතුළත් කරන්න.", // TODO verify
+      phone: "077 123 4567 වැනි ශ්‍රී ලංකා ජංගම අංකයක් ඇතුළත් කරන්න.", // TODO verify
+      passwordRequired: "ඔබේ මුරපදය ඇතුළත් කරන්න.", // TODO verify
+      passwordShort: "අවම වශයෙන් අක්ෂර 8ක් භාවිත කරන්න.", // TODO verify
+      name: "ඔබේ නම ඇතුළත් කරන්න.", // TODO verify
+      email: "වලංගු ඊමේල් එකක් ඇතුළත් කරන්න, නැතහොත් හිස්ව තබන්න.", // TODO verify
+      role: "භූමිකාවක් තෝරන්න.", // TODO verify
+    },
   },
 };

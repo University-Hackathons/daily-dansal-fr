@@ -19,8 +19,12 @@ simulate a phone screen. Every page must work and look intentional from 360 px t
 - **Recipient — Kamala Silva**, 61, uses a **shared basic phone with SMS only**. Never needs an app or account. The web app shows her side as an **SMS inbox page** (what her phone receives), not as a phone mock-up.
 
 ## Hard rules (never break these)
-1. **No backend.** No database, no auth, no API keys, no external AI calls. All data lives in
+1. **No backend.** No database, no real auth, no API keys, no external AI calls. All data lives in
    `src/lib/data/*` (seed) and client stores persisted to `localStorage`.
+   **Demo login/register** (`/auth`, `/auth/register`, `components/auth/`) is frontend-only: forms
+   validate with zod in the browser, then `useSession` (`lib/store/session.ts`) keeps name, phone and
+   role on the device. Passwords are never stored or sent. Workspaces are **never gated** behind
+   sign-in, and "Quick demo access" buttons open each role directly. Recipients never get an account.
 2. **Synthetic data only.** Every person, business, phone number and address is fictional. Keep the slim
    "Prototype · synthetic data · AI simulated" bar visible on every page.
 3. **AI is simulated with clear, deterministic rules** in `src/lib/engine/*` (pure TypeScript
@@ -75,9 +79,10 @@ simulate a phone screen. Every page must work and look intentional from 360 px t
 ## Folder structure
 ```
 src/
-  app/                 # routes: /, /donor/*, /volunteer/*, /host/*, /sms, /points, /community, /lab, /design-system, /test
+  app/                 # routes: /, /auth, /auth/register, /donor/*, /volunteer/*, /host/*, /sms, /points, /community, /lab, /design-system, /test
   components/
     ui/                # shadcn components (generated, don't hand-edit unless needed)
+    auth/              # demo login/register (no API): forms, role picker, quick demo access
     shared/            # layout/, responsive-dialog, badges, svg map, safety clock, stat tile, empty state
     landing/           # landing page sections
     donor/ volunteer/ host/ recipient/ gamification/

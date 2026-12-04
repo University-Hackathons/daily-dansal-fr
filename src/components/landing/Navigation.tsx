@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { MenuIcon, XIcon } from "lucide-react";
 import { MotionConfig, motion, useMotionValueEvent, useScroll } from "motion/react";
-import { GUIDED_DEMO_HREF, landingSectionIds } from "@/components/landing/sections";
+import { GUIDED_DEMO_HREF, SIGN_IN_HREF, landingSectionIds } from "@/components/landing/sections";
 import { BrandMark } from "@/components/shared/layout/brand-mark";
 import { LanguageSwitcher } from "@/components/shared/language-switcher";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
@@ -100,7 +100,10 @@ export const Navigation = () => {
             <ThemeToggle />
             <div className="hidden items-center gap-2 lg:flex">
               <LanguageSwitcher />
-              {/* h-8 matches the stock 32px Select so the pair lines up. */}
+              <Link href={SIGN_IN_HREF} className={cn(buttonVariants({ variant: "outline", size: "sm" }), "h-8")}>
+                {t("landing.nav.signIn")}
+              </Link>
+              {/* h-8 matches the stock 32px Select so the row lines up. */}
               <Link href={GUIDED_DEMO_HREF} className={cn(buttonVariants({ size: "sm" }), "h-8")}>
                 {t("landing.nav.startDemo")}
               </Link>
@@ -150,6 +153,13 @@ export const Navigation = () => {
 
           <div className="flex flex-col gap-4">
             <LanguageSwitcher className="w-full" />
+            <Link
+              href={SIGN_IN_HREF}
+              onClick={() => setMobileMenuOpen(false)}
+              className={cn(buttonVariants({ variant: "outline" }), "w-full")}
+            >
+              {t("landing.nav.signIn")}
+            </Link>
             <Link
               href={GUIDED_DEMO_HREF}
               onClick={() => setMobileMenuOpen(false)}
