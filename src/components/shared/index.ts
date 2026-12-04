@@ -1,11 +1,12 @@
 export { DisplaySettings, type DisplaySettingsProps } from "./display-settings";
 export { EmptyState, type EmptyStateProps } from "./empty-state";
-export { PhoneFrame, type PhoneFrameProps } from "./phone-frame";
+export { FeaturePhoneFrame, type FeaturePhoneFrameProps } from "./feature-phone-frame";
 export { PreferencesSync } from "./preferences-sync";
 export { PrototypeRibbon } from "./prototype-ribbon";
 export { Providers } from "./providers";
 export { SectionHeader, type SectionHeaderProps } from "./section-header";
 export { SimulatedBadge, type SimulatedBadgeProps } from "./simulated-badge";
+export { SkipLink } from "./skip-link";
 export { StatTile, type StatTileProps } from "./stat-tile";
 export {
   RESCUE_STATUSES,

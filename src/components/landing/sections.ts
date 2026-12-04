@@ -1,0 +1,9 @@
+/** Anchor ids for the landing page sections (used by the nav and footer). */
+export const landingSectionIds = {
+  overview: "overview",
+  howItWorks: "how-it-works",
+  roles: "roles",
+} as const;
+
+/** The guided demo walks reviewers through one donation end to end. */
+export const GUIDED_DEMO_HREF = "/test";

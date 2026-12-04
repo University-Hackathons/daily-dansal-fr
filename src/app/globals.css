@@ -220,6 +220,11 @@
   --focus: oklch(1 0 0);
 }
 
+/* Height of the fixed PrototypeRibbon. Sticky and fixed UI offsets by it. */
+:root {
+  --ribbon-h: 1.75rem;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -253,6 +258,12 @@
 :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
+}
+
+/* The shadcn sidebar is fixed to the viewport; start it below the ribbon. */
+[data-slot="sidebar-container"] {
+  top: var(--ribbon-h);
+  height: calc(100svh - var(--ribbon-h));
 }
 
 [data-contrast="high"] :focus-visible {

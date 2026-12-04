@@ -1,0 +1,71 @@
+"use client";
+
+import { useState, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
+import { BottomNav } from "@/components/shared/layout/bottom-nav";
+import { AppSidebar } from "@/components/shared/layout/sidebar";
+import { TopBar } from "@/components/shared/layout/top-bar";
+import type { LayoutNavGroup, LayoutNavItem } from "@/components/shared/layout/types";
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import { useMediaQuery } from "@/hooks/use-media-query";
+import { useT } from "@/lib/i18n/use-t";
+import { navigationPath } from "@/lib/navigation";
+
+/** 768–1023px: the sidebar starts collapsed to its icon rail. */
+const TABLET_QUERY = "(min-width: 768px) and (max-width: 1023px)";
+
+export interface AppShellProps {
+  /** Sidebar sections. */
+  navGroups: LayoutNavGroup[];
+  /** Phone tab bar (up to four; "More" is added automatically). */
+  bottomNavItems: LayoutNavItem[];
+  /** Where the logo links to. */
+  brandHref?: string;
+  /** Sidebar footer slot, e.g. a role switcher. */
+  sidebarFooter?: ReactNode;
+  children: ReactNode;
+}
+
+/**
+ * Responsive app frame, mobile-first:
+ * - Mobile (< 768px): TopBar + BottomNav; "More" opens the Sidebar as a sheet.
+ * - Tablet (768–1023px): Sidebar collapsed to an icon rail, expandable.
+ * - Desktop (≥ 1024px): full Sidebar with labels + TopBar.
+ * Navigation is passed in, so each role gets its own.
+ */
+export function AppShell({
+  navGroups,
+  bottomNavItems,
+  brandHref = "/",
+  sidebarFooter,
+  children,
+}: AppShellProps) {
+  const t = useT();
+  const pathname = usePathname();
+  const isTablet = useMediaQuery(TABLET_QUERY);
+  const [desktopOpen, setDesktopOpen] = useState(true);
+  const [tabletOpen, setTabletOpen] = useState(false);
+
+  const path = navigationPath(pathname);
+  const current = navGroups.flatMap((g) => g.items).find((item) => item.href === path);
+
+  return (
+    <SidebarProvider
+      open={isTablet ? tabletOpen : desktopOpen}
+      onOpenChange={isTablet ? setTabletOpen : setDesktopOpen}
+      className="min-h-[calc(100svh-var(--ribbon-h))]"
+    >
+      <AppSidebar groups={navGroups} brandHref={brandHref} footer={sidebarFooter} />
+      <SidebarInset>
+        <TopBar title={current ? t(current.label) : undefined} brandHref={brandHref} />
+        <div
+          id="main"
+          className="flex w-full min-w-0 flex-1 flex-col gap-4 bg-background p-4 text-foreground max-md:pb-[calc(5rem+env(safe-area-inset-bottom))] lg:gap-6 lg:p-6"
+        >
+          {children}
+        </div>
+      </SidebarInset>
+      <BottomNav items={bottomNavItems} />
+    </SidebarProvider>
+  );
+}

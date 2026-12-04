@@ -3,6 +3,7 @@ import { Inter, Noto_Sans_Sinhala, Noto_Sans_Tamil } from "next/font/google";
 import Script from "next/script";
 import { PrototypeRibbon } from "@/components/shared/prototype-ribbon";
 import { Providers } from "@/components/shared/providers";
+import { SkipLink } from "@/components/shared/skip-link";
 import { Toaster } from "@/components/ui/sonner";
 import { PREFERENCES_STORAGE_KEY } from "@/lib/store/preferences";
 import "./globals.css";
@@ -62,8 +63,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Script id="dd-preferences" strategy="beforeInteractive">
           {noFlashScript}
         </Script>
-        
         <Providers>
+          <SkipLink />
           <PrototypeRibbon />
           {children}
           <Toaster />
