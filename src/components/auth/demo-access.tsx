@@ -29,7 +29,7 @@ export function DemoAccess() {
             <li key={role}>
               <Link
                 href={DASHBOARD_BY_ROLE[role]}
-                className="group flex min-h-11 items-center gap-3 rounded-lg border border-border bg-card px-3 py-2.5 text-left no-underline transition-colors outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
+                className="group flex min-h-11 items-center gap-3 rounded-lg border border-foreground/10 high-contrast:border-border bg-card px-3 py-2.5 text-left no-underline transition-colors outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
               >
                 <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
                   <Icon aria-hidden className="size-5" />

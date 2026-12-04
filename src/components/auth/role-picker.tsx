@@ -45,7 +45,7 @@ export function RolePicker({ id, value, onChange, onBlur, invalid, describedBy, 
             aria-label={`${t(ROLE_LABELS[role])}, ${t(ROLE_PERSONAS[role].name)}`}
             className={cn(
               "flex min-h-11 items-center gap-3 rounded-lg border bg-card p-3 text-left transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:flex-col sm:items-start sm:gap-2",
-              checked ? "border-primary bg-primary/5" : "border-input hover:bg-muted",
+              checked ? "border-primary bg-primary/5" : "border-foreground/10 high-contrast:border-input hover:bg-muted",
               invalid && !value && "border-destructive",
             )}
           >
