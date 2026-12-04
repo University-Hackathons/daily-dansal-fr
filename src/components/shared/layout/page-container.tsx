@@ -1,0 +1,43 @@
+import type { ReactNode } from "react";
+import { SectionHeader } from "@/components/shared/section-header";
+import { cn } from "@/lib/utils";
+
+const WIDTHS = {
+  narrow: "max-w-3xl",
+  default: "max-w-6xl",
+  wide: "max-w-7xl",
+} as const;
+
+export interface PageContainerProps {
+  /** Page heading (h2: the TopBar holds the h1 on tablet/desktop). */
+  title?: ReactNode;
+  description?: ReactNode;
+  /** Trailing control next to the heading, e.g. a primary button. */
+  actions?: ReactNode;
+  width?: keyof typeof WIDTHS;
+  className?: string;
+  children: ReactNode;
+}
+
+/**
+ * Centres page content at a readable width inside AppShell. AppShell already
+ * adds the outer gutters, so pages only handle their own internal spacing.
+ */
+export function PageContainer({
+  title,
+  description,
+  actions,
+  width = "default",
+  className,
+  children,
+}: PageContainerProps) {
+  return (
+    <div
+      data-slot="page-container"
+      className={cn("mx-auto flex w-full flex-col gap-6", WIDTHS[width], className)}
+    >
+      {title ? <SectionHeader title={title} description={description} action={actions} /> : null}
+      {children}
+    </div>
+  );
+}

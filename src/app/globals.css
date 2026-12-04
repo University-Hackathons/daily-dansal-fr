@@ -65,7 +65,6 @@
   --spacing-touch: 2.75rem;
 }
 
-/* ───────────────────────── Light (default) ───────────────────────── */
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -83,8 +82,7 @@
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.922 0 0);
-  /* Darkened from 0.922 so input/checkbox/switch outlines reach 3:1 (WCAG 1.4.11). */
-  --input: oklch(0.62 0 0);
+  --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
   --chart-1: oklch(0.845 0.143 164.978);
   --chart-2: oklch(0.696 0.17 162.48);
@@ -100,21 +98,8 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
-
-  /* Custom tokens. Each pair is ≥ 4.5:1 (see /design-system). */
-  --success: oklch(0.5 0.13 150);
-  --success-foreground: oklch(0.985 0 0);
-  --warning: oklch(0.795 0.162 75);
-  --warning-foreground: oklch(0.25 0.06 55);
-  --danger: oklch(0.55 0.22 27.325);
-  --danger-foreground: oklch(0.985 0 0);
-  --info: oklch(0.5 0.15 255);
-  --info-foreground: oklch(0.985 0 0);
-  /* Keyboard focus outline: ≥ 3:1 against background (WCAG 1.4.11). */
-  --focus: oklch(0.432 0.095 166.913);
 }
 
-/* ───────────────────────── Dark ───────────────────────── */
 .dark {
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
@@ -132,8 +117,7 @@
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 10%);
-  /* Raised from 15% so control outlines reach 3:1 (WCAG 1.4.11). */
-  --input: oklch(1 0 0 / 40%);
+  --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.556 0 0);
   --chart-1: oklch(0.845 0.143 164.978);
   --chart-2: oklch(0.696 0.17 162.48);
@@ -148,16 +132,6 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
-
-  --success: oklch(0.72 0.17 152);
-  --success-foreground: oklch(0.2 0.04 152);
-  --warning: oklch(0.83 0.16 80);
-  --warning-foreground: oklch(0.22 0.05 60);
-  --danger: oklch(0.704 0.191 22.216);
-  --danger-foreground: oklch(0.2 0.04 22);
-  --info: oklch(0.72 0.13 250);
-  --info-foreground: oklch(0.2 0.04 250);
-  --focus: oklch(0.845 0.143 164.978);
 }
 
 /* ───────────────────────── High contrast ─────────────────────────
@@ -220,6 +194,11 @@
   --focus: oklch(1 0 0);
 }
 
+/* Height of the fixed PrototypeRibbon. Sticky and fixed UI offsets by it. */
+:root {
+  --ribbon-h: 1.75rem;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -253,6 +232,12 @@
 :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
+}
+
+/* The shadcn sidebar is fixed to the viewport; start it below the ribbon. */
+[data-slot="sidebar-container"] {
+  top: var(--ribbon-h);
+  height: calc(100svh - var(--ribbon-h));
 }
 
 [data-contrast="high"] :focus-visible {

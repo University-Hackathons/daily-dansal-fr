@@ -1,14 +1,20 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import Home from "@/app/page";
+import { Hero } from "@/components/landing/Hero";
 
 afterEach(cleanup);
 
-describe("Home page", () => {
-  it("renders the prototype placeholder", () => {
-    render(<Home />);
+describe("Landing hero", () => {
+  it("renders the headline and links into the app", () => {
+    render(<Hero />);
     expect(
-      screen.getByRole("heading", { name: "Daily Dansal — prototype coming soon" }),
+      screen.getByRole("heading", {
+        level: 1,
+        name: "Tonight's surplus, tomorrow's shared meal.",
+      }),
     ).toBeDefined();
+    expect(
+      screen.getByRole("link", { name: "Start guided demo" }).getAttribute("href"),
+    ).toBe("/test");
   });
 });

@@ -1,14 +1,36 @@
-import { PhoneFrame } from "@/components/shared/phone-frame";
-import { T } from "@/components/shared/t";
+import { Footer } from "@/components/landing/Footer";
+import { Hero } from "@/components/landing/Hero";
+import { HowItWorks } from "@/components/landing/HowItWorks";
+import { Navigation } from "@/components/landing/Navigation";
+import { RoleCards } from "@/components/landing/RoleCards";
+import { landingSectionIds } from "@/components/landing/sections";
+import { Stat } from "@/components/landing/Stat";
 
-export default function Home() {
+export default function LandingPage() {
   return (
-    <PhoneFrame>
-      <main className="flex flex-1 flex-col items-center justify-center px-4 text-center">
-        <h1 className="text-2xl font-semibold tracking-tight">
-          <T k="home.placeholder" />
-        </h1>
+    <div className="flex min-h-full flex-1 flex-col">
+      <Navigation />
+
+      <main id="main" className="flex grow flex-col gap-12 pb-16 lg:gap-16">
+        <Hero />
+
+        <section
+          id={landingSectionIds.overview}
+          className="mx-auto w-full max-w-6xl scroll-mt-28 px-4 sm:px-6 lg:px-8"
+        >
+          <Stat />
+        </section>
+
+        <section id={landingSectionIds.howItWorks} className="w-full scroll-mt-28">
+          <HowItWorks />
+        </section>
+
+        <section id={landingSectionIds.roles} className="w-full scroll-mt-28">
+          <RoleCards />
+        </section>
       </main>
-    </PhoneFrame>
+
+      <Footer />
+    </div>
   );
 }

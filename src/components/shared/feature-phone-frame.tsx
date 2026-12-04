@@ -8,8 +8,8 @@ export interface FeaturePhoneFrameProps {
 
 /**
  * ONLY for the /sms basic-phone simulator (Kamala's shared SMS phone).
- * The rest of Daily Dansal is a responsive web app: use AppShell and
- * PageContainer, never a phone mock-up.
+ * The rest of Daily Dansal is a responsive web app (WorkspaceShell for role
+ * screens, the landing layout for /): never wrap app pages in a phone mock-up.
  *
  * Below 768px: renders children full-screen, untouched.
  * From 768px up: centres them in a 390×844 phone-shaped frame that scrolls
