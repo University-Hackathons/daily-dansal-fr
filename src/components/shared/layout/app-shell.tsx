@@ -17,12 +17,16 @@ const TABLET_QUERY = "(min-width: 768px) and (max-width: 1023px)";
 export interface AppShellProps {
   /** Sidebar sections. */
   navGroups: LayoutNavGroup[];
-  /** Phone tab bar (up to four; "More" is added automatically). */
+  /** Mobile bottom nav (up to four; "More" is added automatically). */
   bottomNavItems: LayoutNavItem[];
   /** Where the logo links to. */
   brandHref?: string;
   /** Sidebar footer slot, e.g. a role switcher. */
   sidebarFooter?: ReactNode;
+  /** Short context under the brand on mobile, e.g. the role name. */
+  contextLabel?: string;
+  /** Right-hand top bar controls. */
+  topBarActions?: ReactNode;
   children: ReactNode;
 }
 
@@ -39,6 +43,8 @@ export function AppShell({
   bottomNavItems,
   brandHref = "/",
   sidebarFooter,
+  contextLabel,
+  topBarActions,
   children,
 }: AppShellProps) {
   const t = useT();
@@ -58,7 +64,12 @@ export function AppShell({
     >
       <AppSidebar groups={navGroups} brandHref={brandHref} footer={sidebarFooter} />
       <SidebarInset>
-        <TopBar title={current ? t(current.label) : undefined} brandHref={brandHref} />
+        <TopBar
+          title={current ? t(current.label) : undefined}
+          brandHref={brandHref}
+          contextLabel={contextLabel}
+          actions={topBarActions}
+        />
         <div
           id="main"
           className="flex w-full min-w-0 flex-1 flex-col gap-4 bg-background py-4 text-foreground max-md:pb-[calc(var(--bottom-nav-offset)+1rem)] lg:gap-6 lg:py-6"

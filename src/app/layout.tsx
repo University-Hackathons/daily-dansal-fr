@@ -46,11 +46,11 @@ export const viewport: Viewport = {
   ],
 };
 
-// Applies saved display preferences before first paint, so large text,
-// high contrast and dark mode don't flash. <PreferencesSync> takes over after.
+// Applies saved settings before first paint, so large text, high contrast,
+// low-data mode, motion and dark mode don't flash. <PreferencesSync> takes over after.
 const noFlashScript = `(function(){try{var s=(JSON.parse(localStorage.getItem(${JSON.stringify(
   PREFERENCES_STORAGE_KEY,
-)})||"{}").state)||{};var d=document.documentElement;if(s.textSize==="large")d.setAttribute("data-text","large");if(s.contrast==="high")d.setAttribute("data-contrast","high");if(s.locale)d.lang=s.locale;if(s.theme==="dark"){d.classList.add("dark");d.style.colorScheme="dark";}}catch(e){}})();`;
+)})||"{}").state)||{};var d=document.documentElement;var l=s.language||s.locale;if(s.largeText||s.textSize==="large")d.setAttribute("data-text","large");if(s.highContrast||s.contrast==="high")d.setAttribute("data-contrast","high");if(s.lowDataMode)d.setAttribute("data-low-data","on");if(s.reducedMotion===true)d.setAttribute("data-motion","reduced");if(s.reducedMotion===false)d.setAttribute("data-motion","full");if(l)d.lang=l;if(s.theme==="dark"){d.classList.add("dark");d.style.colorScheme="dark";}}catch(e){}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

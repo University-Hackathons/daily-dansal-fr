@@ -3,14 +3,14 @@
 import { MoonIcon, SunIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useT } from "@/lib/i18n/use-t";
-import { usePreferences } from "@/lib/store/preferences";
+import { shouldReduceMotion, usePreferences } from "@/lib/store/preferences";
 import { cn } from "@/lib/utils";
 
 /**
  * Light/dark toggle with a circular reveal (View Transitions API). The theme
  * lives in the preferences store; <PreferencesSync> applies `.dark` to <html>
  * synchronously, so the transition captures the new theme. The animation is
- * skipped when the browser lacks support or the user prefers reduced motion.
+ * skipped when the browser lacks support or motion is reduced.
  */
 export const ThemeToggle = ({ className, label }: { className?: string; label?: string }) => {
   const t = useT();
@@ -27,7 +27,10 @@ export const ThemeToggle = ({ className, label }: { className?: string; label?: 
       title={accessibleLabel}
       onClick={(e) => {
         const next = isDark ? "light" : "dark";
-        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const reduceMotion = shouldReduceMotion(
+          usePreferences.getState(),
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+        );
 
         if (!document.startViewTransition || reduceMotion) {
           setTheme(next);

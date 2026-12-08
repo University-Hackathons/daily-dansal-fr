@@ -9,9 +9,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { useT } from "@/lib/i18n/use-t";
+import { useLanguage } from "@/lib/i18n/language-provider";
 import { LOCALES, type Locale } from "@/lib/i18n/types";
-import { usePreferences } from "@/lib/store/preferences";
 
 /**
  * English / සිංහල / தமிழ் switcher, using the stock shadcn Select unchanged
@@ -20,18 +19,16 @@ import { usePreferences } from "@/lib/store/preferences";
  * `alignItemWithTrigger={false}` opens the list below the trigger edge.
  */
 export function LanguageSwitcher({ label, className }: { label?: string; className?: string }) {
-  const t = useT();
-  const locale = usePreferences((s) => s.locale);
-  const setLocale = usePreferences((s) => s.setLocale);
+  const { language, setLanguage, t } = useLanguage();
   const groupLabel = label ?? t("settings.language");
   const items = LOCALES.map((l) => ({ value: l, label: t(`settings.languages.${l}`) }));
 
   return (
     <Select
-      value={locale}
+      value={language}
       items={items}
       onValueChange={(value) => {
-        if (value) setLocale(value as Locale);
+        if (value) setLanguage(value as Locale);
       }}
     >
       <SelectTrigger aria-label={groupLabel} className={className}>

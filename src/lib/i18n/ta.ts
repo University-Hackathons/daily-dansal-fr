@@ -38,41 +38,21 @@ export const ta: PartialDictionary = {
     signOut: "வெளியேறு", // TODO verify
     signedOut: "வெளியேறினீர்கள்.", // TODO verify
     viewingAs: "இவராகப் பார்க்கிறீர்கள்", // TODO verify
-    displaySettings: "காட்சி அமைப்புகள்", // TODO verify
-    displaySettingsDescription:
-      "எழுத்து அளவு, மாறுபாடு, தீம் மற்றும் மொழி. இந்தச் சாதனத்தில் சேமிக்கப்படும்.", // TODO verify
     backToLanding: "Daily Dansal பற்றி", // TODO verify
     placeholderTitle: "இந்தத் திரை விரைவில் வரும்", // TODO verify
     placeholderBody:
       "தளவமைப்பு, வழிசெலுத்தல் மற்றும் பங்கு மாற்றம் செயல்படுகின்றன. இந்த அம்சம் பிந்தைய கட்டத்தில் உருவாக்கப்படும்.", // TODO verify
-    groups: {
-      overview: "மேலோட்டம்", // TODO verify
-      food: "உணவு", // TODO verify
-      missions: "பணிகள்", // TODO verify
-      point: "தன்சல் மையம்", // TODO verify
-      impact: "தாக்கம்", // TODO verify
-    },
     nav: {
-      dashboard: "முகப்புப் பலகை", // TODO verify
-      listFood: "உணவைப் பட்டியலிடு", // TODO verify
-      myListings: "எனது பட்டியல்கள்", // TODO verify
-      missions: "பணிகள்", // TODO verify
-      myRoute: "எனது பாதை", // TODO verify
-      rewards: "நம்பகத்தன்மை வெகுமதிகள்", // TODO verify
-      incoming: "வரும் உணவு", // TODO verify
-      checkIn: "QR பதிவு", // TODO verify
-      impact: "தாக்கம்", // TODO verify
-      mealsServed: "வழங்கிய உணவுகள்", // TODO verify
-    },
-    tabs: {
       home: "முகப்பு", // TODO verify
-      list: "பட்டியலிடு", // TODO verify
-      listings: "பட்டியல்கள்", // TODO verify
+      newListing: "புதிய பட்டியல்", // TODO verify
+      records: "பதிவுகள்", // TODO verify
+      profile: "சுயவிவரம்", // TODO verify
       missions: "பணிகள்", // TODO verify
-      route: "பாதை", // TODO verify
-      incoming: "வருபவை", // TODO verify
-      checkIn: "பதிவு", // TODO verify
-      impact: "தாக்கம்", // TODO verify
+      active: "செயலில்", // TODO verify
+      adopted: "ஏற்றவை", // TODO verify
+      tonight: "இன்றிரவு", // TODO verify
+      broadcast: "அறிவிப்பு", // TODO verify
+      history: "வரலாறு", // TODO verify
     },
   },
   home: {
@@ -100,7 +80,16 @@ export const ta: PartialDictionary = {
     estimate: "மதிப்பீடு", // TODO verify
   },
   settings: {
-    title: "காட்சி", // TODO verify
+    title: "அமைப்புகள்", // TODO verify
+    description: "மொழி, எழுத்து, மாறுபாடு, தரவு மற்றும் இயக்கம். இந்தச் சாதனத்தில் சேமிக்கப்படும்.", // TODO verify
+    lowData: "குறைந்த தரவு முறை", // TODO verify
+    lowDataHint: "படங்கள், வரைபடங்கள் மற்றும் அசைவூட்டங்களை மறைக்கும். மெதுவான அல்லது செலவான இணைப்புகளுக்கு ஏற்றது.", // TODO verify
+    reducedMotion: "இயக்கத்தைக் குறை", // TODO verify
+    reducedMotionHint: "அசைவூட்டங்களை நிறுத்தும். உங்கள் சாதன அமைப்பிலிருந்து தொடங்கும்.", // TODO verify
+    reducedMotionLowData: "குறைந்த தரவு முறை இயங்கும்போது எப்போதும் இயக்கத்தில்.", // TODO verify
+    toastOn: "{setting}: இயக்கத்தில்", // TODO verify
+    toastOff: "{setting}: நிறுத்தத்தில்", // TODO verify
+    toastLanguage: "மொழி: {language}", // TODO verify
     largeText: "பெரிய எழுத்து", // TODO verify
     largeTextHint: "எல்லா எழுத்துகளையும் பெரிதாக்கும் (18px அடிப்படை).", // TODO verify
     highContrast: "உயர் மாறுபாடு", // TODO verify
@@ -108,6 +97,20 @@ export const ta: PartialDictionary = {
     darkMode: "இருண்ட பயன்முறை", // TODO verify
     darkModeHint: "இருண்ட பின்னணியில் வெளிர் எழுத்து.", // TODO verify
     language: "மொழி", // TODO verify
+  },
+  notifications: {
+    title: "அறிவிப்புகள்", // TODO verify
+    emptyTitle: "இன்னும் அறிவிப்புகள் இல்லை", // TODO verify
+    emptyBody: "பொருத்தங்கள், சேகரிப்புகள் மற்றும் பாதுகாப்பு எச்சரிக்கைகள் இங்கே தோன்றும்.", // TODO verify
+  },
+  offline: {
+    message: "நீங்கள் இணைப்பில் இல்லை. முன்மாதிரி இந்தச் சாதனத்தில் தொடர்ந்து செயல்படும்.", // TODO verify
+  },
+  sms: {
+    title: "SMS உள்பெட்டி", // TODO verify
+    description: "பகிரப்பட்ட சாதாரண தொலைபேசிக்கு வருவது. செயலி இல்லை, கணக்கு இல்லை, பெயர் பதிவு இல்லை.", // TODO verify
+    placeholderBody: "SMS உள்பெட்டி பிந்தைய கட்டத்தில் உருவாக்கப்படும்.", // TODO verify
+    backHome: "முகப்புக்குத் திரும்பு", // TODO verify
   },
   landing: {
     nav: {
@@ -170,7 +173,7 @@ export const ta: PartialDictionary = {
       hostLink: "நடத்துநர் பணியிடத்தைத் திற", // TODO verify
       recipientTitle: "பெறுநர் · சாதாரண தொலைபேசி SMS", // TODO verify
       recipientDescription: "பகிரப்பட்ட சாதாரண தொலைபேசியில் SMS மூலம் இன்றைய உணவைக் கண்டறிகிறார். செயலி இல்லை, கணக்கு இல்லை, பெயர் பதிவு இல்லை.", // TODO verify
-      recipientNote: "SMS உருவகப்படுத்தி விரைவில்", // TODO verify
+      recipientLink: "SMS உள்பெட்டியைப் பார்", // TODO verify
     },
     footer: {
       copyright: "© 2026 Team Blind Bandits · NEXUS 2026 முன்மாதிரி · அனைத்து தரவும் செயற்கையானவை", // TODO verify

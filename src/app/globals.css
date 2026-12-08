@@ -194,15 +194,21 @@
   --focus: oklch(1 0 0);
 }
 
-/* Height of the fixed PrototypeRibbon. Sticky and fixed UI offsets by it.
-   Slimmer on phones so it costs as little vertical space as possible. */
+/* Height of the fixed PrototypeRibbon (--ribbon-base), slimmer on phones.
+   --ribbon-h is the total fixed strip at the top (ribbon + offline banner):
+   sticky and fixed UI offsets by it, so nothing is ever covered. */
 :root {
-  --ribbon-h: 1.375rem;
+  --ribbon-base: 1.375rem;
+  --offline-h: 1.5rem;
+  --ribbon-h: var(--ribbon-base);
 }
 @media (min-width: 768px) {
   :root {
-    --ribbon-h: 1.75rem;
+    --ribbon-base: 1.75rem;
   }
+}
+:root[data-offline] {
+  --ribbon-h: calc(var(--ribbon-base) + var(--offline-h));
 }
 
 @layer base {
@@ -263,13 +269,35 @@
   text-decoration-line: underline;
 }
 
+/* Reduced motion: follows the OS unless the user chose "full" in settings;
+   an explicit "reduced" choice and low-data mode always apply. */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  :root:not([data-motion="full"]) *,
+  :root:not([data-motion="full"]) *::before,
+  :root:not([data-motion="full"]) *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+:root[data-motion="reduced"] *,
+:root[data-motion="reduced"] *::before,
+:root[data-motion="reduced"] *::after,
+:root[data-low-data] *,
+:root[data-low-data] *::before,
+:root[data-low-data] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Low-data mode: no images, video, charts or decorative graphics.
+   Mark any other heavy decoration with data-low-data-hide. */
+:root[data-low-data] img,
+:root[data-low-data] video,
+:root[data-low-data] [data-slot="chart"],
+:root[data-low-data] [data-low-data-hide] {
+  display: none !important;
 }

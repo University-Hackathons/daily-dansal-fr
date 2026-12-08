@@ -15,15 +15,18 @@ export interface TopBarProps {
   title?: string;
   /** Where the mobile brand links to. */
   brandHref?: string;
+  /** Mobile only: short context under the brand, e.g. the role name. */
+  contextLabel?: string;
   /** Right-hand controls. Defaults to the language switcher and theme toggle. */
   actions?: ReactNode;
 }
 
 /**
  * Sticky top bar inside AppShell, below the prototype ribbon.
- * Tablet/desktop: sidebar toggle + page title. Mobile: brand + controls.
+ * Tablet/desktop: sidebar toggle + page title. Mobile: brand (+ context,
+ * e.g. the role) + controls.
  */
-export function TopBar({ title, brandHref = "/", actions }: TopBarProps) {
+export function TopBar({ title, brandHref = "/", contextLabel, actions }: TopBarProps) {
   const t = useT();
   const { toggleSidebar } = useSidebar();
 
@@ -45,15 +48,20 @@ export function TopBar({ title, brandHref = "/", actions }: TopBarProps) {
         </Button>
         <Link
           href={brandHref}
-          className="flex min-h-11 shrink-0 items-center gap-2 rounded-lg font-bold whitespace-nowrap text-foreground no-underline md:hidden"
+          className="flex min-h-11 min-w-0 items-center gap-2 rounded-lg whitespace-nowrap text-foreground no-underline md:hidden"
         >
           <BrandMark />
-          {t("common.appName")}
+          <span className="grid min-w-0 leading-tight">
+            <span className="truncate text-sm font-bold">{t("common.appName")}</span>
+            {contextLabel ? (
+              <span className="truncate text-xs text-muted-foreground">{contextLabel}</span>
+            ) : null}
+          </span>
         </Link>
         {title ? (
           <h1 className="min-w-0 truncate text-lg font-semibold max-md:hidden">{title}</h1>
         ) : null}
-        <div className="ml-auto flex items-center gap-1 sm:gap-2">
+        <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
           {actions ?? (
             <>
               <LanguageSwitcher />

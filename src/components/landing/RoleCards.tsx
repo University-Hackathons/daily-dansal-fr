@@ -5,6 +5,7 @@ import type { LucideIcon } from "lucide-react";
 import { ArrowRightIcon, MessageSquareTextIcon } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { useT } from "@/lib/i18n/use-t";
+import { SMS_INBOX_HREF } from "@/components/landing/sections";
 import { DASHBOARD_BY_ROLE, ROLE_ICONS } from "@/lib/navigation";
 
 interface RoleCard {
@@ -12,10 +13,9 @@ interface RoleCard {
   title: string;
   description: string;
   icon: LucideIcon;
-  /** Workspace link; the recipient has none (SMS only, no app). */
-  href?: string;
-  linkLabel?: string;
-  note?: string;
+  /** Workspace link, or the SMS inbox page for the recipient (no app, no account). */
+  href: string;
+  linkLabel: string;
 }
 
 /**
@@ -54,7 +54,8 @@ export function RoleCards() {
       title: t("landing.roles.recipientTitle"),
       description: t("landing.roles.recipientDescription"),
       icon: MessageSquareTextIcon,
-      note: t("landing.roles.recipientNote"),
+      href: SMS_INBOX_HREF,
+      linkLabel: t("landing.roles.recipientLink"),
     },
   ];
 
@@ -70,7 +71,7 @@ export function RoleCards() {
       </div>
 
       <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {roles.map(({ id, title, description, icon: Icon, href, linkLabel, note }) => (
+        {roles.map(({ id, title, description, icon: Icon, href, linkLabel }) => (
           <li key={id}>
             <Card className="relative h-full gap-0 bg-card p-6 shadow-sm transition-shadow hover:shadow-md motion-reduce:transition-none">
               <span className="mb-4 flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
@@ -78,17 +79,13 @@ export function RoleCards() {
               </span>
               <h3 className="text-lg font-semibold break-words text-foreground">{title}</h3>
               <p className="mt-2 text-base text-muted-foreground">{description}</p>
-              {href && linkLabel ? (
-                <Link
+              <Link
                   href={href}
                   className="mt-auto inline-flex min-h-11 w-fit items-center gap-1.5 pt-3 text-sm font-semibold text-primary underline-offset-4 outline-none after:absolute after:inset-0 after:rounded-xl hover:underline focus-visible:after:ring-3 focus-visible:after:ring-ring/50"
                 >
                   {linkLabel}
                   <ArrowRightIcon aria-hidden className="size-4" />
                 </Link>
-              ) : (
-                <p className="mt-auto pt-4 text-sm font-medium text-muted-foreground">{note}</p>
-              )}
             </Card>
           </li>
         ))}

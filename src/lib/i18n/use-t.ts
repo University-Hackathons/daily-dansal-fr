@@ -1,15 +1,8 @@
 "use client";
 
-import { useCallback } from "react";
-import { usePreferences } from "@/lib/store/preferences";
-import { translate, type TranslateVars } from "./translate";
-import type { TranslationKey } from "./types";
+import { useLanguage, type TFunction } from "./language-provider";
 
-/** Returns `t(key, vars?)` bound to the current locale. Client components only. */
-export function useT() {
-  const locale = usePreferences((s) => s.locale);
-  return useCallback(
-    (key: TranslationKey, vars?: TranslateVars) => translate(locale, key, vars),
-    [locale],
-  );
+/** Returns a typed `t(key, vars?)` bound to the current language. Client components only. */
+export function useT(): TFunction {
+  return useLanguage().t;
 }
