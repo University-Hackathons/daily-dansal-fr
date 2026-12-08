@@ -1,2 +1,14 @@
-// Placeholder: lib/data barrel. See CLAUDE.md for what belongs here.
-export {};
+// Synthetic data for prototype — not real people
+export * from "./types";
+export { DONORS, getDonor } from "./donors";
+export { VOLUNTEERS } from "./volunteers";
+export { DANSAL_POINTS } from "./points";
+export { SAMPLE_LISTINGS } from "./listings";
+export { BADGES, MISSIONS, TEAMS } from "./teams";
+export {
+  DEMO_DATE,
+  DEMO_NOW,
+  POYA_DATES,
+  RAINY_DATES,
+  generateSurplusHistory,
+} from "./surplus-history";

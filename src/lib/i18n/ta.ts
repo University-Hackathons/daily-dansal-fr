@@ -112,6 +112,202 @@ export const ta: PartialDictionary = {
     placeholderBody: "SMS உள்பெட்டி பிந்தைய கட்டத்தில் உருவாக்கப்படும்.", // TODO verify
     backHome: "முகப்புக்குத் திரும்பு", // TODO verify
   },
+  engine: {
+    safety: {
+      explain: {
+        room_temp: "{cookedAt} மணிக்கு சமைத்து அறை வெப்பநிலையில் வைக்கப்பட்டது: {hours} மணி நேரம் பாதுகாப்பானது (WHO Five Keys), எனவே {safeUntil} வரை.", // TODO verify
+        hot_held: "{cookedAt} மணிக்கு சமைத்து 60 °C க்கு மேல் சூடாக வைக்கப்பட்டது: {hours} மணி நேரம் பாதுகாப்பானது, எனவே {safeUntil} வரை.", // TODO verify
+        refrigerated: "{cookedAt} மணிக்கு சமைத்து குளிர்சாதனத்தில் வைக்கப்பட்டது: {hours} மணி நேரம் பாதுகாப்பானது, எனவே {safeUntil} வரை.", // TODO verify
+      },
+    },
+    match: {
+      exclude: {
+        expired: "பட்டியல் காலாவதியாகிவிட்டது, எனவே பூட்டப்பட்டுள்ளது, பொருத்த முடியாது.", // TODO verify
+        unavailable: "{name} இப்போது கிடைக்கவில்லை.", // TODO verify
+        capacity: "{name} {capacity} பங்குகளை மட்டுமே கொண்டு செல்ல முடியும், ஆனால் இந்தப் பட்டியலில் {portions} உள்ளன.", // TODO verify
+        tooSlow: "{name} {arrival} மணிக்கு வருவார், இது கடைசி பாதுகாப்பான வருகைக்கு ({latest}) பிறகு.", // TODO verify
+        pointClosed: "வருகை நேரத்தில் ({arrival}) {point} மூடப்பட்டிருக்கும்.", // TODO verify
+        notificationCap: "{name} இந்த வாரம் ஏற்கனவே {cap} அறிவிப்புகளைப் பெற்றுள்ளார் (வரம்பு).", // TODO verify
+      },
+      reason: {
+        timeMargin: "பாதுகாப்பு கடிகாரம் முடிவதற்கு {minutes} நிமிடங்கள் முன் வந்தடையும்.", // TODO verify
+        timeLate: "பாதுகாப்பு வரம்புக்கு மிக அருகில் வந்தடையும்.", // TODO verify
+        onRoute: "இரண்டு நிறுத்தங்களும் {name} இன் வழக்கமான பாதையில் உள்ளன.", // TODO verify
+        detour: "{name} இன் வழக்கமான பாதையிலிருந்து {minutes} நிமிட மாற்றுவழி.", // TODO verify
+        capacity: "{capacity} இல் {portions} பங்குகளை எடுத்துச் செல்கிறது.", // TODO verify
+        demandAll: "{point} க்கு இன்றிரவு இன்னும் சுமார் {meals} உணவுகள் தேவை.", // TODO verify
+        demandPart: "{point} இன்றிரவு இன்னும் சுமார் {meals} உணவுகளை மட்டுமே ஏற்க முடியும்.", // TODO verify
+        dietaryNone: "{point} க்கு உணவுக் கட்டுப்பாடுகள் இல்லை.", // TODO verify
+        dietaryMet: "{point} இன் உணவுத் தேவைகளைப் பூர்த்தி செய்கிறது.", // TODO verify
+        dietaryMissed: "{point} இன் உணவுத் தேவைகளைப் பூர்த்தி செய்யவில்லை.", // TODO verify
+        fairness: "{name} க்கு இன்று ஏற்கனவே {offers} மீட்புகள் வழங்கப்பட்டன, எனவே மற்றவர்களுக்கு வாய்ப்பு (−{penalty}).", // TODO verify
+      },
+    },
+    difficulty: {
+      reason: {
+        newDonor: "இந்த நன்கொடையாளருடன் {count} முந்தைய மீட்புகள் மட்டுமே: அனுபவமுள்ள தன்னார்வலர் பரிந்துரைக்கப்படுகிறார்.", // TODO verify
+        manyPortions: "{portions} பங்குகள் பெரிய சுமை.", // TODO verify
+        somePortions: "{portions} பங்குகளுக்கு பெரிய பை தேவை.", // TODO verify
+        slowHandover: "இங்கு ஒப்படைப்பு பொதுவாக சுமார் {minutes} நிமிடங்கள் ஆகும்.", // TODO verify
+        someWait: "ஒப்படைப்பில் சிறிது காத்திருப்பை எதிர்பாருங்கள் (சுமார் {minutes} நிமிடங்கள்).", // TODO verify
+        hotHeld: "சூடான உணவுக்கு வெப்பம் காக்கும் பெட்டி தேவை.", // TODO verify
+        easy: "சிறிய சுமை ({portions} பங்குகள்) மற்றும் விரைவான ஒப்படைப்பு (சுமார் {minutes} நிமிடங்கள்).", // TODO verify
+      },
+    },
+    forecast: {
+      method: "கடந்த {count} அதே வார நாள் மாலைகளின் சராசரி ({mean} ± {sd} பங்குகள்), போயா மற்றும் மழை நாட்கள் தவிர்த்து.", // TODO verify
+      methodPoya: "கடந்த {count} அதே வார நாள் மாலைகளின் சராசரி ({mean} ± {sd} பங்குகள்), போயா நாள் என்பதால் ×1.3.", // TODO verify
+      methodRain: "கடந்த {count} அதே வார நாள் மாலைகளின் சராசரி ({mean} ± {sd} பங்குகள்), மழைக்கு ×0.8.", // TODO verify
+      methodPoyaRain: "கடந்த {count} அதே வார நாள் மாலைகளின் சராசரி ({mean} ± {sd} பங்குகள்), போயாவுக்கு ×1.3, மழைக்கு ×0.8.", // TODO verify
+      methodNoData: "முன்னறிவிக்க இன்னும் போதுமான வரலாறு இல்லை.", // TODO verify
+    },
+    screening: {
+      block: {
+        expired: "பாதுகாப்பு கடிகார வரம்பைத் தாண்டிவிட்டது.", // TODO verify
+        rawAtRoomTemp: "பச்சை இறைச்சி அல்லது மீன் அறை வெப்பநிலையில் வைக்கப்பட்டுள்ளது.", // TODO verify
+      },
+      check: {
+        dairyEgg: "பால் அல்லது முட்டை உணவு {minutes} நிமிடங்கள் அறை வெப்பநிலையில்.", // TODO verify
+        large: "{portions} பங்குகள் வழக்கத்துக்கு மாறாக அதிகம்: எண்ணிக்கையை உறுதிப்படுத்தவும்.", // TODO verify
+        allergens: "ஒவ்வாமைப் பொருட்களை நன்கொடையாளர் உறுதிப்படுத்தவில்லை.", // TODO verify
+      },
+      ok: "எந்த விதியும் இந்தப் பட்டியலைக் குறிக்கவில்லை. வந்தவுடன் விருந்தோம்புநர் இன்னும் சரிபார்ப்பார்.", // TODO verify
+    },
+    points: {
+      rejected: "மையத்தில் உணவு நிராகரிக்கப்பட்டது: அனைவருக்கும் 0 புள்ளிகள்.", // TODO verify
+      cancelled: "ரத்து செய்யப்பட்ட மீட்புகளுக்கு புள்ளிகள் இல்லை.", // TODO verify
+      pending: "விருந்தோம்புநர் பாதுகாப்பான பெறுதலை உறுதிப்படுத்திய பின்னரே புள்ளிகள் வழங்கப்படும்.", // TODO verify
+      confirmed: "விருந்தோம்புநர் பாதுகாப்பான பெறுதலை உறுதிப்படுத்தினார்: +{points}.", // TODO verify
+      onTime: "சரியான நேரத்தில்: +{points}.", // TODO verify
+      capped: "தினசரி {cap} புள்ளி வரம்பு எட்டப்பட்டது.", // TODO verify
+    },
+  },
+  data: {
+    listings: {
+      buns: "மீன் பன் மற்றும் டீ பன்", // TODO verify
+      rice: "காய்கறி சோறு மற்றும் கறி", // TODO verify
+      kottu: "கோழி கொத்து", // TODO verify
+      biryani: "முட்டையுடன் கோழி பிரியாணி", // TODO verify
+      rawFish: "பச்சை மீன் (சமைக்காதது)", // TODO verify
+      stringHoppers: "இடியப்பம் மற்றும் பருப்புக் கறி", // TODO verify
+    },
+    missions: {
+      katubeddaFridays: {
+        title: "கட்டுபெத்த வெள்ளிக்கிழமை மூடல்கள்", // TODO verify
+        description: "வெள்ளி மாலை மூடும்போது வளாகப் பகுதி சமையலறைகளிலிருந்து சேகரிக்கவும்.", // TODO verify
+      },
+      galleRoadLate: {
+        title: "காலி வீதி இரவுப் பணி", // TODO verify
+        description: "இரத்மலானை மற்றும் கல்கிசை இடையே இரவு கொத்துக் கடைகளைக் கவனிக்கவும்.", // TODO verify
+      },
+    },
+    badges: {
+      onTime5: {
+        name: "சரியான நேரம்", // TODO verify
+        description: "பாதுகாப்பு வரம்புக்கு முன் தொடர்ந்து ஐந்து சேகரிப்புகள்.", // TODO verify
+      },
+      safeHands10: {
+        name: "பாதுகாப்பான கைகள்", // TODO verify
+        description: "விருந்தோம்புநர் பாதுகாப்பானது என உறுதிப்படுத்திய பத்து ஒப்படைப்புகள்.", // TODO verify
+      },
+      steady4w: {
+        name: "நிலையானவர்", // TODO verify
+        description: "நான்கு வாரங்கள் எந்த மீட்பையும் ரத்து செய்யாமல்.", // TODO verify
+      },
+      katubeddaFridays: {
+        name: "வெள்ளிக்கிழமை வழக்கமானவர்", // TODO verify
+        description: "கட்டுபெத்த வெள்ளிக்கிழமை மூடல்கள் பணிக்கு உதவினார்.", // TODO verify
+      },
+    },
+  },
+  lab: {
+    title: "உருவகப்படுத்தப்பட்ட AI எப்படி செயல்படுகிறது", // TODO verify
+    intro: "ஒரு மாதிரிப் பட்டியலைத் தேர்ந்தெடுத்து கடிகாரத்தை நகர்த்தி ஒவ்வொரு விதியும் எப்படி மாறுகிறது எனப் பாருங்கள். ஒரே உள்ளீடு எப்போதும் ஒரே பதிலைத் தரும்.", // TODO verify
+    note: "இவை செயற்கைத் தரவில் உறுதியான விதிகள். உற்பத்தியில் பட்டியல் அடையாளம் மற்றும் முன்னறிவிப்பு பயிற்றுவிக்கப்பட்ட மாதிரிகளாக இருக்கும்; உணவுப் பாதுகாப்பு விதி அடிப்படையிலேயே இருக்கும்.", // TODO verify
+    backHome: "முகப்புக்குத் திரும்பு", // TODO verify
+    controls: {
+      title: "உள்ளீடுகள்", // TODO verify
+      listing: "மாதிரிப் பட்டியல்", // TODO verify
+      time: "தற்போதைய நேரம்", // TODO verify
+      timeHint: "வெள்ளி 11 டிசம்பர் 2026, இலங்கை நேரம்", // TODO verify
+      storage: "சேமிப்பு", // TODO verify
+      reset: "உள்ளீடுகளை மீட்டமை", // TODO verify
+    },
+    storage: {
+      room_temp: "அறை வெப்பநிலை", // TODO verify
+      hot_held: "சூடாக (60 °C க்கு மேல்)", // TODO verify
+      refrigerated: "குளிர்சாதனத்தில்", // TODO verify
+    },
+    listingMeta: "{donor} · {portions} பங்குகள் · {time} மணிக்கு சமைத்தது", // TODO verify
+    rule: "விதி, AI அல்ல", // TODO verify
+    why: "ஏன்?", // TODO verify
+    safety: {
+      title: "பாதுகாப்பு கடிகாரம்", // TODO verify
+      safeUntil: "{time} வரை பாதுகாப்பானது", // TODO verify
+      minutesLeft: "{minutes} நிமிடங்கள் மீதம்", // TODO verify
+      expiredAgo: "{minutes} நிமிடங்களுக்கு முன் காலாவதியானது", // TODO verify
+      locked: "பூட்டப்பட்டது: பொருத்த முடியாது.", // TODO verify
+    },
+    safetyStatus: {
+      safe: "பாதுகாப்பானது", // TODO verify
+      hurry: "விரைவு", // TODO verify
+      expired: "காலாவதி", // TODO verify
+    },
+    matches: {
+      blocked: "சோதனை இந்தப் பட்டியலைத் தடுத்ததால், அது தன்னார்வலர்களுக்கு ஒருபோதும் வழங்கப்படாது.", // TODO verify
+      title: "தரவரிசைப் பொருத்தங்கள்", // TODO verify
+      description: "ஒவ்வொரு தன்னார்வலர் மற்றும் தன்சல் மைய இணையும் 100 க்கு மதிப்பெண் பெற்றுள்ளது.", // TODO verify
+      rank: "தரம்", // TODO verify
+      volunteer: "தன்னார்வலர்", // TODO verify
+      point: "தன்சல் மையம்", // TODO verify
+      score: "மதிப்பெண்", // TODO verify
+      breakdown: "மதிப்பெண் விவரம்", // TODO verify
+      trip: "{minutes} நிமிடப் பயணம் · {time} மணிக்கு வருகை", // TODO verify
+      showing: "தகுதியான {total} விருப்பங்களில் முதல் {count}", // TODO verify
+      none: "இப்போது தகுதியான தன்னார்வலர் இல்லை", // TODO verify
+      noneBody: "ஒவ்வொரு விருப்பமும் குறைந்தது ஒரு கடுமையான விதியை மீறுகிறது. கீழே வடிகட்டப்பட்ட பட்டியலைப் பாருங்கள்.", // TODO verify
+      excludedTitle: "கடுமையான விதிகளால் {count} விருப்பங்கள் வடிகட்டப்பட்டன", // TODO verify
+      excludedHint: "கடுமையான விதிகள்: இப்போது கிடைப்பவர், போதுமான இடம், பாதுகாப்பு கடிகாரம் முடிவதற்கு 15 நிமிடங்கள் முன் வருகை, மையம் திறந்திருத்தல், வாராந்திர அறிவிப்பு வரம்புக்குள்.", // TODO verify
+      fairness: "நியாயம் −{points}", // TODO verify
+      scoreLabel: "100 இல் {score} மதிப்பெண்", // TODO verify
+    },
+    factor: {
+      timeMargin: "நேர இடைவெளி", // TODO verify
+      detour: "மாற்றுவழி", // TODO verify
+      capacity: "கொள்ளளவுப் பொருத்தம்", // TODO verify
+      demand: "மையத் தேவை", // TODO verify
+      dietary: "உணவுப் பொருத்தம்", // TODO verify
+    },
+    factorValue: "{label}: {weight} இல் {points}", // TODO verify
+    vehicle: {
+      walk: "நடந்து", // TODO verify
+      bicycle: "மிதிவண்டி", // TODO verify
+      scooter: "ஸ்கூட்டர்", // TODO verify
+      three_wheeler: "முச்சக்கர வண்டி", // TODO verify
+      car: "கார்", // TODO verify
+    },
+    difficulty: {
+      title: "சேகரிப்புச் சிரமம்", // TODO verify
+      easy: "எளிது", // TODO verify
+      moderate: "மிதமானது", // TODO verify
+      heavy: "கடினம்", // TODO verify
+      new_donor: "புதிய நன்கொடையாளர்", // TODO verify
+    },
+    forecast: {
+      title: "உபரி முன்னறிவிப்பு", // TODO verify
+      description: "{donor}, இந்த வெள்ளி", // TODO verify
+      range: "{low}–{high} பங்குகள்", // TODO verify
+      poya: "போயா நாள்", // TODO verify
+      rainy: "மழை மாலை", // TODO verify
+    },
+    screening: {
+      title: "பட்டியல் சோதனை", // TODO verify
+      ok: "குறிப்புகள் இல்லை", // TODO verify
+      check: "சரிபார்ப்பு தேவை", // TODO verify
+      block: "தடுக்கப்பட்டது", // TODO verify
+      never: "சோதனை தடுக்கவோ குறிக்கவோ மட்டுமே முடியும். அது ஒருபோதும் உணவை அங்கீகரிப்பதில்லை.", // TODO verify
+    },
+  },
   landing: {
     nav: {
       about: "இது ஏன் முக்கியம்", // TODO verify

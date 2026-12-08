@@ -3,7 +3,6 @@
 import { useRouter } from "next/navigation";
 import {
   CheckIcon,
-  ChevronDownIcon,
   ChevronsUpDownIcon,
   InfoIcon,
   LogOutIcon,
@@ -11,7 +10,6 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -122,46 +120,16 @@ function RoleMenuItems({ role }: { role: Role }) {
   );
 }
 
-/** Tablet/desktop: role switcher dropdown in the top bar, showing the role name. */
-export function TopBarRoleSwitcher({ role }: { role: Role }) {
-  const t = useT();
-  const Icon = ROLE_ICONS[role];
-  const roleLabel = t(ROLE_LABELS[role]);
-  const name = t(ROLE_PERSONAS[role].name);
-
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger
-        render={
-          <Button
-            variant="outline"
-            className="max-md:hidden"
-            aria-label={`${t("workspace.switchRole")}: ${roleLabel}, ${name}`}
-          />
-        }
-      >
-        <Icon aria-hidden data-icon="inline-start" />
-        <span className="max-w-40 truncate">{roleLabel}</span>
-        <ChevronDownIcon aria-hidden data-icon="inline-end" className="text-muted-foreground" />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" sideOffset={6} className="min-w-64">
-        <RoleMenuItems role={role} />
-      </DropdownMenuContent>
-    </DropdownMenu>
-  );
-}
-
 /**
- * Mobile: the same menu at the foot of the "More" sheet. Renders nothing on
- * tablet/desktop, where the top bar has the switcher.
+ * Signed-in user + role menu at the foot of the sidebar, at every width:
+ * the "More" sheet on mobile, the full sidebar on desktop and the icon rail
+ * (avatar only) on tablet.
  */
 export function RoleSwitcher({ role }: { role: Role }) {
   const t = useT();
   const { isMobile } = useSidebar();
   const name = t(ROLE_PERSONAS[role].name);
   const roleLabel = t(ROLE_LABELS[role]);
-
-  if (!isMobile) return null;
 
   return (
     <SidebarMenu>
@@ -186,7 +154,7 @@ export function RoleSwitcher({ role }: { role: Role }) {
             </div>
             <ChevronsUpDownIcon aria-hidden className="ml-auto size-4" />
           </DropdownMenuTrigger>
-          <DropdownMenuContent className="w-(--anchor-width) min-w-64 rounded-lg" side="top" align="end" sideOffset={4}>
+          <DropdownMenuContent className="w-(--anchor-width) min-w-64 rounded-lg" side={isMobile ? "top" : "right"} align="end" sideOffset={4}>
             <RoleMenuItems role={role} />
           </DropdownMenuContent>
         </DropdownMenu>

@@ -1,2 +1,9 @@
-// Placeholder: lib/engine barrel. See CLAUDE.md for what belongs here.
-export {};
+// Simulated AI + rules. Pure functions: no React, no clock (pass `now`).
+export * from "./explain";
+export * from "./time";
+export * from "./safety";
+export * from "./matching";
+export * from "./difficulty";
+export * from "./forecast";
+export * from "./screening";
+export * from "./points";
