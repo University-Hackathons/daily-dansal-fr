@@ -1,8 +1,10 @@
 "use client";
 
+import { PageContainer } from "@/components/shared/layout";
 import { SectionHeader } from "@/components/shared/section-header";
 import { useT } from "@/lib/i18n/use-t";
 import { ColourSwatches } from "./colour-swatches";
+import { LayoutSection } from "./layout-section";
 import {
   BadgesSection,
   ButtonsSection,
@@ -19,7 +21,7 @@ export function DesignSystemView() {
   const t = useT();
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:py-12">
+    <PageContainer className="block py-8 lg:py-12">
       <header className="space-y-6 border-b pb-8">
         <SectionHeader as="h1" title={t("designSystem.title")} description={t("designSystem.intro")} />
         <nav aria-label={t("designSystem.nav")}>
@@ -52,8 +54,9 @@ export function DesignSystemView() {
         <BadgesSection />
         <ToastsSection />
         <CardsSection />
+        <LayoutSection />
         <ModesSection />
       </main>
-    </div>
+    </PageContainer>
   );
 }

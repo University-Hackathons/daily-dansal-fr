@@ -53,6 +53,7 @@ export const SECTIONS = [
   { id: "badges", title: "designSystem.badges.title" },
   { id: "toasts", title: "designSystem.toasts.title" },
   { id: "cards", title: "designSystem.cards.title" },
+  { id: "layout", title: "designSystem.layout.title" },
   { id: "modes", title: "designSystem.modes.title" },
 ] as const satisfies readonly { id: string; title: TranslationKey }[];
 

@@ -410,5 +410,53 @@ export const en = {
       description:
         "Saved on this device. They set data-text and data-contrast on the <html> element, so the whole app responds.",
     },
+    layout: {
+      title: "Layout & responsive patterns",
+      description:
+        "A real responsive web app, never a phone mock-up. Write styles for 360px first, then add md (768px) and lg (1024px) changes. Resize this window to see each pattern switch.",
+      appShellTitle: "AppShell",
+      appShellBody:
+        "Every role workspace renders inside AppShell. Each role passes its own navigation items as props.",
+      appShellMobile: "Below 768px: top bar and bottom navigation. \"More\" opens the full menu as a sheet.",
+      appShellTablet: "768–1023px: sidebar collapsed to an icon rail, with labels as tooltips. It can be expanded.",
+      appShellDesktop: "1024px and up: full sidebar with labels, plus the top bar.",
+      breakpointMobile: "Mobile",
+      breakpointTablet: "Tablet",
+      breakpointDesktop: "Desktop",
+      appShellLive: "Open a live workspace",
+      pageContainerTitle: "PageContainer",
+      pageContainerBody:
+        "Centres page content and adds the standard gutters (16px, 24px from 640px, 32px from 1024px). Widths: narrow (max-w-3xl), default (max-w-6xl), wide (max-w-7xl).",
+      pageContainerNarrow: "narrow · forms and reading",
+      pageContainerDefault: "default · most pages",
+      pageContainerWide: "wide · dense dashboards",
+      tableTitle: "Cards → table",
+      tableBody:
+        "Lists of records are stacked cards on mobile and a table from 768px, where scanning columns helps. Wide tables scroll inside their own area, never the page.",
+      tableCaption: "Example rescues (synthetic)",
+      colFood: "Food",
+      colDonor: "Donor",
+      colSafeUntil: "Safe until",
+      colStatus: "Status",
+      sampleRice: "Rice and curry · 40 portions",
+      sampleBread: "Bread and buns · 25 portions",
+      sampleKottu: "Vegetable kottu · 18 portions",
+      dialogTitle: "ResponsiveDialog",
+      dialogBody:
+        "One component, same props: a bottom sheet (Drawer) below 768px and a centred Dialog from 768px.",
+      dialogOpen: "Open example",
+      dialogExampleTitle: "Confirm pickup",
+      dialogExampleDescription: "Sunrise Bakery · Rice and curry, 40 portions. Safe until 9:30 pm.",
+      dialogExampleBody: "Bring an insulated bag. The host checks the food on arrival.",
+      dialogCancel: "Cancel",
+      dialogConfirm: "Confirm pickup",
+      dialogConfirmed: "Pickup confirmed (example only).",
+      stickyTitle: "StickyActionBar",
+      stickyBody:
+        "The page's primary action. On mobile it sticks to the bottom of the screen, above the bottom navigation, with full-width buttons. From 768px it sits inline, right-aligned.",
+      stickyFiller: "Form fields would go here. Scroll on a phone and the actions stay in reach.",
+      stickySecondary: "Save draft",
+      stickyPrimary: "Publish listing",
+    },
   },
 } as const;

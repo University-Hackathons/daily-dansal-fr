@@ -31,7 +31,8 @@ export interface AppShellProps {
  * - Mobile (< 768px): TopBar + BottomNav; "More" opens the Sidebar as a sheet.
  * - Tablet (768–1023px): Sidebar collapsed to an icon rail, expandable.
  * - Desktop (≥ 1024px): full Sidebar with labels + TopBar.
- * Navigation is passed in, so each role gets its own.
+ * Navigation is passed in, so each role gets its own. Horizontal gutters
+ * come from PageContainer; pages should always render inside one.
  */
 export function AppShell({
   navGroups,
@@ -53,14 +54,14 @@ export function AppShell({
     <SidebarProvider
       open={isTablet ? tabletOpen : desktopOpen}
       onOpenChange={isTablet ? setTabletOpen : setDesktopOpen}
-      className="min-h-[calc(100svh-var(--ribbon-h))]"
+      className="min-h-[calc(100svh-var(--ribbon-h))] [--bottom-nav-offset:calc(4rem+1px+env(safe-area-inset-bottom))] md:[--bottom-nav-offset:0px]"
     >
       <AppSidebar groups={navGroups} brandHref={brandHref} footer={sidebarFooter} />
       <SidebarInset>
         <TopBar title={current ? t(current.label) : undefined} brandHref={brandHref} />
         <div
           id="main"
-          className="flex w-full min-w-0 flex-1 flex-col gap-4 bg-background p-4 text-foreground max-md:pb-[calc(5rem+env(safe-area-inset-bottom))] lg:gap-6 lg:p-6"
+          className="flex w-full min-w-0 flex-1 flex-col gap-4 bg-background py-4 text-foreground max-md:pb-[calc(var(--bottom-nav-offset)+1rem)] lg:gap-6 lg:py-6"
         >
           {children}
         </div>
