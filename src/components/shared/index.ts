@@ -1,6 +1,5 @@
 export { DisplaySettings, type DisplaySettingsProps } from "./display-settings";
 export { EmptyState, type EmptyStateProps } from "./empty-state";
-export { FeaturePhoneFrame, type FeaturePhoneFrameProps } from "./feature-phone-frame";
 export { PreferencesSync } from "./preferences-sync";
 export { PrototypeRibbon } from "./prototype-ribbon";
 export { Providers } from "./providers";
@@ -15,3 +14,5 @@ export {
   type StatusBadgeProps,
 } from "./status-badge";
 export { T } from "./t";
+export { ResponsiveDialog, type ResponsiveDialogProps } from "./responsive-dialog";
+export { StickyActionBar, type StickyActionBarProps } from "./sticky-action-bar";

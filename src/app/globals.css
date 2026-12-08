@@ -194,9 +194,15 @@
   --focus: oklch(1 0 0);
 }
 
-/* Height of the fixed PrototypeRibbon. Sticky and fixed UI offsets by it. */
+/* Height of the fixed PrototypeRibbon. Sticky and fixed UI offsets by it.
+   Slimmer on phones so it costs as little vertical space as possible. */
 :root {
-  --ribbon-h: 1.75rem;
+  --ribbon-h: 1.375rem;
+}
+@media (min-width: 768px) {
+  :root {
+    --ribbon-h: 1.75rem;
+  }
 }
 
 @layer base {

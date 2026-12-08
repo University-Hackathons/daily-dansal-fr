@@ -6,13 +6,7 @@ import { CheckIcon, ChevronsUpDownIcon, InfoIcon, LogOutIcon, SlidersHorizontalI
 import { toast } from "sonner";
 import { DisplaySettings } from "@/components/shared/display-settings";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { ResponsiveDialog } from "@/components/shared/responsive-dialog";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -50,8 +44,8 @@ function initials(name: string) {
 }
 
 /**
- * Sidebar footer menu: who you're viewing as, a role switcher (no login,
- * CLAUDE.md rule 1), display settings, and a link back to the landing page.
+ * Sidebar footer menu: who you're viewing as, a role switcher (workspaces
+ * are never gated, CLAUDE.md rule 1), display settings, and a link back to the landing page.
  * Must render inside the AppShell sidebar.
  */
 export function RoleSwitcher({ role }: { role: Role }) {
@@ -148,15 +142,14 @@ export function RoleSwitcher({ role }: { role: Role }) {
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>
-        <Dialog open={settingsOpen} onOpenChange={setSettingsOpen}>
-          <DialogContent className="sm:max-w-lg">
-            <DialogHeader>
-              <DialogTitle className="text-lg">{t("workspace.displaySettings")}</DialogTitle>
-              <DialogDescription>{t("workspace.displaySettingsDescription")}</DialogDescription>
-            </DialogHeader>
-            <DisplaySettings />
-          </DialogContent>
-        </Dialog>
+        <ResponsiveDialog
+          open={settingsOpen}
+          onOpenChange={setSettingsOpen}
+          title={t("workspace.displaySettings")}
+          description={t("workspace.displaySettingsDescription")}
+        >
+          <DisplaySettings />
+        </ResponsiveDialog>
       </SidebarMenuItem>
     </SidebarMenu>
   );

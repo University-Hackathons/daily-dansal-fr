@@ -10,7 +10,7 @@ import { useT } from "@/lib/i18n/use-t";
 export function DemoPlaceholder() {
   const t = useT();
   return (
-    <main id="main" className="flex flex-1 px-4 py-12 sm:px-6">
+    <main id="main" className="flex flex-1 py-12">
       <PageContainer width="narrow" title={t("demo.title")}>
         <EmptyState
           icon={PlayIcon}

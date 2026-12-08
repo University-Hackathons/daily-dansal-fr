@@ -20,8 +20,8 @@ export interface PageContainerProps {
 }
 
 /**
- * Centres page content at a readable width inside AppShell. AppShell already
- * adds the outer gutters, so pages only handle their own internal spacing.
+ * Centres page content at a readable width with the standard gutters
+ * (px-4 sm:px-6 lg:px-8). AppShell adds only vertical padding.
  */
 export function PageContainer({
   title,
@@ -34,7 +34,7 @@ export function PageContainer({
   return (
     <div
       data-slot="page-container"
-      className={cn("mx-auto flex w-full flex-col gap-6", WIDTHS[width], className)}
+      className={cn("mx-auto flex w-full flex-col gap-6 px-4 sm:px-6 lg:px-8", WIDTHS[width], className)}
     >
       {title ? <SectionHeader title={title} description={description} action={actions} /> : null}
       {children}

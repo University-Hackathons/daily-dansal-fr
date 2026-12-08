@@ -21,7 +21,7 @@ function BrandLink({ className, onClick }: { className?: string; onClick?: () =>
     <Link
       href="/"
       onClick={onClick}
-      className={cn("flex min-h-11 items-center gap-2 text-lg font-bold", className)}
+      className={cn("flex min-h-11 shrink-0 items-center gap-2 text-lg font-bold whitespace-nowrap", className)}
     >
       <BrandMark />
       {t("landing.brand")}
