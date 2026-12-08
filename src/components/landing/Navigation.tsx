@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { MenuIcon, XIcon } from "lucide-react";
-import { MotionConfig, motion, useMotionValueEvent, useScroll } from "motion/react";
+import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import { GUIDED_DEMO_HREF, SIGN_IN_HREF, landingSectionIds } from "@/components/landing/sections";
 import { BrandMark } from "@/components/shared/layout/brand-mark";
 import { LanguageSwitcher } from "@/components/shared/language-switcher";
@@ -45,8 +45,8 @@ export const Navigation = () => {
   useMotionValueEvent(scrollY, "change", (latest) => setIsScrolled(latest > 50));
 
   return (
-    // Respect the OS "reduce motion" setting for every animation below.
-    <MotionConfig reducedMotion="user">
+    // Reduced motion is handled by the app-wide MotionConfig in <Providers>.
+    <>
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: isScrolled ? 1 : 0 }}
@@ -170,6 +170,6 @@ export const Navigation = () => {
           </div>
         </SheetContent>
       </Sheet>
-    </MotionConfig>
+    </>
   );
 };

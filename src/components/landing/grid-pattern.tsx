@@ -12,7 +12,7 @@ export interface GridPatternProps extends ComponentProps<"svg"> {
 export function GridPattern({ size = 20, squares = [], className, ...props }: GridPatternProps) {
   const id = useId();
   return (
-    <svg aria-hidden className={cn("absolute inset-0 size-full", className)} {...props}>
+    <svg aria-hidden data-low-data-hide className={cn("absolute inset-0 size-full", className)} {...props}>
       <defs>
         <pattern id={id} width={size} height={size} patternUnits="userSpaceOnUse" x="-12" y="4">
           <path d={`M.5 ${size}V.5H${size}`} fill="none" />

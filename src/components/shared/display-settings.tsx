@@ -1,7 +1,16 @@
 "use client";
 
 import { useId } from "react";
-import { ContrastIcon, LanguagesIcon, MoonIcon, TypeIcon, type LucideIcon } from "lucide-react";
+import {
+  ContrastIcon,
+  GaugeIcon,
+  LanguagesIcon,
+  MoonIcon,
+  PauseIcon,
+  TypeIcon,
+  type LucideIcon,
+} from "lucide-react";
+import { toast } from "sonner";
 import { Label } from "@/components/ui/label";
 import {
   Select,
@@ -11,9 +20,11 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
+import { useReducedMotionPreference } from "@/hooks/use-reduced-motion-preference";
 import { cn } from "@/lib/utils";
-import { useT } from "@/lib/i18n/use-t";
-import { LOCALES, type Locale } from "@/lib/i18n/types";
+import { useLanguage } from "@/lib/i18n/language-provider";
+import { translate } from "@/lib/i18n/translate";
+import { LOCALES, type Locale, type TranslationKey } from "@/lib/i18n/types";
 import { usePreferences } from "@/lib/store/preferences";
 
 function SettingRow({
@@ -22,12 +33,14 @@ function SettingRow({
   hint,
   checked,
   onCheckedChange,
+  disabled,
 }: {
   icon: LucideIcon;
   label: string;
   hint: string;
   checked: boolean;
   onCheckedChange: (checked: boolean) => void;
+  disabled?: boolean;
 }) {
   const id = useId();
   return (
@@ -46,6 +59,7 @@ function SettingRow({
         aria-describedby={`${id}-hint`}
         checked={checked}
         onCheckedChange={onCheckedChange}
+        disabled={disabled}
       />
     </div>
   );
@@ -55,45 +69,53 @@ export interface DisplaySettingsProps {
   className?: string;
 }
 
-/** Large text, high contrast, dark mode and language: saved on this device. */
+/**
+ * Language, large text, high contrast, low-data mode, reduced motion and dark
+ * mode. Saved on this device; every change is confirmed with a toast.
+ */
 export function DisplaySettings({ className }: DisplaySettingsProps) {
-  const t = useT();
+  const { language, setLanguage, t } = useLanguage();
   const languageId = useId();
-  const { textSize, contrast, theme, locale, setTextSize, setContrast, setTheme, setLocale } =
-    usePreferences();
+  const {
+    largeText,
+    highContrast,
+    lowDataMode,
+    theme,
+    setLargeText,
+    setHighContrast,
+    setLowDataMode,
+    setReducedMotion,
+    setTheme,
+  } = usePreferences();
+  const reduceMotion = useReducedMotionPreference();
+
+  const toggle = (label: TranslationKey, apply: (on: boolean) => void) => (on: boolean) => {
+    apply(on);
+    toast.success(t(on ? "settings.toastOn" : "settings.toastOff", { setting: t(label) }), {
+      id: "settings",
+    });
+  };
 
   return (
     <div data-slot="display-settings" className={cn("divide-y", className)}>
-      <SettingRow
-        icon={TypeIcon}
-        label={t("settings.largeText")}
-        hint={t("settings.largeTextHint")}
-        checked={textSize === "large"}
-        onCheckedChange={(on) => setTextSize(on ? "large" : "normal")}
-      />
-      <SettingRow
-        icon={ContrastIcon}
-        label={t("settings.highContrast")}
-        hint={t("settings.highContrastHint")}
-        checked={contrast === "high"}
-        onCheckedChange={(on) => setContrast(on ? "high" : "normal")}
-      />
-      <SettingRow
-        icon={MoonIcon}
-        label={t("settings.darkMode")}
-        hint={t("settings.darkModeHint")}
-        checked={theme === "dark"}
-        onCheckedChange={(on) => setTheme(on ? "dark" : "light")}
-      />
       <div className="flex min-h-14 flex-wrap items-center gap-3 py-2">
         <LanguagesIcon className="size-5 shrink-0 text-muted-foreground" aria-hidden />
         <Label id={languageId} className="flex-1 text-base font-medium">
           {t("settings.language")}
         </Label>
         <Select
-          value={locale}
+          value={language}
           onValueChange={(value) => {
-            if (value) setLocale(value as Locale);
+            if (!value) return;
+            const next = value as Locale;
+            setLanguage(next);
+            // Confirm in the language just chosen.
+            toast.success(
+              translate(next, "settings.toastLanguage", {
+                language: translate(next, `settings.languages.${next}`),
+              }),
+              { id: "settings" },
+            );
           }}
           items={LOCALES.map((l) => ({ value: l, label: t(`settings.languages.${l}`) }))}
         >
@@ -109,6 +131,42 @@ export function DisplaySettings({ className }: DisplaySettingsProps) {
           </SelectContent>
         </Select>
       </div>
+      <SettingRow
+        icon={TypeIcon}
+        label={t("settings.largeText")}
+        hint={t("settings.largeTextHint")}
+        checked={largeText}
+        onCheckedChange={toggle("settings.largeText", setLargeText)}
+      />
+      <SettingRow
+        icon={ContrastIcon}
+        label={t("settings.highContrast")}
+        hint={t("settings.highContrastHint")}
+        checked={highContrast}
+        onCheckedChange={toggle("settings.highContrast", setHighContrast)}
+      />
+      <SettingRow
+        icon={GaugeIcon}
+        label={t("settings.lowData")}
+        hint={t("settings.lowDataHint")}
+        checked={lowDataMode}
+        onCheckedChange={toggle("settings.lowData", setLowDataMode)}
+      />
+      <SettingRow
+        icon={PauseIcon}
+        label={t("settings.reducedMotion")}
+        hint={t(lowDataMode ? "settings.reducedMotionLowData" : "settings.reducedMotionHint")}
+        checked={reduceMotion}
+        disabled={lowDataMode}
+        onCheckedChange={toggle("settings.reducedMotion", setReducedMotion)}
+      />
+      <SettingRow
+        icon={MoonIcon}
+        label={t("settings.darkMode")}
+        hint={t("settings.darkModeHint")}
+        checked={theme === "dark"}
+        onCheckedChange={toggle("settings.darkMode", (on) => setTheme(on ? "dark" : "light"))}
+      />
     </div>
   );
 }

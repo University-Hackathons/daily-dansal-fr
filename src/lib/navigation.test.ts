@@ -18,8 +18,8 @@ describe("roleFromPath", () => {
 
 describe("isNavItemActive", () => {
   it("matches nested paths unless exact", () => {
-    expect(isNavItemActive("/donor/listings/42", "/donor/listings")).toBe(true);
-    expect(isNavItemActive("/donor/listings", "/donor", true)).toBe(false);
+    expect(isNavItemActive("/donor/records/42", "/donor/records")).toBe(true);
+    expect(isNavItemActive("/donor/records", "/donor", true)).toBe(false);
     expect(isNavItemActive("/donor/", "/donor", true)).toBe(true);
   });
 });
@@ -30,13 +30,28 @@ describe("navigation per role", () => {
     expect(hrefs.every((href) => href.startsWith("/host"))).toBe(true);
   });
 
-  it("keeps bottom tabs to four plus More", () => {
-    expect(getMobileTabs("volunteer")).toHaveLength(4);
+  it("gives each role the pages from the brief", () => {
+    const labels = (role: "donor" | "volunteer" | "host") =>
+      getMobileTabs(role).map((item) => item.href);
+    expect(labels("donor")).toEqual(["/donor", "/donor/new", "/donor/records", "/donor/profile"]);
+    expect(labels("volunteer")).toEqual([
+      "/volunteer",
+      "/volunteer/active",
+      "/volunteer/adopted",
+      "/volunteer/profile",
+    ]);
+    expect(labels("host")).toEqual(["/host", "/host/broadcast", "/host/history"]);
+  });
+
+  it("keeps the bottom nav to four items plus More", () => {
+    for (const role of ["donor", "volunteer", "host"] as const) {
+      expect(getMobileTabs(role).length).toBeLessThanOrEqual(4);
+    }
   });
 
   it("picks the most specific tab", () => {
     const tabs = getMobileTabs("donor");
-    expect(activeBottomNavId("/donor", tabs)).toBe("donorDashboard");
-    expect(activeBottomNavId("/donor/listings/7", tabs)).toBe("myListings");
+    expect(activeBottomNavId("/donor", tabs)).toBe("donorHome");
+    expect(activeBottomNavId("/donor/records/7", tabs)).toBe("records");
   });
 });

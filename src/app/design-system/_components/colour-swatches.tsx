@@ -64,7 +64,7 @@ function subscribe(onChange: () => void) {
   const observer = new MutationObserver(onChange);
   observer.observe(document.documentElement, {
     attributes: true,
-    attributeFilter: ["class", "data-contrast", "data-text"],
+    attributeFilter: ["class", "data-contrast", "data-text", "data-low-data"],
   });
   return () => observer.disconnect();
 }

@@ -10,3 +10,6 @@ export const GUIDED_DEMO_HREF = "/test";
 
 /** Demo sign-in / register (frontend only). */
 export const SIGN_IN_HREF = "/auth";
+
+/** What the recipient's shared basic phone receives (SMS only, no account). */
+export const SMS_INBOX_HREF = "/sms";

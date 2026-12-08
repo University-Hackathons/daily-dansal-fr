@@ -38,41 +38,21 @@ export const si: PartialDictionary = {
     signOut: "නික්මෙන්න", // TODO verify
     signedOut: "නික්මුණා.", // TODO verify
     viewingAs: "ලෙස බලමින්", // TODO verify
-    displaySettings: "දර්ශන සැකසුම්", // TODO verify
-    displaySettingsDescription:
-      "අකුරු ප්‍රමාණය, වෙනස, තේමාව සහ භාෂාව. මෙම උපාංගයේ සුරැකේ.", // TODO verify
     backToLanding: "Daily Dansal ගැන", // TODO verify
     placeholderTitle: "මෙම තිරය ළඟදීම", // TODO verify
     placeholderBody:
       "පිරිසැලසුම, සංචාලනය සහ භූමිකා මාරුව ක්‍රියා කරයි. විශේෂාංගය පසු පියවරකදී ගොඩනැගේ.", // TODO verify
-    groups: {
-      overview: "දළ විශ්ලේෂණය", // TODO verify
-      food: "ආහාර", // TODO verify
-      missions: "මෙහෙයුම්", // TODO verify
-      point: "දන්සල් ස්ථානය", // TODO verify
-      impact: "බලපෑම", // TODO verify
-    },
     nav: {
-      dashboard: "උපකරණ පුවරුව", // TODO verify
-      listFood: "ආහාර ලැයිස්තුගත කරන්න", // TODO verify
-      myListings: "මගේ ලැයිස්තු", // TODO verify
-      missions: "මෙහෙයුම්", // TODO verify
-      myRoute: "මගේ මාර්ගය", // TODO verify
-      rewards: "විශ්වසනීයත්ව ත්‍යාග", // TODO verify
-      incoming: "පැමිණෙන ආහාර", // TODO verify
-      checkIn: "QR ලියාපදිංචිය", // TODO verify
-      impact: "බලපෑම", // TODO verify
-      mealsServed: "සැපයූ ආහාර වේල්", // TODO verify
-    },
-    tabs: {
       home: "මුල් පිටුව", // TODO verify
-      list: "ලැයිස්තු", // TODO verify
-      listings: "ලැයිස්තු", // TODO verify
+      newListing: "නව ලැයිස්තුව", // TODO verify
+      records: "වාර්තා", // TODO verify
+      profile: "පැතිකඩ", // TODO verify
       missions: "මෙහෙයුම්", // TODO verify
-      route: "මාර්ගය", // TODO verify
-      incoming: "පැමිණෙන", // TODO verify
-      checkIn: "ලියාපදිංචිය", // TODO verify
-      impact: "බලපෑම", // TODO verify
+      active: "ක්‍රියාත්මක", // TODO verify
+      adopted: "භාරගත්", // TODO verify
+      tonight: "අද රාත්‍රිය", // TODO verify
+      broadcast: "නිවේදනය", // TODO verify
+      history: "ඉතිහාසය", // TODO verify
     },
   },
   home: {
@@ -100,7 +80,16 @@ export const si: PartialDictionary = {
     estimate: "ඇස්තමේන්තුව", // TODO verify
   },
   settings: {
-    title: "දර්ශනය", // TODO verify
+    title: "සැකසුම්", // TODO verify
+    description: "භාෂාව, අකුරු, වෙනස, දත්ත සහ චලනය. මෙම උපාංගයේ සුරැකේ.", // TODO verify
+    lowData: "අඩු දත්ත ප්‍රකාරය", // TODO verify
+    lowDataHint: "රූප, ප්‍රස්ථාර සහ සජීවිකරණ සඟවයි. මන්දගාමී හෝ මිල අධික සම්බන්ධතා සඳහා හොඳයි.", // TODO verify
+    reducedMotion: "චලනය අඩු කරන්න", // TODO verify
+    reducedMotionHint: "සජීවිකරණ නවත්වයි. ඔබේ උපාංග සැකසුමෙන් ආරම්භ වේ.", // TODO verify
+    reducedMotionLowData: "අඩු දත්ත ප්‍රකාරය ක්‍රියාත්මක විට සැමවිටම ක්‍රියාත්මකයි.", // TODO verify
+    toastOn: "{setting}: ක්‍රියාත්මකයි", // TODO verify
+    toastOff: "{setting}: අක්‍රියයි", // TODO verify
+    toastLanguage: "භාෂාව: {language}", // TODO verify
     largeText: "විශාල අකුරු", // TODO verify
     largeTextHint: "සියලු අකුරු විශාල කරයි (18px පදනම).", // TODO verify
     highContrast: "ඉහළ වෙනස", // TODO verify
@@ -108,6 +97,20 @@ export const si: PartialDictionary = {
     darkMode: "අඳුරු ප්‍රකාරය", // TODO verify
     darkModeHint: "අඳුරු පසුබිමක ලා පැහැති අකුරු.", // TODO verify
     language: "භාෂාව", // TODO verify
+  },
+  notifications: {
+    title: "දැනුම්දීම්", // TODO verify
+    emptyTitle: "තවම දැනුම්දීම් නැත", // TODO verify
+    emptyBody: "ගැළපීම්, එකතු කිරීම් සහ ආරක්ෂක ඇඟවීම් මෙහි පෙන්වයි.", // TODO verify
+  },
+  offline: {
+    message: "ඔබ නොබැඳි ය. මූලාකෘතිය මෙම උපාංගයේ දිගටම ක්‍රියා කරයි.", // TODO verify
+  },
+  sms: {
+    title: "SMS එන ලිපි", // TODO verify
+    description: "හවුල් සාමාන්‍ය දුරකථනයකට ලැබෙන දේ. යෙදුමක් නැත, ගිණුමක් නැත, නමක් සටහන් නොවේ.", // TODO verify
+    placeholderBody: "SMS එන ලිපි පසු පියවරකදී ගොඩනැගේ.", // TODO verify
+    backHome: "මුල් පිටුවට", // TODO verify
   },
   landing: {
     nav: {
@@ -170,7 +173,7 @@ export const si: PartialDictionary = {
       hostLink: "සත්කාරක වැඩබිම විවෘත කරන්න", // TODO verify
       recipientTitle: "ලබන්නා · සාමාන්‍ය දුරකථන SMS", // TODO verify
       recipientDescription: "හවුලේ භාවිත කරන සාමාන්‍ය දුරකථනයකින් SMS හරහා අද ආහාර සොයා ගනී. යෙදුමක් නැත, ගිණුමක් නැත, නමක් සටහන් නොවේ.", // TODO verify
-      recipientNote: "SMS අනුකාරකය ළඟදීම", // TODO verify
+      recipientLink: "SMS එන ලිපි බලන්න", // TODO verify
     },
     footer: {
       copyright: "© 2026 Team Blind Bandits · NEXUS 2026 මූලාකෘතිය · සියලු දත්ත කෘත්‍රිමයි", // TODO verify
