@@ -112,6 +112,202 @@ export const si: PartialDictionary = {
     placeholderBody: "SMS එන ලිපි පසු පියවරකදී ගොඩනැගේ.", // TODO verify
     backHome: "මුල් පිටුවට", // TODO verify
   },
+  engine: {
+    safety: {
+      explain: {
+        room_temp: "{cookedAt} ට පිසූ අතර කාමර උෂ්ණත්වයේ තබා ඇත: පැය {hours} ක් ආරක්ෂිතයි (WHO Five Keys), එබැවින් {safeUntil} දක්වා.", // TODO verify
+        hot_held: "{cookedAt} ට පිසූ අතර 60 °C ට වඩා උණුසුම්ව තබා ඇත: පැය {hours} ක් ආරක්ෂිතයි, එබැවින් {safeUntil} දක්වා.", // TODO verify
+        refrigerated: "{cookedAt} ට පිසූ අතර ශීතකරණයේ තබා ඇත: පැය {hours} ක් ආරක්ෂිතයි, එබැවින් {safeUntil} දක්වා.", // TODO verify
+      },
+    },
+    match: {
+      exclude: {
+        expired: "ලැයිස්තුව කල් ඉකුත් වී ඇත, එබැවින් එය අගුළු දමා ඇති අතර ගැළපිය නොහැක.", // TODO verify
+        unavailable: "{name} දැන් ලබා ගත නොහැක.", // TODO verify
+        capacity: "{name} ට කොටස් {capacity} ක් ගෙන යා හැකි නමුත් මෙම ලැයිස්තුවේ {portions} ක් ඇත.", // TODO verify
+        tooSlow: "{name} {arrival} ට පැමිණෙනු ඇත, එය අවසන් ආරක්ෂිත පැමිණීමට ({latest}) පසුවය.", // TODO verify
+        pointClosed: "පැමිණෙන වේලාවේදී ({arrival}) {point} වසා ඇත.", // TODO verify
+        notificationCap: "{name} ට මෙම සතියේ දැනුම්දීම් {cap} ක් (සීමාව) දැනටමත් ලැබී ඇත.", // TODO verify
+      },
+      reason: {
+        timeMargin: "ආරක්ෂක ඔරලෝසුව අවසන් වීමට මිනිත්තු {minutes} කට පෙර පැමිණේ.", // TODO verify
+        timeLate: "ආරක්ෂක සීමාවට ඉතා ආසන්නව පැමිණෙනු ඇත.", // TODO verify
+        onRoute: "නැවතුම් දෙකම {name} ගේ සුපුරුදු මාර්ගයේ ඇත.", // TODO verify
+        detour: "{name} ගේ සුපුරුදු මාර්ගයෙන් මිනිත්තු {minutes} ක අපගමනයක්.", // TODO verify
+        capacity: "කොටස් {capacity} න් {portions} ක් ගෙන යයි.", // TODO verify
+        demandAll: "{point} ට අද රාත්‍රියේ තවමත් ආහාර වේල් {meals} ක් පමණ අවශ්‍යයි.", // TODO verify
+        demandPart: "{point} ට අද රාත්‍රියේ තවත් ආහාර වේල් {meals} ක් පමණක් ගත හැක.", // TODO verify
+        dietaryNone: "{point} හි ආහාර සීමා නැත.", // TODO verify
+        dietaryMet: "{point} හි ආහාර අවශ්‍යතා සපුරයි.", // TODO verify
+        dietaryMissed: "{point} හි ආහාර අවශ්‍යතා සපුරන්නේ නැත.", // TODO verify
+        fairness: "{name} ට අද දැනටමත් බේරා ගැනීම් {offers} ක් පිරිනමා ඇත, එබැවින් අනෙක් අයට අවස්ථාව (−{penalty}).", // TODO verify
+      },
+    },
+    difficulty: {
+      reason: {
+        newDonor: "මෙම පරිත්‍යාගශීලියා සමඟ පෙර බේරා ගැනීම් {count} ක් පමණි: පළපුරුදු ස්වේච්ඡා සේවකයෙකු යෝජනා කෙරේ.", // TODO verify
+        manyPortions: "කොටස් {portions} ක් විශාල බරකි.", // TODO verify
+        somePortions: "කොටස් {portions} සඳහා විශාල බෑගයක් අවශ්‍යයි.", // TODO verify
+        slowHandover: "මෙහි භාර දීම සාමාන්‍යයෙන් මිනිත්තු {minutes} ක් පමණ ගතවේ.", // TODO verify
+        someWait: "භාර දීමේදී කෙටි රැඳීමක් අපේක්ෂා කරන්න (මිනිත්තු {minutes} ක් පමණ).", // TODO verify
+        hotHeld: "උණු ආහාර සඳහා පරිවරණය කළ බඳුනක් අවශ්‍යයි.", // TODO verify
+        easy: "කුඩා බරක් (කොටස් {portions}) සහ ඉක්මන් භාර දීම් (මිනිත්තු {minutes} ක් පමණ).", // TODO verify
+      },
+    },
+    forecast: {
+      method: "පසුගිය එකම සතියේ දින සවස් {count} ක සාමාන්‍යය ({mean} ± {sd} කොටස්), පොහොය සහ වැසි දින හැර.", // TODO verify
+      methodPoya: "පසුගිය එකම සතියේ දින සවස් {count} ක සාමාන්‍යය ({mean} ± {sd} කොටස්), පොහොය දිනයක් නිසා ×1.3.", // TODO verify
+      methodRain: "පසුගිය එකම සතියේ දින සවස් {count} ක සාමාන්‍යය ({mean} ± {sd} කොටස්), වැස්ස නිසා ×0.8.", // TODO verify
+      methodPoyaRain: "පසුගිය එකම සතියේ දින සවස් {count} ක සාමාන්‍යය ({mean} ± {sd} කොටස්), පොහොයට ×1.3 සහ වැස්සට ×0.8.", // TODO verify
+      methodNoData: "අනාවැකි කීමට තවම ප්‍රමාණවත් ඉතිහාසයක් නැත.", // TODO verify
+    },
+    screening: {
+      block: {
+        expired: "ආරක්ෂක ඔරලෝසු සීමාව ඉක්මවා ඇත.", // TODO verify
+        rawAtRoomTemp: "අමු මස් හෝ මාළු කාමර උෂ්ණත්වයේ තබා ඇත.", // TODO verify
+      },
+      check: {
+        dairyEgg: "කිරි හෝ බිත්තර ආහාරයක් මිනිත්තු {minutes} ක් කාමර උෂ්ණත්වයේ.", // TODO verify
+        large: "කොටස් {portions} ක් අසාමාන්‍ය ලෙස විශාලයි: ගණන තහවුරු කරන්න.", // TODO verify
+        allergens: "පරිත්‍යාගශීලියා ආසාත්මිකතා තහවුරු කර නැත.", // TODO verify
+      },
+      ok: "කිසිදු නීතියක් මෙම ලැයිස්තුව සලකුණු කළේ නැත. පැමිණි විට සත්කාරකයා තවමත් එය පරීක්ෂා කරයි.", // TODO verify
+    },
+    points: {
+      rejected: "ආහාර ස්ථානයේදී ප්‍රතික්ෂේප විය: සැමට ලකුණු 0 යි.", // TODO verify
+      cancelled: "අවලංගු කළ බේරා ගැනීම් සඳහා ලකුණු නැත.", // TODO verify
+      pending: "සත්කාරකයා ආරක්ෂිතව ලැබුණු බව තහවුරු කළ පසු පමණක් ලකුණු ලැබේ.", // TODO verify
+      confirmed: "සත්කාරකයා ආරක්ෂිතව ලැබුණු බව තහවුරු කළේය: +{points}.", // TODO verify
+      onTime: "නියමිත වේලාවට: +{points}.", // TODO verify
+      capped: "දෛනික ලකුණු සීමාව {cap} ළඟා විය.", // TODO verify
+    },
+  },
+  data: {
+    listings: {
+      buns: "මාළු බනිස් සහ තේ බනිස්", // TODO verify
+      rice: "එළවළු බත් සහ කරි", // TODO verify
+      kottu: "චිකන් කොත්තු", // TODO verify
+      biryani: "බිත්තර සමඟ චිකන් බුරියානි", // TODO verify
+      rawFish: "අමු මාළු (නොපිසූ)", // TODO verify
+      stringHoppers: "ඉඳිආප්ප සහ පරිප්පු කරි", // TODO verify
+    },
+    missions: {
+      katubeddaFridays: {
+        title: "කටුබැද්ද සිකුරාදා වසා දැමීම්", // TODO verify
+        description: "සිකුරාදා සවස වසා දමන විට කැම්පස් ආශ්‍රිත කුස්සිවලින් එකතු කරන්න.", // TODO verify
+      },
+      galleRoadLate: {
+        title: "ගාලු පාර රාත්‍රී මුර", // TODO verify
+        description: "රත්මලාන සහ ගල්කිස්ස අතර රාත්‍රී කොත්තු කඩ ආවරණය කරන්න.", // TODO verify
+      },
+    },
+    badges: {
+      onTime5: {
+        name: "නියම වෙලාවට", // TODO verify
+        description: "ආරක්ෂක සීමාවට පෙර පිළිවෙළින් එකතු කිරීම් පහක්.", // TODO verify
+      },
+      safeHands10: {
+        name: "ආරක්ෂිත අත්", // TODO verify
+        description: "සත්කාරකයා ආරක්ෂිත බව තහවුරු කළ භාර දීම් දහයක්.", // TODO verify
+      },
+      steady4w: {
+        name: "ස්ථාවර", // TODO verify
+        description: "සති හතරක් බේරා ගැනීමක් අවලංගු නොකර.", // TODO verify
+      },
+      katubeddaFridays: {
+        name: "සිකුරාදා නිත්‍ය", // TODO verify
+        description: "කටුබැද්ද සිකුරාදා වසා දැමීම් මෙහෙයුමට උදව් විය.", // TODO verify
+      },
+    },
+  },
+  lab: {
+    title: "අනුකරණය කළ AI ක්‍රියා කරන ආකාරය", // TODO verify
+    intro: "නියැදි ලැයිස්තුවක් තෝරා ඔරලෝසුව චලනය කර සෑම නීතියක්ම ප්‍රතිචාර දක්වන ආකාරය බලන්න. එකම ආදානය සැමවිටම එකම පිළිතුර දෙයි.", // TODO verify
+    note: "මේවා කෘත්‍රිම දත්ත මත නිශ්චිත නීති වේ. නිෂ්පාදනයේදී ලැයිස්තු හඳුනාගැනීම සහ අනාවැකි පුහුණු කළ ආකෘති වනු ඇත; ආහාර ආරක්ෂාව නීති මත පදනම්ව පවතී.", // TODO verify
+    backHome: "මුල් පිටුවට", // TODO verify
+    controls: {
+      title: "ආදාන", // TODO verify
+      listing: "නියැදි ලැයිස්තුව", // TODO verify
+      time: "වත්මන් වේලාව", // TODO verify
+      timeHint: "2026 දෙසැම්බර් 11 සිකුරාදා, ශ්‍රී ලංකා වේලාව", // TODO verify
+      storage: "ගබඩා කිරීම", // TODO verify
+      reset: "ආදාන යළි සකසන්න", // TODO verify
+    },
+    storage: {
+      room_temp: "කාමර උෂ්ණත්වය", // TODO verify
+      hot_held: "උණුසුම්ව (60 °C ට වැඩි)", // TODO verify
+      refrigerated: "ශීතකරණයේ", // TODO verify
+    },
+    listingMeta: "{donor} · කොටස් {portions} · {time} ට පිසූ", // TODO verify
+    rule: "නීතියක්, AI නොවේ", // TODO verify
+    why: "ඇයි?", // TODO verify
+    safety: {
+      title: "ආරක්ෂක ඔරලෝසුව", // TODO verify
+      safeUntil: "{time} දක්වා ආරක්ෂිතයි", // TODO verify
+      minutesLeft: "මිනිත්තු {minutes} ක් ඉතිරියි", // TODO verify
+      expiredAgo: "මිනිත්තු {minutes} කට පෙර කල් ඉකුත් විය", // TODO verify
+      locked: "අගුළු දමා ඇත: ගැළපිය නොහැක.", // TODO verify
+    },
+    safetyStatus: {
+      safe: "ආරක්ෂිතයි", // TODO verify
+      hurry: "ඉක්මන් කරන්න", // TODO verify
+      expired: "කල් ඉකුත්", // TODO verify
+    },
+    matches: {
+      blocked: "පරීක්ෂාව මෙම ලැයිස්තුව අවහිර කළ බැවින් එය කිසි විටෙක ස්වේච්ඡා සේවකයින්ට පිරිනමන්නේ නැත.", // TODO verify
+      title: "ශ්‍රේණිගත ගැළපීම්", // TODO verify
+      description: "සෑම ස්වේච්ඡා සේවක සහ දන්සල් ස්ථාන යුගලයක්ම 100 න් ලකුණු කර ඇත.", // TODO verify
+      rank: "ශ්‍රේණිය", // TODO verify
+      volunteer: "ස්වේච්ඡා සේවකයා", // TODO verify
+      point: "දන්සල් ස්ථානය", // TODO verify
+      score: "ලකුණු", // TODO verify
+      breakdown: "ලකුණු විස්තරය", // TODO verify
+      trip: "මිනිත්තු {minutes} ගමන · {time} ට පැමිණේ", // TODO verify
+      showing: "සුදුසු විකල්ප {total} න් ඉහළම {count}", // TODO verify
+      none: "දැන් සුදුසු ස්වේච්ඡා සේවකයෙකු නැත", // TODO verify
+      noneBody: "සෑම විකල්පයක්ම අවම වශයෙන් එක් දැඩි නීතියක් කඩයි. පහත පෙරූ ලැයිස්තුව බලන්න.", // TODO verify
+      excludedTitle: "දැඩි නීති මගින් විකල්ප {count} ක් පෙරා ඇත", // TODO verify
+      excludedHint: "දැඩි නීති: දැන් ලබා ගත හැකි, ප්‍රමාණවත් ඉඩ, ආරක්ෂක ඔරලෝසුව අවසන් වීමට මිනිත්තු 15 කට පෙර පැමිණීම, ස්ථානය විවෘතයි, සතිපතා දැනුම්දීම් සීමාවට අඩුයි.", // TODO verify
+      fairness: "සාධාරණත්වය −{points}", // TODO verify
+      scoreLabel: "ලකුණු 100 න් {score}", // TODO verify
+    },
+    factor: {
+      timeMargin: "කාල ඉඩ", // TODO verify
+      detour: "අපගමනය", // TODO verify
+      capacity: "ධාරිතා ගැළපීම", // TODO verify
+      demand: "ස්ථාන ඉල්ලුම", // TODO verify
+      dietary: "ආහාර ගැළපීම", // TODO verify
+    },
+    factorValue: "{label}: {weight} න් {points}", // TODO verify
+    vehicle: {
+      walk: "පයින්", // TODO verify
+      bicycle: "බයිසිකලය", // TODO verify
+      scooter: "ස්කූටරය", // TODO verify
+      three_wheeler: "ත්‍රීරෝද රථය", // TODO verify
+      car: "මෝටර් රථය", // TODO verify
+    },
+    difficulty: {
+      title: "එකතු කිරීමේ අපහසුව", // TODO verify
+      easy: "පහසු", // TODO verify
+      moderate: "මධ්‍යම", // TODO verify
+      heavy: "බර", // TODO verify
+      new_donor: "නව පරිත්‍යාගශීලී", // TODO verify
+    },
+    forecast: {
+      title: "අතිරික්ත අනාවැකිය", // TODO verify
+      description: "{donor}, මෙම සිකුරාදා", // TODO verify
+      range: "කොටස් {low}–{high}", // TODO verify
+      poya: "පොහොය දිනය", // TODO verify
+      rainy: "වැසි සහිත සවස", // TODO verify
+    },
+    screening: {
+      title: "ලැයිස්තු පරීක්ෂාව", // TODO verify
+      ok: "සලකුණු නැත", // TODO verify
+      check: "පරීක්ෂාවක් අවශ්‍යයි", // TODO verify
+      block: "අවහිර කර ඇත", // TODO verify
+      never: "පරීක්ෂාවට අවහිර කිරීමට හෝ සලකුණු කිරීමට පමණක් හැක. එය කිසි විටෙක ආහාර අනුමත නොකරයි.", // TODO verify
+    },
+  },
   landing: {
     nav: {
       about: "එය වැදගත් වන්නේ ඇයි", // TODO verify

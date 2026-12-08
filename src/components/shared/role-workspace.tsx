@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { LanguageSwitcher } from "@/components/shared/language-switcher";
 import { AppShell } from "@/components/shared/layout";
 import { NotificationsButton } from "@/components/shared/notifications-button";
-import { RoleSwitcher, TopBarRoleSwitcher } from "@/components/shared/role-switcher";
+import { RoleSwitcher } from "@/components/shared/role-switcher";
 import { SettingsButton } from "@/components/shared/settings-button";
 import { useT } from "@/lib/i18n/use-t";
 import {
@@ -31,7 +31,6 @@ export function RoleWorkspace({ role, children }: { role: Role; children: ReactN
       contextLabel={t(ROLE_LABELS[role])}
       topBarActions={
         <>
-          <TopBarRoleSwitcher role={role} />
           <LanguageSwitcher />
           <NotificationsButton />
           <SettingsButton />

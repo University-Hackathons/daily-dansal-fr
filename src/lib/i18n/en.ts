@@ -256,6 +256,198 @@ export const en = {
       role: "Choose a role.",
     },
   },
+  engine: {
+    safety: {
+      explain: {
+        room_temp:
+          "Cooked at {cookedAt} and kept at room temperature: safe for {hours} hours (WHO Five Keys), so until {safeUntil}.",
+        hot_held: "Cooked at {cookedAt} and kept hot above 60 °C: safe for {hours} hours, so until {safeUntil}.",
+        refrigerated: "Cooked at {cookedAt} and refrigerated: safe for {hours} hours, so until {safeUntil}.",
+      },
+    },
+    match: {
+      exclude: {
+        expired: "The listing has expired, so it is locked and can't be matched.",
+        unavailable: "{name} isn't available right now.",
+        capacity: "{name} can carry {capacity} portions, but this listing has {portions}.",
+        tooSlow: "{name} would arrive at {arrival}, after the latest safe arrival ({latest}).",
+        pointClosed: "{point} is closed at the arrival time ({arrival}).",
+        notificationCap: "{name} already had {cap} notifications this week (their limit).",
+      },
+      reason: {
+        timeMargin: "Arrives {minutes} min before the Safety Clock runs out.",
+        timeLate: "Would arrive too close to the safety limit.",
+        onRoute: "Both stops are on {name}'s usual route.",
+        detour: "A {minutes}-minute detour from {name}'s usual route.",
+        capacity: "Carries {portions} of {capacity} portions.",
+        demandAll: "{point} still needs about {meals} meals tonight.",
+        demandPart: "{point} can only take about {meals} more meals tonight.",
+        dietaryNone: "{point} has no dietary restrictions.",
+        dietaryMet: "Meets {point}'s dietary needs.",
+        dietaryMissed: "Doesn't meet {point}'s dietary needs.",
+        fairness: "{name} was already offered {offers} rescues today, so others get a turn (−{penalty}).",
+      },
+    },
+    difficulty: {
+      reason: {
+        newDonor: "Only {count} past rescues with this donor: suggest an experienced volunteer.",
+        manyPortions: "{portions} portions is a big load.",
+        somePortions: "{portions} portions needs a larger bag.",
+        slowHandover: "Handovers here usually take about {minutes} min.",
+        someWait: "Expect a short wait at handover (about {minutes} min).",
+        hotHeld: "Hot food needs an insulated carrier.",
+        easy: "Small load ({portions} portions) and quick handovers (about {minutes} min).",
+      },
+    },
+    forecast: {
+      method:
+        "Average of the last {count} same-weekday evenings ({mean} ± {sd} portions), skipping poya and rainy days.",
+      methodPoya:
+        "Average of the last {count} same-weekday evenings ({mean} ± {sd} portions), then ×1.3 because it is a poya day.",
+      methodRain:
+        "Average of the last {count} same-weekday evenings ({mean} ± {sd} portions), then ×0.8 for rain.",
+      methodPoyaRain:
+        "Average of the last {count} same-weekday evenings ({mean} ± {sd} portions), then ×1.3 for poya and ×0.8 for rain.",
+      methodNoData: "Not enough same-weekday history yet to forecast.",
+    },
+    screening: {
+      block: {
+        expired: "Past its Safety Clock limit.",
+        rawAtRoomTemp: "Raw meat or fish kept at room temperature.",
+      },
+      check: {
+        dairyEgg: "Dairy or egg dish at room temperature for {minutes} min.",
+        large: "{portions} portions is unusually large: confirm the count.",
+        allergens: "Allergens not confirmed by the donor.",
+      },
+      ok: "No rule flagged this listing. The host still checks it on arrival.",
+    },
+    points: {
+      rejected: "Food was rejected at the Point: 0 points for everyone.",
+      cancelled: "Cancelled rescues earn no points.",
+      pending: "Points are released only after the host confirms safe receipt.",
+      confirmed: "Host confirmed safe receipt: +{points}.",
+      onTime: "On time: +{points}.",
+      capped: "Daily limit of {cap} points reached.",
+    },
+  },
+  data: {
+    listings: {
+      buns: "Fish buns and tea buns",
+      rice: "Vegetable rice and curry",
+      kottu: "Chicken kottu",
+      biryani: "Chicken biryani with egg",
+      rawFish: "Raw fish (uncooked)",
+      stringHoppers: "String hoppers and dhal curry",
+    },
+    missions: {
+      katubeddaFridays: {
+        title: "Katubedda Friday closings",
+        description: "Collect from campus-area kitchens when they close on Friday evenings.",
+      },
+      galleRoadLate: {
+        title: "Galle Road late shift",
+        description: "Cover late-night kottu shops between Ratmalana and Mount Lavinia.",
+      },
+    },
+    badges: {
+      onTime5: { name: "On the dot", description: "Five pickups in a row before the safety limit." },
+      safeHands10: { name: "Safe hands", description: "Ten handovers the host confirmed as safe." },
+      steady4w: { name: "Steady", description: "Four weeks without cancelling a rescue." },
+      katubeddaFridays: { name: "Friday regular", description: "Helped the Katubedda Friday closings mission." },
+    },
+  },
+  lab: {
+    title: "How the simulated AI works",
+    intro:
+      "Pick a sample listing and move the clock to watch every rule react. The same input always gives the same answer.",
+    note:
+      "These are deterministic rules on synthetic data. In production, listing recognition and forecasting would be trained models; food safety stays rule-based.",
+    backHome: "Back to home",
+    controls: {
+      title: "Inputs",
+      listing: "Sample listing",
+      time: "Current time",
+      timeHint: "Evening of Friday 11 Dec 2026, Sri Lanka time",
+      storage: "Storage",
+      reset: "Reset inputs",
+    },
+    storage: {
+      room_temp: "Room temperature",
+      hot_held: "Hot-held (above 60 °C)",
+      refrigerated: "Refrigerated",
+    },
+    listingMeta: "{donor} · {portions} portions · cooked {time}",
+    rule: "Rule, not AI",
+    why: "Why?",
+    safety: {
+      title: "Safety Clock",
+      safeUntil: "Safe until {time}",
+      minutesLeft: "{minutes} min left",
+      expiredAgo: "Expired {minutes} min ago",
+      locked: "Locked: it can't be matched.",
+    },
+    safetyStatus: {
+      safe: "Safe",
+      hurry: "Hurry",
+      expired: "Expired",
+    },
+    matches: {
+      blocked: "Screening blocked this listing, so it is never offered to volunteers.",
+      title: "Ranked matches",
+      description: "Every volunteer and Dansal Point pair, scored out of 100.",
+      rank: "Rank",
+      volunteer: "Volunteer",
+      point: "Dansal Point",
+      score: "Score",
+      breakdown: "Score breakdown",
+      trip: "{minutes} min trip · arrives {time}",
+      showing: "Top {count} of {total} eligible options",
+      none: "No eligible volunteer right now",
+      noneBody: "Every option breaks at least one hard rule. See the filtered list below.",
+      excludedTitle: "{count} options filtered out by hard rules",
+      excludedHint:
+        "Hard rules: available now, enough space, arrives 15 min before the Safety Clock ends, Point open, under the weekly notification limit.",
+      fairness: "Fairness −{points}",
+      scoreLabel: "Score {score} out of 100",
+    },
+    factor: {
+      timeMargin: "Time margin",
+      detour: "Detour",
+      capacity: "Capacity fit",
+      demand: "Point demand",
+      dietary: "Dietary fit",
+    },
+    factorValue: "{label}: {points} of {weight}",
+    vehicle: {
+      walk: "On foot",
+      bicycle: "Bicycle",
+      scooter: "Scooter",
+      three_wheeler: "Three-wheeler",
+      car: "Car",
+    },
+    difficulty: {
+      title: "Pickup difficulty",
+      easy: "Easy",
+      moderate: "Moderate",
+      heavy: "Heavy",
+      new_donor: "New donor",
+    },
+    forecast: {
+      title: "Surplus forecast",
+      description: "{donor}, this Friday",
+      range: "{low}–{high} portions",
+      poya: "Poya day",
+      rainy: "Rainy evening",
+    },
+    screening: {
+      title: "Listing screening",
+      ok: "No flags",
+      check: "Needs a check",
+      block: "Blocked",
+      never: "Screening can only block or flag. It never approves food.",
+    },
+  },
   designSystem: {
     title: "Design system",
     intro:
