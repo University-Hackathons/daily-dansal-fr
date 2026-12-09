@@ -15,7 +15,7 @@ import type { TranslateVars } from "@/lib/i18n/translate";
 import type { TranslationKey } from "@/lib/i18n/types";
 import type { Role } from "@/lib/navigation";
 import { PRE_DELIVERY_STATES, logEvent, nextId, transition } from "./machine";
-import type {
+import type { HandoverChecklist,
   NotificationKind,
   RejectReason,
   Rescue,
@@ -296,6 +296,7 @@ export function offerToVolunteer(
     pickupEta,
     arrivesAt,
     reasons: match.reasons,
+    factors: match.factors,
   };
   rescue.updatedAt = at;
   bumpActivity(data, volunteer);
@@ -332,6 +333,7 @@ function assign(
     arrivesAt,
     matchScore: match.score,
     matchReasons: match.reasons,
+    matchFactors: match.factors,
     matchedAt: at,
   });
   notify(data, "donor", rescue.donorId, "matched", rescue, at, {
@@ -411,6 +413,74 @@ export function adoptRescue(data: RescueData, rescueId: string, volunteerId: str
 }
 
 /* ───────────────────────── Handover ───────────────────────── */
+
+/** Handover entries for one rescue, oldest first. */
+export const handoverFor = (data: RescueData, rescueId: string) =>
+  data.handoverLogs.filter((h) => h.rescueId === rescueId);
+
+/** The volunteer arrived at the donor (status stays matched). Once only. */
+export function volunteerCheckIn(data: RescueData, rescueId: string, now: Now): boolean {
+  const at = iso(now);
+  const rescue = data.rescues[rescueId];
+  if (!rescue || rescue.status !== "matched" || !rescue.volunteerId) {
+    return refuse(data, "volunteerCheckIn", at, "only matched rescues can be checked in", rescue);
+  }
+  if (handoverFor(data, rescueId).some((h) => h.kind === "checkin")) {
+    return refuse(data, "volunteerCheckIn", at, "already checked in", rescue);
+  }
+  data.handoverLogs.push({ id: nextId(data, "h"), rescueId, kind: "checkin", at, by: "volunteer", personId: rescue.volunteerId });
+  rescue.updatedAt = at;
+  logEvent(data, { at, action: "volunteerCheckIn", rescueId, from: rescue.status, ok: true });
+  notify(data, "donor", rescue.donorId, "checkedIn", rescue, at, {
+    volunteer: firstName(findVolunteer(rescue.volunteerId)?.name ?? ""),
+  });
+  return true;
+}
+
+/** Items the donor must tick before handing over (photo is optional). */
+export const REQUIRED_CHECKLIST: (keyof HandoverChecklist)[] = ["sealed", "withinSafeTime", "allergenLabel"];
+
+/**
+ * The donor confirms the handover checklist after the volunteer checked in.
+ * "Still within safe time" must actually be true by the Safety Clock.
+ */
+export function donorConfirmHandover(
+  data: RescueData,
+  rescueId: string,
+  checklist: HandoverChecklist,
+  now: Now,
+): boolean {
+  const at = iso(now);
+  const rescue = data.rescues[rescueId];
+  if (!rescue || rescue.status !== "matched") {
+    return refuse(data, "donorConfirmHandover", at, "only matched rescues can be handed over", rescue);
+  }
+  const logs = handoverFor(data, rescueId);
+  if (!logs.some((h) => h.kind === "checkin")) {
+    return refuse(data, "donorConfirmHandover", at, "the volunteer has not checked in", rescue);
+  }
+  if (logs.some((h) => h.kind === "donor_handover")) {
+    return refuse(data, "donorConfirmHandover", at, "already confirmed", rescue);
+  }
+  if (new Date(at).getTime() >= new Date(rescue.safeUntil).getTime()) {
+    return refuse(data, "donorConfirmHandover", at, "past the Safety Clock", rescue);
+  }
+  if (REQUIRED_CHECKLIST.some((item) => !checklist[item])) {
+    return refuse(data, "donorConfirmHandover", at, "checklist incomplete", rescue);
+  }
+  data.handoverLogs.push({
+    id: nextId(data, "h"),
+    rescueId,
+    kind: "donor_handover",
+    at,
+    by: "donor",
+    personId: rescue.donorId,
+    checklist: { ...checklist },
+  });
+  rescue.updatedAt = at;
+  logEvent(data, { at, action: "donorConfirmHandover", rescueId, from: rescue.status, ok: true });
+  return true;
+}
 
 /** Volunteer collected the food: matched → picked_up. */
 export function confirmPickup(data: RescueData, rescueId: string, now: Now): boolean {

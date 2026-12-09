@@ -1,6 +1,7 @@
 import type { Listing } from "@/lib/data/types";
 import type { Allergen, DietTag, FoodItem } from "@/lib/engine/draft";
 import type { Explanation } from "@/lib/engine/explain";
+import type { MatchFactor } from "@/lib/engine/matching";
 import type { ScreeningLevel } from "@/lib/engine/screening";
 import type { TranslateVars } from "@/lib/i18n/translate";
 import type { TranslationKey } from "@/lib/i18n/types";
@@ -60,6 +61,7 @@ export interface RescueOffer {
   /** When they'd reach the Point. */
   arrivesAt: string;
   reasons: Explanation[];
+  factors?: MatchFactor[];
 }
 
 export interface Rescue {
@@ -81,6 +83,8 @@ export interface Rescue {
   arrivesAt?: string;
   matchScore?: number;
   matchReasons?: Explanation[];
+  /** Weighted factors behind matchScore (engine.rankMatches), for "Why this match?". */
+  matchFactors?: MatchFactor[];
   /** Taken by a volunteer from the open list rather than by offer. */
   adopted?: boolean;
   matchedAt?: string;
@@ -115,6 +119,7 @@ export type NotificationKind =
   | "escalated"
   | "matched"
   | "incoming"
+  | "checkedIn"
   | "pickedUp"
   | "delivered"
   | "confirmed"
@@ -138,15 +143,33 @@ export interface DemoNotification {
   read: boolean;
 }
 
+/** The donor's handover checklist. Photo at pickup is optional. */
+export interface HandoverChecklist {
+  sealed: boolean;
+  withinSafeTime: boolean;
+  allergenLabel: boolean;
+  photo: boolean;
+}
+
+/**
+ * Handover trail (the Assurance Record):
+ * - checkin: the volunteer arrived at the donor;
+ * - donor_handover: the donor confirmed the checklist and handed over;
+ * - pickup: the volunteer confirmed (scanned the donor's QR);
+ * - delivery, host_confirm, host_reject: at the Point.
+ */
+export type HandoverKind = "checkin" | "donor_handover" | "pickup" | "delivery" | "host_confirm" | "host_reject";
+
 export interface HandoverLog {
   id: string;
   rescueId: string;
-  kind: "pickup" | "delivery" | "host_confirm" | "host_reject";
+  kind: HandoverKind;
   at: string;
   by: Role;
   personId: string;
   servings?: number;
   reason?: RejectReason;
+  checklist?: HandoverChecklist;
 }
 
 export type SmsTemplate = "mealsReady" | "openTonight";

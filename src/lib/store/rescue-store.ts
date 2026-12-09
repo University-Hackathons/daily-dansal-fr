@@ -10,6 +10,7 @@ import * as ops from "./rescue/actions";
 import { buildScenario } from "./rescue/scenarios";
 import { tick } from "./rescue/simulation";
 import type {
+  HandoverChecklist,
   RejectReason,
   RescueData,
   RescueStatus,
@@ -20,9 +21,9 @@ import type {
 export * from "./rescue/types";
 export * from "./rescue/selectors";
 export { ALLOWED_TRANSITIONS, FINAL_STATES, PRE_DELIVERY_STATES, canTransition, isFinal } from "./rescue/machine";
-export { ON_TIME_GRACE_MINUTES, listingInput, type CreateListingInput, type ListingFix } from "./rescue/actions";
+export { ON_TIME_GRACE_MINUTES, REQUIRED_CHECKLIST, handoverFor, listingInput, type CreateListingInput, type ListingFix } from "./rescue/actions";
 export { SCENARIO_NAMES } from "./rescue/scenarios";
-export { SIM_ACCEPT_MINUTES, SIM_HOST_CONFIRM_MINUTES } from "./rescue/simulation";
+export { SIM_ACCEPT_MINUTES, SIM_HOST_CONFIRM_MINUTES, SIM_SCAN_MINUTES } from "./rescue/simulation";
 
 type Now = Date | string;
 
@@ -40,6 +41,8 @@ export interface RescueActions {
   offerToVolunteer: (rescueId: string, volunteerId: string, pointId: string, now?: Now) => boolean;
   acceptOffer: (rescueId: string, volunteerId: string, now?: Now) => boolean;
   declineOffer: (rescueId: string, volunteerId: string, now?: Now) => boolean;
+  volunteerCheckIn: (rescueId: string, now?: Now) => boolean;
+  donorConfirmHandover: (rescueId: string, checklist: HandoverChecklist, now?: Now) => boolean;
   confirmPickup: (rescueId: string, now?: Now) => boolean;
   confirmDelivery: (rescueId: string, now?: Now) => boolean;
   hostConfirm: (rescueId: string, servings: number, now?: Now) => boolean;
@@ -105,6 +108,9 @@ export const useRescueStore = create<RescueState>()(
         offerToVolunteer: (id, v, p, now) => run((d) => ops.offerToVolunteer(d, id, v, p, time(now))),
         acceptOffer: (id, v, now) => run((d) => ops.acceptOffer(d, id, v, time(now))),
         declineOffer: (id, v, now) => run((d) => ops.declineOffer(d, id, v, time(now))),
+        volunteerCheckIn: (id, now) => run((d) => ops.volunteerCheckIn(d, id, time(now))),
+        donorConfirmHandover: (id, checklist, now) =>
+          run((d) => ops.donorConfirmHandover(d, id, checklist, time(now))),
         confirmPickup: (id, now) => run((d) => ops.confirmPickup(d, id, time(now))),
         confirmDelivery: (id, now) => run((d) => ops.confirmDelivery(d, id, time(now))),
         hostConfirm: (id, servings, now) => run((d) => ops.hostConfirm(d, id, servings, time(now))),

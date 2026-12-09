@@ -98,6 +98,13 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+  /* Status colours (safe / hurry / expired, confirmed / rejected). AA with their foregrounds. */
+  --success: oklch(0.48 0.12 152);
+  --success-foreground: oklch(1 0 0);
+  --warning: oklch(0.84 0.16 84);
+  --warning-foreground: oklch(0.2 0 0);
+  --danger: oklch(0.52 0.2 27.325);
+  --danger-foreground: oklch(1 0 0);
 }
 
 .dark {
@@ -132,6 +139,12 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+  --success: oklch(0.74 0.16 152);
+  --success-foreground: oklch(0.18 0 0);
+  --warning: oklch(0.84 0.15 84);
+  --warning-foreground: oklch(0.18 0 0);
+  --danger: oklch(0.72 0.17 22);
+  --danger-foreground: oklch(0.18 0 0);
 }
 
 /* ───────────────────────── High contrast ─────────────────────────
@@ -300,4 +313,39 @@
 :root[data-low-data] [data-slot="chart"],
 :root[data-low-data] [data-low-data-hide] {
   display: none !important;
+}
+
+/*
+ * Print / save as PDF (Assurance Record). When a page has a .print-area,
+ * only that is printed: app chrome (sidebar, bars, demo clock, toasts) is
+ * hidden, colours are forced light and cards lose their shadows.
+ */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  :root {
+    color-scheme: light;
+  }
+  html,
+  body {
+    background: white !important;
+    height: auto !important;
+  }
+  body:has(.print-area) * {
+    visibility: hidden;
+  }
+  body:has(.print-area) .print-area,
+  body:has(.print-area) .print-area * {
+    visibility: visible;
+  }
+  body:has(.print-area) .print-area {
+    position: absolute;
+    inset: 0 0 auto 0;
+    padding: 0;
+  }
+  .print-area [data-slot="card"] {
+    box-shadow: none;
+    break-inside: avoid;
+  }
 }

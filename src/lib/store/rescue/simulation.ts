@@ -4,9 +4,12 @@ import {
   acceptOffer,
   confirmDelivery,
   confirmPickup,
+  donorConfirmHandover,
   expireOverdue,
+  handoverFor,
   hostConfirm,
   iso,
+  volunteerCheckIn,
   type Now,
 } from "./actions";
 import type { RescueData } from "./types";
@@ -15,14 +18,21 @@ import type { RescueData } from "./types";
  * The reviewer plays one person per role (DEMO_PERSONAS). Everyone else in
  * the corridor follows fixed timing rules, so a donation keeps moving even
  * when the engine picks another volunteer or Point:
- * - another volunteer accepts an offer 3 minutes after getting it,
- *   collects at the pickup ETA and arrives at the Point ETA;
+ * - another volunteer accepts an offer 3 minutes after getting it, checks
+ *   in at the donor at the pickup ETA, and arrives at the Point ETA;
+ * - another donor confirms the handover as soon as the volunteer checks in;
+ *   the reviewer's donor (Ruwan) confirms it in the handover panel, and the
+ *   simulated volunteer scans the QR 1 minute later;
  * - another Point's host confirms 5 minutes after delivery, counting every
  *   portion as served.
  * A step only happens if its time is before the Safety Clock runs out.
  */
 export const SIM_ACCEPT_MINUTES = 3;
 export const SIM_HOST_CONFIRM_MINUTES = 5;
+export const SIM_SCAN_MINUTES = 1;
+
+/** Every box ticked: what a simulated donor confirms. */
+export const FULL_CHECKLIST = { sealed: true, withinSafeTime: true, allergenLabel: true, photo: false };
 
 const ms = (value: Now) => toDate(value).getTime();
 
@@ -39,7 +49,17 @@ export function simulateOthers(data: RescueData, now: Now): void {
     }
     const others = rescue.volunteerId && rescue.volunteerId !== DEMO_PERSONAS.volunteer;
     if (others && rescue.status === "matched" && rescue.pickupEta && due(rescue.pickupEta, rescue.safeUntil)) {
-      confirmPickup(data, rescue.id, rescue.pickupEta);
+      const logs = handoverFor(data, rescue.id);
+      if (!logs.some((h) => h.kind === "checkin")) volunteerCheckIn(data, rescue.id, rescue.pickupEta);
+      const personaDonor = rescue.donorId === DEMO_PERSONAS.donor;
+      if (!personaDonor && !logs.some((h) => h.kind === "donor_handover")) {
+        donorConfirmHandover(data, rescue.id, FULL_CHECKLIST, rescue.pickupEta);
+      }
+      const handover = handoverFor(data, rescue.id).find((h) => h.kind === "donor_handover");
+      if (handover) {
+        const scanAt = personaDonor ? addMinutes(handover.at, SIM_SCAN_MINUTES) : toDate(handover.at);
+        if (due(scanAt, rescue.safeUntil)) confirmPickup(data, rescue.id, scanAt);
+      }
     }
     if (others && rescue.status === "picked_up" && rescue.arrivesAt && due(rescue.arrivesAt, rescue.safeUntil)) {
       confirmDelivery(data, rescue.id, rescue.arrivesAt);
