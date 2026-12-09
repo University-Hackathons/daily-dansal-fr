@@ -1,0 +1,138 @@
+import { create } from "zustand";
+import { createJSONStorage, persist } from "zustand/middleware";
+import { useShallow } from "zustand/react/shallow";
+import type { MatchResult } from "@/lib/engine/matching";
+import type { TranslateVars } from "@/lib/i18n/translate";
+import type { Role } from "@/lib/navigation";
+import { getDemoNow } from "./clock-store";
+import * as ops from "./rescue/actions";
+import { buildScenario } from "./rescue/scenarios";
+import { tick } from "./rescue/simulation";
+import type {
+  RejectReason,
+  RescueData,
+  RescueStatus,
+  ScenarioName,
+  SmsTemplate,
+} from "./rescue/types";
+
+export * from "./rescue/types";
+export * from "./rescue/selectors";
+export { ALLOWED_TRANSITIONS, FINAL_STATES, PRE_DELIVERY_STATES, canTransition, isFinal } from "./rescue/machine";
+export { ON_TIME_GRACE_MINUTES, listingInput, type CreateListingInput, type ListingFix } from "./rescue/actions";
+export { SCENARIO_NAMES } from "./rescue/scenarios";
+export { SIM_ACCEPT_MINUTES, SIM_HOST_CONFIRM_MINUTES } from "./rescue/simulation";
+
+type Now = Date | string;
+
+/**
+ * Every action takes an optional `now` (tests pass one); by default it uses
+ * the demo clock, never the real one. Invalid moves are refused, written to
+ * eventLog with ok: false, and return false / null.
+ */
+export interface RescueActions {
+  createListing: (input: ops.CreateListingInput, now?: Now) => string | null;
+  confirmListing: (rescueId: string, now?: Now) => RescueStatus | null;
+  fixListing: (rescueId: string, fix: ops.ListingFix, now?: Now) => boolean;
+  cancelRescue: (rescueId: string, now?: Now) => boolean;
+  runMatching: (rescueId: string, now?: Now) => MatchResult | null;
+  offerToVolunteer: (rescueId: string, volunteerId: string, pointId: string, now?: Now) => boolean;
+  acceptOffer: (rescueId: string, volunteerId: string, now?: Now) => boolean;
+  declineOffer: (rescueId: string, volunteerId: string, now?: Now) => boolean;
+  confirmPickup: (rescueId: string, now?: Now) => boolean;
+  confirmDelivery: (rescueId: string, now?: Now) => boolean;
+  hostConfirm: (rescueId: string, servings: number, now?: Now) => boolean;
+  hostReject: (rescueId: string, reason: RejectReason, now?: Now) => boolean;
+  escalate: (rescueId: string, now?: Now) => boolean;
+  adoptRescue: (rescueId: string, volunteerId: string, now?: Now) => boolean;
+  /** Expires rescues whose Safety Clock ran out. Returns how many. */
+  expireOverdue: (now?: Now) => number;
+  /** Simulated people act, then expireOverdue. Run on every demo-clock change. */
+  tick: (now?: Now) => number;
+  sendSms: (pointId: string, template: SmsTemplate, vars?: TranslateVars, now?: Now) => string | null;
+  markAllRead: (role: Role) => void;
+  /** Back to the default "tonight" seed. */
+  resetDemo: () => void;
+  loadScenario: (name: ScenarioName) => void;
+}
+
+export type RescueState = RescueData & RescueActions;
+
+export const RESCUE_STORAGE_KEY = "dd-state-v1";
+
+const DATA_KEYS = [
+  "scenario",
+  "generation",
+  "seq",
+  "listings",
+  "rescues",
+  "pointsLedger",
+  "notifications",
+  "handoverLogs",
+  "smsMessages",
+  "eventLog",
+  "volunteerActivity",
+] as const satisfies readonly (keyof RescueData)[];
+
+export function pickData(state: RescueData): RescueData {
+  return Object.fromEntries(DATA_KEYS.map((k) => [k, state[k]])) as unknown as RescueData;
+}
+
+export const useRescueStore = create<RescueState>()(
+  persist(
+    (set, get) => {
+      /** Clones the data, runs a pure action on the copy, saves it if anything changed. */
+      function run<R>(fn: (draft: RescueData) => R): R {
+        const before = pickData(get());
+        const draft = structuredClone(before);
+        const result = fn(draft);
+        if (JSON.stringify(draft) !== JSON.stringify(before)) set(draft);
+        return result;
+      }
+      const time = (now?: Now) => now ?? getDemoNow();
+
+      return {
+        ...buildScenario("tonight"),
+        createListing: (input, now) => run((d) => ops.createListing(d, input, time(now))),
+        confirmListing: (id, now) => run((d) => ops.confirmListing(d, id, time(now))),
+        fixListing: (id, fix, now) => run((d) => ops.fixListing(d, id, fix, time(now))),
+        cancelRescue: (id, now) => run((d) => ops.cancelRescue(d, id, time(now))),
+        runMatching: (id, now) => run((d) => ops.runMatching(d, id, time(now))),
+        offerToVolunteer: (id, v, p, now) => run((d) => ops.offerToVolunteer(d, id, v, p, time(now))),
+        acceptOffer: (id, v, now) => run((d) => ops.acceptOffer(d, id, v, time(now))),
+        declineOffer: (id, v, now) => run((d) => ops.declineOffer(d, id, v, time(now))),
+        confirmPickup: (id, now) => run((d) => ops.confirmPickup(d, id, time(now))),
+        confirmDelivery: (id, now) => run((d) => ops.confirmDelivery(d, id, time(now))),
+        hostConfirm: (id, servings, now) => run((d) => ops.hostConfirm(d, id, servings, time(now))),
+        hostReject: (id, reason, now) => run((d) => ops.hostReject(d, id, reason, time(now))),
+        escalate: (id, now) => run((d) => ops.escalate(d, id, time(now))),
+        adoptRescue: (id, v, now) => run((d) => ops.adoptRescue(d, id, v, time(now))),
+        expireOverdue: (now) => run((d) => ops.expireOverdue(d, time(now))),
+        tick: (now) => run((d) => tick(d, time(now))),
+        sendSms: (pointId, template, vars, now) => run((d) => ops.sendSms(d, pointId, template, time(now), vars)),
+        markAllRead: (role) =>
+          run((d) => {
+            for (const n of d.notifications) if (n.role === role) n.read = true;
+          }),
+        resetDemo: () => set(buildScenario("tonight", get().generation + 1)),
+        loadScenario: (name) => set(buildScenario(name, get().generation + 1)),
+      };
+    },
+    {
+      name: RESCUE_STORAGE_KEY,
+      version: 1,
+      storage: createJSONStorage(() => localStorage),
+      partialize: (state) => pickData(state),
+      // Loaded after mount (DemoRuntime) so server and first client render match.
+      skipHydration: true,
+    },
+  ),
+);
+
+/**
+ * Subscribe to a selector that returns a new array/object each time
+ * (e.g. donorActiveRescues) without re-render loops.
+ */
+export function useRescueSelector<T>(selector: (data: RescueData) => T): T {
+  return useRescueStore(useShallow((state) => selector(state)));
+}

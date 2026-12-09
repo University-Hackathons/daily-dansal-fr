@@ -1,0 +1,553 @@
+import { DANSAL_POINTS, DONORS, DEMO_PERSONAS, VOLUNTEERS } from "@/lib/data";
+import type { DansalPoint, Listing, Volunteer } from "@/lib/data/types";
+import {
+  distanceToRoute,
+  rankMatches,
+  scoreMatch,
+  travelMinutes,
+  type MatchResult,
+} from "@/lib/engine/matching";
+import { pointsFor } from "@/lib/engine/points";
+import { getSafeUntil, getSafetyStatus } from "@/lib/engine/safety";
+import { screenListing } from "@/lib/engine/screening";
+import { addMinutes, formatSlTime, slClock, toDate } from "@/lib/engine/time";
+import type { TranslateVars } from "@/lib/i18n/translate";
+import type { TranslationKey } from "@/lib/i18n/types";
+import type { Role } from "@/lib/navigation";
+import { PRE_DELIVERY_STATES, logEvent, nextId, transition } from "./machine";
+import type {
+  NotificationKind,
+  RejectReason,
+  Rescue,
+  RescueData,
+  RescueStatus,
+  SmsTemplate,
+  StoredListing,
+} from "./types";
+
+/**
+ * Pure rescue actions. Each one takes a mutable draft of RescueData and the
+ * demo time, changes the draft, and logs what it did. The zustand store
+ * (rescue-store.ts) clones state, runs one of these, and saves the result.
+ */
+
+/** Minutes of slack before a pickup or delivery stops counting as on time. */
+export const ON_TIME_GRACE_MINUTES = 10;
+
+export type Now = Date | string;
+export const iso = (now: Now) => toDate(now).toISOString();
+
+const findVolunteer = (id: string) => VOLUNTEERS.find((v) => v.id === id);
+const findPoint = (id: string) => DANSAL_POINTS.find((p) => p.id === id);
+const findDonor = (id: string) => DONORS.find((d) => d.id === id);
+const firstName = (name: string) => name.split(" ")[0];
+
+/** Seed volunteers with tonight's counters applied (fairness and caps). */
+export function effectiveVolunteers(data: RescueData, opts: { relaxCaps?: boolean } = {}): Volunteer[] {
+  return VOLUNTEERS.map((v) => {
+    const activity = data.volunteerActivity[v.id];
+    return {
+      ...v,
+      offersToday: activity?.offersToday ?? v.offersToday,
+      notificationsThisWeek: opts.relaxCaps ? 0 : (activity?.notificationsThisWeek ?? v.notificationsThisWeek),
+    };
+  });
+}
+
+function bumpActivity(data: RescueData, volunteer: Volunteer) {
+  const current = data.volunteerActivity[volunteer.id] ?? {
+    offersToday: volunteer.offersToday,
+    notificationsThisWeek: volunteer.notificationsThisWeek,
+  };
+  data.volunteerActivity[volunteer.id] = {
+    offersToday: current.offersToday + 1,
+    notificationsThisWeek: current.notificationsThisWeek + 1,
+  };
+}
+
+/**
+ * Adds a notification for the demo persona of `role`. Messages meant for
+ * simulated people (other volunteers, other Points) are not stored.
+ */
+function notify(
+  data: RescueData,
+  role: Role,
+  recipientId: string | undefined,
+  kind: NotificationKind,
+  rescue: Rescue | undefined,
+  at: string,
+  vars: TranslateVars = {},
+  keys?: { title?: TranslationKey; body?: TranslationKey },
+) {
+  if (!recipientId || recipientId !== DEMO_PERSONAS[role]) return;
+  data.notifications.push({
+    id: nextId(data, "n"),
+    role,
+    recipientId,
+    kind,
+    title: keys?.title ?? (`rescue.notify.${kind}.title` as TranslationKey),
+    body: keys?.body ?? (`rescue.notify.${kind}.body` as TranslationKey),
+    vars,
+    rescueId: rescue?.id,
+    listingId: rescue?.listingId,
+    createdAt: at,
+    read: false,
+  });
+}
+
+function refuse(data: RescueData, action: string, at: string, note: string, rescue?: Rescue): false {
+  logEvent(data, { at, action, rescueId: rescue?.id, from: rescue?.status, ok: false, note });
+  return false;
+}
+
+/** When the volunteer would reach the donor and the Point, leaving at `at`. */
+function estimate(listing: Listing, volunteer: Volunteer, point: DansalPoint, at: string) {
+  const match = scoreMatch(listing, volunteer, point, at);
+  const toDonor = Math.round(travelMinutes(distanceToRoute(listing.pickup, volunteer.route), volunteer.vehicle));
+  return {
+    match,
+    pickupEta: iso(addMinutes(at, toDonor)),
+    arrivesAt: iso(match.arrivesAt),
+  };
+}
+
+/* ───────────────────────── Listing ───────────────────────── */
+
+export type CreateListingInput = Omit<Listing, "id" | "pickup" | "title"> & {
+  title?: TranslationKey;
+  /** Dish name typed by the donor. */
+  name?: string;
+};
+
+/** A seed/sample Listing as createListing input (drops id and pickup). */
+export function listingInput(listing: Listing, overrides: Partial<CreateListingInput> = {}): CreateListingInput {
+  const { donorId, title, portions, storage, cookedAt, dietary, containsRawMeatOrFish, containsDairyOrEgg, allergensConfirmed } =
+    listing;
+  return {
+    donorId,
+    title,
+    portions,
+    storage,
+    cookedAt,
+    dietary,
+    containsRawMeatOrFish,
+    containsDairyOrEgg,
+    allergensConfirmed,
+    ...overrides,
+  };
+}
+
+/** Creates a listing and its rescue in `draft`. Returns the rescue id, or null if refused. */
+export function createListing(data: RescueData, input: CreateListingInput, now: Now): string | null {
+  const at = iso(now);
+  const donor = findDonor(input.donorId);
+  if (!donor) return refuse(data, "createListing", at, `unknown donor ${input.donorId}`) || null;
+  if (!Number.isInteger(input.portions) || input.portions < 1) {
+    return refuse(data, "createListing", at, "portions must be a whole number above 0") || null;
+  }
+
+  const listingId = nextId(data, "l");
+  const listing: StoredListing = {
+    ...input,
+    id: listingId,
+    title: input.title ?? "rescue.listing.defaultTitle",
+    pickup: donor.location,
+    createdAt: at,
+  };
+  data.listings[listingId] = listing;
+
+  const rescueId = nextId(data, "r");
+  data.rescues[rescueId] = {
+    id: rescueId,
+    listingId,
+    donorId: donor.id,
+    status: "draft",
+    createdAt: at,
+    updatedAt: at,
+    safeUntil: iso(getSafeUntil(listing.cookedAt, listing.storage)),
+    offer: null,
+    declinedBy: [],
+  };
+  logEvent(data, { at, action: "createListing", rescueId, to: "draft", ok: true });
+  return rescueId;
+}
+
+/** Re-screens a listing; flags it on a "block" rule. Returns false if flagged. */
+function screenAndFlag(data: RescueData, rescue: Rescue, at: string, action: string): boolean {
+  const listing = data.listings[rescue.listingId];
+  const screening = screenListing(listing, at);
+  rescue.screening = { level: screening.level, reasons: screening.reasons };
+  if (screening.level !== "block") return true;
+  if (rescue.status === "listed") {
+    transition(data, rescue.id, "flagged", at, action);
+    notify(data, "donor", rescue.donorId, "flagged", rescue, at);
+  }
+  return false;
+}
+
+/**
+ * draft → listed, then screens it (block → flagged) and, if it passes,
+ * matches it and offers it to the best volunteer. An already-expired draft
+ * goes straight to expired.
+ */
+export function confirmListing(data: RescueData, rescueId: string, now: Now): RescueStatus | null {
+  const at = iso(now);
+  const rescue = data.rescues[rescueId];
+  if (!rescue) return refuse(data, "confirmListing", at, "unknown rescue") || null;
+  if (rescue.status === "draft" && getSafetyStatus(at, rescue.safeUntil) === "expired") {
+    transition(data, rescueId, "expired", at, "confirmListing");
+    rescue.expiredAt = at;
+    return rescue.status;
+  }
+  if (!transition(data, rescueId, "listed", at, "confirmListing")) return null;
+  if (screenAndFlag(data, rescue, at, "confirmListing")) runMatching(data, rescueId, at);
+  return rescue.status;
+}
+
+export type ListingFix = Partial<
+  Pick<Listing, "storage" | "cookedAt" | "portions" | "containsRawMeatOrFish" | "containsDairyOrEgg" | "allergensConfirmed" | "dietary">
+>;
+
+/** The donor fixes a flagged listing: flagged → listed (and matching) if it now passes. */
+export function fixListing(data: RescueData, rescueId: string, fix: ListingFix, now: Now): boolean {
+  const at = iso(now);
+  const rescue = data.rescues[rescueId];
+  if (!rescue || rescue.status !== "flagged") return refuse(data, "fixListing", at, "only flagged listings can be fixed", rescue);
+  const listing = data.listings[rescue.listingId];
+  Object.assign(listing, fix);
+  rescue.safeUntil = iso(getSafeUntil(listing.cookedAt, listing.storage));
+  const screening = screenListing(listing, at);
+  rescue.screening = { level: screening.level, reasons: screening.reasons };
+  if (screening.level === "block") return refuse(data, "fixListing", at, "still blocked by a safety rule", rescue);
+  transition(data, rescueId, "listed", at, "fixListing");
+  runMatching(data, rescueId, at);
+  return true;
+}
+
+/** flagged → cancelled (the donor withdraws it). */
+export function cancelRescue(data: RescueData, rescueId: string, now: Now): boolean {
+  return transition(data, rescueId, "cancelled", iso(now), "cancelRescue");
+}
+
+/* ───────────────────────── Matching ───────────────────────── */
+
+/**
+ * Ranks volunteers with engine.rankMatches and offers the rescue to the best
+ * eligible one. Nobody eligible: listed → no_volunteer (escalated rescues
+ * just wait). Escalated rescues relax the weekly notification cap and may
+ * go back to volunteers who declined earlier.
+ */
+export function runMatching(data: RescueData, rescueId: string, now: Now): MatchResult | null {
+  const at = iso(now);
+  const rescue = data.rescues[rescueId];
+  if (!rescue || (rescue.status !== "listed" && rescue.status !== "escalated")) {
+    return refuse(data, "runMatching", at, "only listed or escalated rescues can be matched", rescue) || null;
+  }
+  if (rescue.offer) return refuse(data, "runMatching", at, "an offer is already pending", rescue) || null;
+
+  const escalated = rescue.status === "escalated";
+  const volunteers = effectiveVolunteers(data, { relaxCaps: escalated }).filter(
+    (v) => escalated || !rescue.declinedBy.includes(v.id),
+  );
+  const best = rankMatches(data.listings[rescue.listingId], volunteers, DANSAL_POINTS, at).find((m) => m.eligible);
+
+  if (!best) {
+    if (rescue.status === "listed") {
+      transition(data, rescueId, "no_volunteer", at, "runMatching");
+      notify(data, "donor", rescue.donorId, "noVolunteer", rescue, at);
+    } else {
+      logEvent(data, { at, action: "runMatching", rescueId, from: rescue.status, ok: true, note: "no eligible volunteer yet" });
+    }
+    return null;
+  }
+  offerToVolunteer(data, rescueId, best.volunteerId, best.pointId, at);
+  return best;
+}
+
+/** Offers a listed/escalated rescue to one volunteer for one Point (if eligible). */
+export function offerToVolunteer(
+  data: RescueData,
+  rescueId: string,
+  volunteerId: string,
+  pointId: string,
+  now: Now,
+): boolean {
+  const at = iso(now);
+  const rescue = data.rescues[rescueId];
+  if (!rescue || (rescue.status !== "listed" && rescue.status !== "escalated")) {
+    return refuse(data, "offerToVolunteer", at, "only listed or escalated rescues can be offered", rescue);
+  }
+  if (rescue.offer) return refuse(data, "offerToVolunteer", at, "an offer is already pending", rescue);
+  const escalated = rescue.status === "escalated";
+  const volunteer = effectiveVolunteers(data, { relaxCaps: escalated }).find((v) => v.id === volunteerId);
+  const point = findPoint(pointId);
+  if (!volunteer || !point) return refuse(data, "offerToVolunteer", at, "unknown volunteer or Point", rescue);
+
+  const listing = data.listings[rescue.listingId];
+  const { match, pickupEta, arrivesAt } = estimate(listing, volunteer, point, at);
+  if (!match.eligible) return refuse(data, "offerToVolunteer", at, `${volunteerId} is not eligible`, rescue);
+
+  rescue.offer = {
+    volunteerId,
+    pointId,
+    score: match.score,
+    offeredAt: at,
+    pickupEta,
+    arrivesAt,
+    reasons: match.reasons,
+  };
+  rescue.updatedAt = at;
+  bumpActivity(data, volunteer);
+  logEvent(data, { at, action: "offerToVolunteer", rescueId, from: rescue.status, ok: true, note: `${volunteerId} → ${pointId}` });
+
+  const donor = findDonor(rescue.donorId);
+  notify(data, "volunteer", volunteerId, escalated ? "escalated" : "offer", rescue, at, {
+    portions: listing.portions,
+    donor: donor?.name ?? "",
+    point: point.name,
+    time: formatSlTime(pickupEta),
+    safeUntil: formatSlTime(rescue.safeUntil),
+  });
+  return true;
+}
+
+/** Fills in the match and tells the donor and the host. */
+function assign(
+  data: RescueData,
+  rescue: Rescue,
+  volunteer: Volunteer,
+  point: DansalPoint,
+  at: string,
+  action: string,
+): boolean {
+  const listing = data.listings[rescue.listingId];
+  const { match, pickupEta, arrivesAt } = estimate(listing, volunteer, point, at);
+  if (!transition(data, rescue.id, "matched", at, action)) return false;
+  Object.assign(rescue, {
+    offer: null,
+    volunteerId: volunteer.id,
+    pointId: point.id,
+    pickupEta,
+    arrivesAt,
+    matchScore: match.score,
+    matchReasons: match.reasons,
+    matchedAt: at,
+  });
+  notify(data, "donor", rescue.donorId, "matched", rescue, at, {
+    volunteer: firstName(volunteer.name),
+    eta: formatSlTime(pickupEta),
+    point: point.name,
+  });
+  notify(data, "host", point.id, "incoming", rescue, at, {
+    portions: listing.portions,
+    volunteer: firstName(volunteer.name),
+    eta: formatSlTime(arrivesAt),
+  });
+  return true;
+}
+
+/** The offered volunteer says yes: listed/escalated → matched. */
+export function acceptOffer(data: RescueData, rescueId: string, volunteerId: string, now: Now): boolean {
+  const at = iso(now);
+  const rescue = data.rescues[rescueId];
+  if (!rescue?.offer || rescue.offer.volunteerId !== volunteerId) {
+    return refuse(data, "acceptOffer", at, `no pending offer for ${volunteerId}`, rescue);
+  }
+  const volunteer = findVolunteer(volunteerId);
+  const point = findPoint(rescue.offer.pointId);
+  if (!volunteer || !point) return refuse(data, "acceptOffer", at, "unknown volunteer or Point", rescue);
+  return assign(data, rescue, volunteer, point, at, "acceptOffer");
+}
+
+/** The offered volunteer says no: offer cleared, next best volunteer is tried. */
+export function declineOffer(data: RescueData, rescueId: string, volunteerId: string, now: Now): boolean {
+  const at = iso(now);
+  const rescue = data.rescues[rescueId];
+  if (!rescue?.offer || rescue.offer.volunteerId !== volunteerId) {
+    return refuse(data, "declineOffer", at, `no pending offer for ${volunteerId}`, rescue);
+  }
+  rescue.offer = null;
+  if (!rescue.declinedBy.includes(volunteerId)) rescue.declinedBy.push(volunteerId);
+  logEvent(data, { at, action: "declineOffer", rescueId, from: rescue.status, ok: true, note: volunteerId });
+  runMatching(data, rescueId, at);
+  return true;
+}
+
+/** No volunteer found: no_volunteer → escalated, tells volunteers, then tries again with relaxed caps. */
+export function escalate(data: RescueData, rescueId: string, now: Now): boolean {
+  const at = iso(now);
+  const rescue = data.rescues[rescueId];
+  if (!transition(data, rescueId, "escalated", at, "escalate") || !rescue) return false;
+  rescue.escalatedAt = at;
+  const listing = data.listings[rescue.listingId];
+  notify(data, "volunteer", DEMO_PERSONAS.volunteer, "escalated", rescue, at, {
+    portions: listing.portions,
+    donor: findDonor(rescue.donorId)?.name ?? "",
+    safeUntil: formatSlTime(rescue.safeUntil),
+  });
+  runMatching(data, rescueId, at);
+  return true;
+}
+
+/**
+ * A volunteer takes an open rescue themselves (listed without their offer,
+ * or escalated). Goes to the best Point they're eligible for.
+ */
+export function adoptRescue(data: RescueData, rescueId: string, volunteerId: string, now: Now): boolean {
+  const at = iso(now);
+  const rescue = data.rescues[rescueId];
+  if (!rescue || (rescue.status !== "listed" && rescue.status !== "escalated")) {
+    return refuse(data, "adoptRescue", at, "only listed or escalated rescues can be adopted", rescue);
+  }
+  const volunteer = effectiveVolunteers(data, { relaxCaps: true }).find((v) => v.id === volunteerId);
+  if (!volunteer) return refuse(data, "adoptRescue", at, "unknown volunteer", rescue);
+  const best = rankMatches(data.listings[rescue.listingId], [volunteer], DANSAL_POINTS, at).find((m) => m.eligible);
+  const point = best && findPoint(best.pointId);
+  if (!point) return refuse(data, "adoptRescue", at, `${volunteerId} is not eligible`, rescue);
+  if (!assign(data, rescue, volunteer, point, at, "adoptRescue")) return false;
+  rescue.adopted = true;
+  return true;
+}
+
+/* ───────────────────────── Handover ───────────────────────── */
+
+/** Volunteer collected the food: matched → picked_up. */
+export function confirmPickup(data: RescueData, rescueId: string, now: Now): boolean {
+  const at = iso(now);
+  const rescue = data.rescues[rescueId];
+  if (!transition(data, rescueId, "picked_up", at, "confirmPickup") || !rescue?.volunteerId) return false;
+  rescue.pickedUpAt = at;
+  data.handoverLogs.push({ id: nextId(data, "h"), rescueId, kind: "pickup", at, by: "volunteer", personId: rescue.volunteerId });
+  notify(data, "donor", rescue.donorId, "pickedUp", rescue, at, {
+    volunteer: firstName(findVolunteer(rescue.volunteerId)?.name ?? ""),
+    time: formatSlTime(at),
+  });
+  return true;
+}
+
+/** Volunteer handed it over at the Point: picked_up → delivered. */
+export function confirmDelivery(data: RescueData, rescueId: string, now: Now): boolean {
+  const at = iso(now);
+  const rescue = data.rescues[rescueId];
+  if (!transition(data, rescueId, "delivered", at, "confirmDelivery") || !rescue?.volunteerId) return false;
+  rescue.deliveredAt = at;
+  data.handoverLogs.push({ id: nextId(data, "h"), rescueId, kind: "delivery", at, by: "volunteer", personId: rescue.volunteerId });
+  notify(data, "host", rescue.pointId, "delivered", rescue, at, {
+    volunteer: firstName(findVolunteer(rescue.volunteerId)?.name ?? ""),
+    time: formatSlTime(at),
+  });
+  return true;
+}
+
+/** Points this person already earned on the same Sri Lanka date. */
+export function pointsEarnedOnDay(data: RescueData, personId: string, now: Now): number {
+  const day = slClock(now).date;
+  return data.pointsLedger
+    .filter((e) => e.personId === personId && slClock(e.at).date === day)
+    .reduce((sum, e) => sum + e.points, 0);
+}
+
+const withinGrace = (actual: string | undefined, planned: string | undefined) =>
+  !!actual && !!planned && toDate(actual).getTime() <= addMinutes(planned, ON_TIME_GRACE_MINUTES).getTime();
+
+/**
+ * Host checked the food and it was safe: delivered → confirmed. This is the
+ * only place points are written (engine.pointsFor), and it texts the
+ * shared phone that meals are ready.
+ */
+export function hostConfirm(data: RescueData, rescueId: string, servings: number, now: Now): boolean {
+  const at = iso(now);
+  const rescue = data.rescues[rescueId];
+  if (!rescue) return refuse(data, "hostConfirm", at, "unknown rescue");
+  const listing = data.listings[rescue.listingId];
+  if (!Number.isInteger(servings) || servings < 1 || servings > listing.portions) {
+    return refuse(data, "hostConfirm", at, `servings must be 1–${listing.portions}`, rescue);
+  }
+  if (!transition(data, rescueId, "confirmed", at, "hostConfirm")) return false;
+  rescue.confirmedAt = at;
+  rescue.servings = servings;
+  const point = findPoint(rescue.pointId ?? "");
+  data.handoverLogs.push({ id: nextId(data, "h"), rescueId, kind: "host_confirm", at, by: "host", personId: rescue.pointId ?? "", servings });
+
+  const award = (role: "donor" | "volunteer", personId: string, onTime: boolean) => {
+    const result = pointsFor({ role, outcome: "confirmed_safe", onTime, earnedToday: pointsEarnedOnDay(data, personId, at) });
+    data.pointsLedger.push({ id: nextId(data, "p"), rescueId, role, personId, at, ...result });
+    return result.points;
+  };
+  const donorPoints = award("donor", rescue.donorId, withinGrace(rescue.pickedUpAt, rescue.pickupEta));
+  const volunteerPoints = rescue.volunteerId
+    ? award("volunteer", rescue.volunteerId, withinGrace(rescue.deliveredAt, rescue.arrivesAt))
+    : 0;
+
+  const vars = { meals: servings, point: point?.name ?? "" };
+  notify(data, "donor", rescue.donorId, "confirmed", rescue, at, { ...vars, points: donorPoints });
+  notify(data, "volunteer", rescue.volunteerId, "pointsEarned", rescue, at, { ...vars, points: volunteerPoints });
+  if (point) sendSms(data, point.id, "mealsReady", at, { meals: servings });
+  return true;
+}
+
+/** Host found a problem: delivered → rejected_at_hub. Zero points for everyone. */
+export function hostReject(data: RescueData, rescueId: string, reason: RejectReason, now: Now): boolean {
+  const at = iso(now);
+  const rescue = data.rescues[rescueId];
+  if (!transition(data, rescueId, "rejected_at_hub", at, "hostReject") || !rescue) return false;
+  rescue.rejectedAt = at;
+  rescue.rejectReason = reason;
+  data.handoverLogs.push({ id: nextId(data, "h"), rescueId, kind: "host_reject", at, by: "host", personId: rescue.pointId ?? "", reason });
+  const keys = { body: `rescue.notify.rejected.${reason}` as TranslationKey };
+  const vars = { point: findPoint(rescue.pointId ?? "")?.name ?? "" };
+  notify(data, "donor", rescue.donorId, "rejected", rescue, at, vars, keys);
+  notify(data, "volunteer", rescue.volunteerId, "rejected", rescue, at, vars, keys);
+  return true;
+}
+
+/* ───────────────────────── Clock ───────────────────────── */
+
+/**
+ * Locks every pre-delivery rescue whose Safety Clock has run out
+ * (→ expired) and tells everyone involved. Returns how many expired.
+ */
+export function expireOverdue(data: RescueData, now: Now): number {
+  const at = iso(now);
+  let count = 0;
+  for (const rescue of Object.values(data.rescues)) {
+    if (!PRE_DELIVERY_STATES.includes(rescue.status)) continue;
+    if (getSafetyStatus(at, rescue.safeUntil) !== "expired") continue;
+    const offeredTo = rescue.offer?.volunteerId;
+    if (!transition(data, rescue.id, "expired", at, "expireOverdue")) continue;
+    count += 1;
+    rescue.expiredAt = at;
+    rescue.offer = null;
+    const vars = { time: formatSlTime(rescue.safeUntil) };
+    notify(data, "donor", rescue.donorId, "expired", rescue, at, vars);
+    notify(data, "volunteer", rescue.volunteerId ?? offeredTo, "expired", rescue, at, vars);
+    notify(data, "host", rescue.pointId, "expired", rescue, at, vars);
+  }
+  return count;
+}
+
+/* ───────────────────────── SMS ───────────────────────── */
+
+/** Texts the shared basic phone. Counts and places only, never names. */
+export function sendSms(
+  data: RescueData,
+  pointId: string,
+  template: SmsTemplate,
+  now: Now,
+  vars: TranslateVars = {},
+): string | null {
+  const at = iso(now);
+  const point = findPoint(pointId);
+  if (!point) return refuse(data, "sendSms", at, `unknown Point ${pointId}`) || null;
+  const id = nextId(data, "s");
+  data.smsMessages.push({
+    id,
+    pointId,
+    template,
+    body: `rescue.sms.${template}`,
+    vars: { point: point.name, until: point.hours.end, ...vars },
+    sentAt: at,
+  });
+  logEvent(data, { at, action: "sendSms", ok: true, note: `${pointId}: ${template}` });
+  return id;
+}

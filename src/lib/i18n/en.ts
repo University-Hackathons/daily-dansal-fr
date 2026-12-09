@@ -79,6 +79,16 @@ export const en = {
     estimate: "Estimate",
   },
   settings: {
+    demo: {
+      title: "Demo data",
+      hint: "Puts every listing, rescue, notification and the demo clock back to Friday 8:00 pm.",
+      reset: "Reset demo",
+      confirmTitle: "Reset the demo?",
+      confirmBody: "This clears everything done on this device and reloads the sample evening. Your language and display settings stay.",
+      confirm: "Yes, reset",
+      cancel: "Cancel",
+      done: "Demo reset to Friday 8:00 pm",
+    },
     title: "Settings",
     description: "Language, text, contrast, data and motion. Saved on this device.",
     lowData: "Low-data mode",
@@ -106,6 +116,106 @@ export const en = {
     title: "Notifications",
     emptyTitle: "No notifications yet",
     emptyBody: "Matches, pickups and safety alerts will show here.",
+    unread: "{count} unread",
+    openWithCount: "Notifications, {count} unread",
+    newBadge: "New",
+  },
+  demoClock: {
+    title: "Demo clock",
+    open: "Open the demo clock",
+    collapse: "Hide demo clock controls",
+    pill: "Demo {time}",
+    running: "Running at real speed",
+    paused: "Paused",
+    play: "Play",
+    pause: "Pause",
+    plus15: "+15 min",
+    plus1h: "+1 h",
+    reset: "Back to 8:00 pm",
+    hint: "Moves time for the whole demo. Safety Clocks follow it.",
+    jumped: "Demo time is now {time}",
+  },
+  rescue: {
+    listing: {
+      defaultTitle: "Surplus food",
+    },
+    status: {
+      draft: "Draft",
+      listed: "Listed",
+      flagged: "Needs a fix",
+      matched: "Matched",
+      picked_up: "Picked up",
+      delivered: "Delivered",
+      confirmed: "Confirmed safe",
+      no_volunteer: "No volunteer yet",
+      escalated: "Escalated",
+      expired: "Expired",
+      rejected_at_hub: "Not accepted",
+      cancelled: "Cancelled",
+    },
+    notify: {
+      offer: {
+        title: "New rescue offer",
+        body: "{portions} portions of {dish} from {donor} for {point}. Pickup around {time}.",
+      },
+      noVolunteer: {
+        title: "No volunteer free yet",
+        body: "Nobody nearby can take {dish} right now. You can escalate it.",
+      },
+      escalated: {
+        title: "Urgent: food needs a volunteer",
+        body: "{portions} portions of {dish} from {donor}, safe until {safeUntil}. Anyone on the way can take it.",
+      },
+      matched: {
+        title: "Matched",
+        body: "{volunteer} will collect {dish} around {eta} and take it to {point}.",
+      },
+      incoming: {
+        title: "Food on the way",
+        body: "{portions} portions of {dish} with {volunteer}, arriving around {eta}.",
+      },
+      pickedUp: {
+        title: "Collected",
+        body: "{volunteer} collected {dish} at {time}.",
+      },
+      delivered: {
+        title: "Arrived: please check",
+        body: "{volunteer} delivered {dish} at {time}. Check it and confirm in Tonight.",
+      },
+      confirmed: {
+        title: "{meals} meals served",
+        body: "{point} confirmed {dish} was safe. You earned {points} points.",
+      },
+      pointsEarned: {
+        title: "+{points} points",
+        body: "{point} confirmed {dish} was safe: {meals} meals served.",
+      },
+      rejected: {
+        title: "Not accepted at {point}",
+        temperature: "{dish} wasn't at a safe temperature. No points for this rescue.",
+        packaging: "{dish} arrived with damaged or open packaging. No points for this rescue.",
+        time: "{dish} arrived too late to serve safely. No points for this rescue.",
+        other: "The host had a safety concern about {dish}. No points for this rescue.",
+      },
+      expired: {
+        title: "Safety Clock ran out",
+        body: "{dish} passed its safe time ({time}) and was locked.",
+      },
+      flagged: {
+        title: "Listing needs a fix",
+        body: "{dish} can't be listed yet. Open it to see why.",
+      },
+    },
+    reject: {
+      temperature: "Not hot or cold enough",
+      packaging: "Packaging damaged or open",
+      time: "Arrived too late",
+      other: "Other safety concern",
+    },
+    sms: {
+      mealsReady: "Daily Dansal: {meals} meals ready now at {point}. Open to all until {until}.",
+      openTonight: "Daily Dansal: {point} is open tonight until {until}. Free food for anyone.",
+    },
   },
   offline: {
     message: "You're offline. The prototype keeps working on this device.",

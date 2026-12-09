@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { MotionConfig } from "motion/react";
+import { DemoRuntime } from "@/components/shared/demo-runtime";
 import { OfflineBanner } from "@/components/shared/offline-banner";
 import { SettingsPanel } from "@/components/shared/settings-panel";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -18,6 +19,7 @@ export function Providers({ children }: { children: ReactNode }) {
       <MotionConfig reducedMotion={reduceMotion ? "always" : "never"}>
         <TooltipProvider>
           <PreferencesSync />
+          <DemoRuntime />
           <OfflineBanner />
           {children}
           <SettingsPanel />

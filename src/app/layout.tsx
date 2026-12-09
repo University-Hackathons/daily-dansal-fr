@@ -67,7 +67,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SkipLink />
           <PrototypeRibbon />
           {children}
-          <Toaster />
+          {/* Top centre: the bottom belongs to the bottom nav and the demo clock. */}
+          <Toaster position="top-center" />
         </Providers>
       </body>
     </html>

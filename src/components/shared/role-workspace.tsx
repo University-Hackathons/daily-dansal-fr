@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { DemoClock } from "@/components/shared/demo-clock";
 import { LanguageSwitcher } from "@/components/shared/language-switcher";
 import { AppShell } from "@/components/shared/layout";
 import { NotificationsButton } from "@/components/shared/notifications-button";
@@ -39,6 +40,7 @@ export function RoleWorkspace({ role, children }: { role: Role; children: ReactN
       sidebarFooter={<RoleSwitcher role={role} />}
     >
       {children}
+      <DemoClock />
     </AppShell>
   );
 }
