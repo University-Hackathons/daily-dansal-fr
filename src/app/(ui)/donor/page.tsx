@@ -1,5 +1,5 @@
-import { WorkspacePlaceholder } from "@/components/shared/workspace-placeholder";
+import { DonorDashboard } from "@/components/donor/donor-dashboard";
 
 export default function Page() {
-  return <WorkspacePlaceholder />;
+  return <DonorDashboard />;
 }

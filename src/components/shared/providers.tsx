@@ -1,8 +1,8 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { MotionConfig } from "motion/react";
-import { DemoRuntime } from "@/components/shared/demo-runtime";
+import { DemoRuntime, RoleNotificationToasts } from "@/components/shared/demo-runtime";
 import { OfflineBanner } from "@/components/shared/offline-banner";
 import { SettingsPanel } from "@/components/shared/settings-panel";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -20,6 +20,10 @@ export function Providers({ children }: { children: ReactNode }) {
         <TooltipProvider>
           <PreferencesSync />
           <DemoRuntime />
+          {/* Reads the pathname: Suspense keeps dynamic routes prerenderable. */}
+          <Suspense>
+            <RoleNotificationToasts />
+          </Suspense>
           <OfflineBanner />
           {children}
           <SettingsPanel />

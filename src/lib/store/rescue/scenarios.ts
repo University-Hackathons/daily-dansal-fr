@@ -18,6 +18,7 @@ export function emptyData(scenario: ScenarioName = "empty", generation = 0): Res
     smsMessages: [],
     eventLog: [],
     volunteerActivity: {},
+    holds: [],
   };
 }
 

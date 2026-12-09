@@ -3,26 +3,36 @@
 import {
   BanIcon,
   BikeIcon,
+  CircleSlashIcon,
   ClipboardListIcon,
   FlagIcon,
   HandshakeIcon,
   PackageCheckIcon,
+  PencilLineIcon,
   ShieldCheckIcon,
+  SirenIcon,
   TimerOffIcon,
+  UserXIcon,
   type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useT } from "@/lib/i18n/use-t";
 
+/** Every rescue-store status, plus "rejected" (older name for rejected_at_hub). */
 export const RESCUE_STATUSES = [
+  "draft",
   "listed",
   "matched",
   "picked_up",
   "delivered",
   "confirmed",
   "flagged",
+  "no_volunteer",
+  "escalated",
   "expired",
+  "rejected_at_hub",
   "rejected",
+  "cancelled",
 ] as const;
 
 export type RescueStatus = (typeof RESCUE_STATUSES)[number];
@@ -32,6 +42,11 @@ export type RescueStatus = (typeof RESCUE_STATUSES)[number];
  * difference, so it reads correctly without colour.
  */
 const STATUS_STYLE: Record<RescueStatus, { icon: LucideIcon; className: string }> = {
+  draft: { icon: PencilLineIcon, className: "border-dashed border-border bg-transparent text-foreground" },
+  no_volunteer: { icon: UserXIcon, className: "border-warning bg-warning/15 text-foreground" },
+  escalated: { icon: SirenIcon, className: "border-transparent bg-warning text-warning-foreground" },
+  cancelled: { icon: CircleSlashIcon, className: "border-border bg-muted text-foreground" },
+  rejected_at_hub: { icon: BanIcon, className: "border-transparent bg-danger text-danger-foreground" },
   listed: { icon: ClipboardListIcon, className: "border-info bg-transparent text-info" },
   matched: { icon: HandshakeIcon, className: "border-transparent bg-info text-info-foreground" },
   picked_up: {

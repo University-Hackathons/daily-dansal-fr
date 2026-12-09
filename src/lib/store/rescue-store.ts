@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from "react";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { useShallow } from "zustand/react/shallow";
@@ -51,6 +52,8 @@ export interface RescueActions {
   tick: (now?: Now) => number;
   sendSms: (pointId: string, template: SmsTemplate, vars?: TranslateVars, now?: Now) => string | null;
   markAllRead: (role: Role) => void;
+  /** Standing "hold a volunteer for tonight" for a donor. Null if already held. */
+  holdVolunteer: (donorId: string, expectedPortions: number, now?: Now) => string | null;
   /** Back to the default "tonight" seed. */
   resetDemo: () => void;
   loadScenario: (name: ScenarioName) => void;
@@ -72,6 +75,7 @@ const DATA_KEYS = [
   "smsMessages",
   "eventLog",
   "volunteerActivity",
+  "holds",
 ] as const satisfies readonly (keyof RescueData)[];
 
 export function pickData(state: RescueData): RescueData {
@@ -114,6 +118,7 @@ export const useRescueStore = create<RescueState>()(
           run((d) => {
             for (const n of d.notifications) if (n.role === role) n.read = true;
           }),
+        holdVolunteer: (donorId, expected, now) => run((d) => ops.holdVolunteer(d, donorId, expected, time(now))),
         resetDemo: () => set(buildScenario("tonight", get().generation + 1)),
         loadScenario: (name) => set(buildScenario(name, get().generation + 1)),
       };
@@ -123,6 +128,8 @@ export const useRescueStore = create<RescueState>()(
       version: 1,
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => pickData(state),
+      // Older saves may miss newer fields (e.g. holds): keep the defaults for those.
+      merge: (persisted, current) => ({ ...current, ...(persisted as Partial<RescueData>) }),
       // Loaded after mount (DemoRuntime) so server and first client render match.
       skipHydration: true,
     },
@@ -135,4 +142,13 @@ export const useRescueStore = create<RescueState>()(
  */
 export function useRescueSelector<T>(selector: (data: RescueData) => T): T {
   return useRescueStore(useShallow((state) => selector(state)));
+}
+
+/** True once the saved state has loaded (after mount). Use it to avoid a "not found" flash. */
+export function useRescueHydrated(): boolean {
+  return useSyncExternalStore(
+    (onChange) => useRescueStore.persist.onFinishHydration(onChange),
+    () => useRescueStore.persist.hasHydrated(),
+    () => false,
+  );
 }

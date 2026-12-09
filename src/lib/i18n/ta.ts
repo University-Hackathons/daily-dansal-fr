@@ -75,6 +75,11 @@ export const ta: PartialDictionary = {
     flagged: "குறிக்கப்பட்டது", // TODO verify
     expired: "காலாவதியானது", // TODO verify
     rejected: "நிராகரிக்கப்பட்டது", // TODO verify
+    draft: "வரைவு", // TODO verify
+    no_volunteer: "இன்னும் தன்னார்வலர் இல்லை", // TODO verify
+    escalated: "மேலே அனுப்பப்பட்டது", // TODO verify
+    cancelled: "ரத்துசெய்யப்பட்டது", // TODO verify
+    rejected_at_hub: "ஏற்கப்படவில்லை", // TODO verify
   },
   stat: {
     estimate: "மதிப்பீடு", // TODO verify
@@ -134,20 +139,6 @@ export const ta: PartialDictionary = {
   rescue: {
     listing: {
       defaultTitle: "மிகை உணவு", // TODO verify
-    },
-    status: {
-      draft: "வரைவு", // TODO verify
-      listed: "பட்டியலிடப்பட்டது", // TODO verify
-      flagged: "திருத்தம் தேவை", // TODO verify
-      matched: "பொருத்தப்பட்டது", // TODO verify
-      picked_up: "சேகரிக்கப்பட்டது", // TODO verify
-      delivered: "ஒப்படைக்கப்பட்டது", // TODO verify
-      confirmed: "பாதுகாப்பானது என உறுதி", // TODO verify
-      no_volunteer: "இன்னும் தன்னார்வலர் இல்லை", // TODO verify
-      escalated: "மேலே அனுப்பப்பட்டது", // TODO verify
-      expired: "காலாவதியானது", // TODO verify
-      rejected_at_hub: "ஏற்கப்படவில்லை", // TODO verify
-      cancelled: "ரத்துசெய்யப்பட்டது", // TODO verify
     },
     notify: {
       offer: {
@@ -213,6 +204,184 @@ export const ta: PartialDictionary = {
       openTonight: "Daily Dansal: {point} இன்றிரவு {until} வரை திறந்திருக்கும். எவருக்கும் இலவச உணவு.", // TODO verify
     },
   },
+  donor: {
+    dashboard: {
+      cta: {
+        title: "என்னிடம் மிகை உணவு உள்ளது", // TODO verify
+        body: "இன்றிரவு மீதமான உணவை ஒரு நிமிடத்திற்குள் பட்டியலிடுங்கள். ஏற்கனவே உங்கள் பக்கம் வரும் தன்னார்வலர் அதைச் சேகரிப்பார்.", // TODO verify
+        button: "மிகை உணவைப் பட்டியலிடு", // TODO verify
+      },
+      forecast: {
+        title: "இன்றிரவு முன்கணிப்பு", // TODO verify
+        range: "இன்றிரவு {low}–{high} பங்குகள் இருக்கலாம்", // TODO verify
+        none: "இன்றிரவை முன்கணிக்கப் போதுமான வரலாறு இன்னும் இல்லை.", // TODO verify
+        how: "இது எப்படிக் கணக்கிடப்படுகிறது?", // TODO verify
+        howTitle: "முன்கணிப்பு எப்படிச் செயல்படுகிறது", // TODO verify
+        poya: "இன்று போயா நாள், எனவே முன்கணிப்பு ×1.3.", // TODO verify
+        rainy: "இன்றிரவு மழை எதிர்பார்க்கப்படுகிறது, எனவே முன்கணிப்பு ×0.8.", // TODO verify
+        disclaimer: "கடந்த மாலைகளின் எளிய சராசரி, வாக்குறுதி அல்ல. உண்மையில் உள்ளதை மட்டும் பட்டியலிடுங்கள்.", // TODO verify
+      },
+      hold: {
+        button: "இன்றிரவுக்கு ஒரு தன்னார்வலரை ஒதுக்கு", // TODO verify
+        hint: "உங்கள் வழியிலுள்ள தன்னார்வலரிடம் சுமார் {portions} பங்குகளுக்காக {time} அளவில் நேரம் ஒதுக்கக் கேட்கிறது.", // TODO verify
+        held: "இன்றிரவுக்குத் தன்னார்வலர் ஒதுக்கப்பட்டார்", // TODO verify
+        heldHint: "உங்கள் வழியிலுள்ள ஒருவர் சுமார் {portions} பங்குகளுக்காக {time} அளவில் நேரம் ஒதுக்குவார்.", // TODO verify
+        toast: "இன்றிரவு சுமார் {time} க்குத் தன்னார்வலர் ஒதுக்கப்பட்டார்", // TODO verify
+        already: "இன்றிரவுக்கு ஏற்கனவே ஒரு தன்னார்வலர் ஒதுக்கப்பட்டுள்ளார்.", // TODO verify
+      },
+      active: {
+        title: "செயலில் உள்ள மீட்புகள்", // TODO verify
+        empty: "செயலில் உள்ள மீட்புகள் இல்லை", // TODO verify
+        emptyBody: "மிகை உணவைப் பட்டியலிட்டதும், அது வழங்கப்படும் வரை இங்கே பின்தொடரலாம்.", // TODO verify
+        status: "நிலை", // TODO verify
+        items: "உணவுகள்", // TODO verify
+        portions: "பங்குகள்", // TODO verify
+        safeUntil: "பாதுகாப்பானது வரை", // TODO verify
+        details: "விவரங்கள்", // TODO verify
+        view: "பார்", // TODO verify
+        viewLabel: "மீட்பைப் பார்: {items}", // TODO verify
+        portionsCount: "{count} பங்குகள்", // TODO verify
+        minutesLeft: "{minutes} நிமி மீதம்", // TODO verify
+        expired: "காலாவதியானது", // TODO verify
+      },
+      stats: {
+        title: "உங்கள் தாக்கம்", // TODO verify
+        active: "இப்போது செயலில்", // TODO verify
+        meals: "வழங்கப்பட்ட உணவுகள்", // TODO verify
+        points: "நம்பகத்தன்மைப் புள்ளிகள்", // TODO verify
+        rescues: "முடிந்த மீட்புகள்", // TODO verify
+      },
+    },
+    new: {
+      title: "மிகை உணவைப் பட்டியலிடு", // TODO verify
+      description: "மூன்று விரைவான படிகள். பட்டியலிடு என்பதை அழுத்தும் வரை எதுவும் வெளியாகாது.", // TODO verify
+      steps: {
+        capture: "பதிவு", // TODO verify
+        draft: "வரைவைச் சரிபார்", // TODO verify
+        safety: "பாதுகாப்பு", // TODO verify
+        label: "பட்டியலிடும் படிகள்", // TODO verify
+        stepOf: "படி {current} / {total}", // TODO verify
+        done: "முடிந்தது", // TODO verify
+        current: "தற்போதைய படி", // TODO verify
+      },
+      back: "பின்", // TODO verify
+      next: "அடுத்து", // TODO verify
+      submit: "பட்டியலிடு", // TODO verify
+      submitting: "பட்டியலிடுகிறது…", // TODO verify
+      capture: {
+        title: "என்ன மீதம் உள்ளது?", // TODO verify
+        hint: "ஒரு புகைப்படம், குரல் குறிப்பு அல்லது சில சொற்களைச் சேர்க்கவும். ஒன்று போதும்.", // TODO verify
+        photo: "புகைப்படம் எடு", // TODO verify
+        photoRetake: "மீண்டும் புகைப்படம் எடு", // TODO verify
+        photoRemove: "புகைப்படத்தை நீக்கு", // TODO verify
+        photoAlt: "மிகை உணவின் உங்கள் புகைப்படம்", // TODO verify
+        photoLocal: "இந்தச் சாதனத்திலேயே இருக்கும். எதுவும் பதிவேற்றப்படாது.", // TODO verify
+        photoLowData: "குறைந்த தரவு முறையில் புகைப்படங்கள் முடக்கப்பட்டுள்ளன. குரல் குறிப்பைப் பதிவுசெய்யவும் அல்லது தட்டச்சு செய்யவும்.", // TODO verify
+        voice: "குரல் குறிப்பைப் பதிவுசெய்", // TODO verify
+        voiceRecording: "பதிவுசெய்கிறது… {time}", // TODO verify
+        voiceStop: "நிறுத்து", // TODO verify
+        voiceDone: "குரல் குறிப்பு {time}", // TODO verify
+        voiceRemove: "குரல் குறிப்பை நீக்கு", // TODO verify
+        voiceSimulated: "உருவகப்படுத்தல்: ஒலி எதுவும் பதிவாகாது.", // TODO verify
+        orText: "அல்லது", // TODO verify
+        description: "விவரிக்கவும்", // TODO verify
+        descriptionPlaceholder: "எ.கா. 18 பன்களும் 6 சோற்றுப் பொதிகளும்", // TODO verify
+      },
+      draft: {
+        title: "வரைவைச் சரிபார்", // TODO verify
+        analysing: "உங்கள் பட்டியலைப் பகுப்பாய்வு செய்கிறது…", // TODO verify
+        checkTitle: "இதை AI வரைந்தது — தயவுசெய்து சரிபார்க்கவும்", // TODO verify
+        checkBody: "இது விதிகளின் அடிப்படையிலான ஊகம். தவறானவற்றைத் திருத்துங்கள்.", // TODO verify
+        why: "ஏன் இவை?", // TODO verify
+        items: "உணவு வகைகள்", // TODO verify
+        removeItem: "{item} ஐ நீக்கு", // TODO verify
+        addItem: "ஒரு உணவைச் சேர்", // TODO verify
+        addItemPlaceholder: "எ.கா. மீன் பன்", // TODO verify
+        add: "சேர்", // TODO verify
+        portions: "பங்குகள்", // TODO verify
+        portionsHint: "1 முதல் 200 வரையிலான முழு எண்.", // TODO verify
+        diet: "உணவு முறை", // TODO verify
+        allergens: "சாத்தியமான ஒவ்வாமைகள்", // TODO verify
+        allergensHint: "உணவில் இருக்கக்கூடிய ஒவ்வொரு ஒவ்வாமையையும் குறியிடுங்கள்.", // TODO verify
+        confirm: "ஒவ்வாமைகள் சரியானவை என உறுதிசெய்கிறேன்", // TODO verify
+        redraft: "மீண்டும் வரை", // TODO verify
+      },
+      safety: {
+        title: "உணவுப் பாதுகாப்பு", // TODO verify
+        cooked: "சமைத்த அல்லது அடுப்பிலிருந்து எடுத்த நேரம்", // TODO verify
+        cookedHint: "இப்போதைய டெமோ நேரம்: {time}", // TODO verify
+        storage: "எப்படி வைக்கப்பட்டுள்ளது?", // TODO verify
+        notes: "சேகரிப்புக் குறிப்புகள் (விருப்பம்)", // TODO verify
+        notesPlaceholder: "எ.கா. பின்கதவில் ருவனைக் கேளுங்கள்", // TODO verify
+        preview: "பாதுகாப்புக் கடிகார முன்னோட்டம்", // TODO verify
+        safeUntil: "{time} வரை பாதுகாப்பானது", // TODO verify
+        minutesLeft: "{minutes} நிமி மீதம்", // TODO verify
+        expired: "ஏற்கனவே பாதுகாப்பான நேரம் கடந்துவிட்டது", // TODO verify
+      },
+      errors: {
+        capture: "ஒரு புகைப்படம், குரல் குறிப்பு அல்லது சிறு விவரத்தைச் சேர்க்கவும்.", // TODO verify
+        descriptionLong: "விவரத்தை 300 எழுத்துகளுக்குள் வையுங்கள்.", // TODO verify
+        items: "குறைந்தது ஒரு உணவைச் சேர்க்கவும்.", // TODO verify
+        itemLong: "உணவுப் பெயர்களை 40 எழுத்துகளுக்குள் வையுங்கள்.", // TODO verify
+        portions: "பங்குகள் 1 முதல் 200 வரையிலான முழு எண்ணாக இருக்க வேண்டும்.", // TODO verify
+        allergensConfirm: "ஒவ்வாமைகள் சரியானவை என உறுதிசெய்யவும்.", // TODO verify
+        cookedTime: "சமைத்த அல்லது அடுப்பிலிருந்து எடுத்த நேரத்தை உள்ளிடவும்.", // TODO verify
+        cookedFuture: "அந்த நேரம் எதிர்காலத்தில் உள்ளது. உண்மையில் சமைத்த நேரத்தைப் பயன்படுத்துங்கள்.", // TODO verify
+        cookedExpired: "அந்த உணவின் பாதுகாப்பான நேரம் ஏற்கனவே கடந்துவிட்டதால் பட்டியலிட முடியாது.", // TODO verify
+        notesLong: "சேகரிப்புக் குறிப்புகளை 200 எழுத்துகளுக்குள் வையுங்கள்.", // TODO verify
+        summary: "குறியிடப்பட்ட புலங்களைத் திருத்துங்கள் ({count}).", // TODO verify
+      },
+      screen: {
+        title: "இந்தப் பட்டியலை இன்னும் வெளியிட முடியாது", // TODO verify
+        check: "பட்டியலிடும் முன் ஒரு விருந்தோம்புநர் இதைச் சரிபார்க்க வேண்டும்:", // TODO verify
+        block: "ஒரு உணவுப் பாதுகாப்பு விதி இந்தப் பட்டியலை நிறுத்தியது:", // TODO verify
+      },
+      live: "பட்டியல் வெளியானது. மீட்பவரைத் தேடுகிறது…", // TODO verify
+    },
+    rescue: {
+      notFound: "மீட்பு கிடைக்கவில்லை", // TODO verify
+      notFoundBody: "டெமோ மீட்டமைப்பால் அது அழிக்கப்பட்டிருக்கலாம்.", // TODO verify
+      back: "முகப்புக்குத் திரும்பு", // TODO verify
+      loading: "மீட்பை ஏற்றுகிறது…", // TODO verify
+      listedAt: "{time} க்குப் பட்டியலிடப்பட்டது · {portions} பங்குகள்", // TODO verify
+      headline: {
+        draft: "வரைவு, இன்னும் பட்டியலிடப்படவில்லை.", // TODO verify
+        listed: "மீட்பவரைத் தேடுகிறது…", // TODO verify
+        offered: "{volunteer} க்கு வழங்கப்பட்டது. பதிலுக்காகக் காத்திருக்கிறது.", // TODO verify
+        matched: "{volunteer} சுமார் {eta} க்கு அதைச் சேகரிப்பார்.", // TODO verify
+        picked_up: "{volunteer} {time} க்கு அதைச் சேகரித்தார்.", // TODO verify
+        delivered: "{point} க்கு ஒப்படைக்கப்பட்டது. விருந்தோம்புநர் சரிபார்க்கிறார்.", // TODO verify
+        confirmed: "{point} {meals} உணவுகளை வழங்கியது. நன்றி!", // TODO verify
+        flagged: "ஒரு பாதுகாப்பு விதி இந்தப் பட்டியலைக் குறியிட்டது.", // TODO verify
+        no_volunteer: "இன்னும் தன்னார்வலர் கிடைக்கவில்லை.", // TODO verify
+        escalated: "மேலே அனுப்பப்பட்டது: அருகிலுள்ள எந்தத் தன்னார்வலரும் எடுக்கலாம்.", // TODO verify
+        expired: "பாதுகாப்புக் கடிகாரம் முடிந்ததால் சேகரிக்க முடியாது.", // TODO verify
+        rejected_at_hub: "{point} அதை ஏற்க முடியவில்லை.", // TODO verify
+        cancelled: "ரத்துசெய்யப்பட்டது.", // TODO verify
+      },
+      details: "நீங்கள் பட்டியலிட்டது", // TODO verify
+      none: "இல்லை", // TODO verify
+      match: {
+        title: "ஏன் இந்தப் பொருத்தம்?", // TODO verify
+        score: "பொருத்த மதிப்பெண் {score}/100", // TODO verify
+        volunteer: "தன்னார்வலர்", // TODO verify
+        point: "தன்சல் இடம்", // TODO verify
+        waiting: "பட்டியல் வெளியானதும் பொருத்தம் தொடங்கும்.", // TODO verify
+      },
+    },
+  },
+  safetyClock: {
+    title: "பாதுகாப்பு கடிகாரம்", // TODO verify
+    safeUntil: "{time} வரை பாதுகாப்பானது", // TODO verify
+    minutesLeft: "{minutes} நிமிடங்கள் மீதம்", // TODO verify
+    expiredAgo: "{minutes} நிமிடங்களுக்கு முன் காலாவதியானது", // TODO verify
+    locked: "பூட்டப்பட்டது: பொருத்த முடியாது.", // TODO verify
+    status: {
+      safe: "பாதுகாப்பானது", // TODO verify
+      hurry: "விரைவு", // TODO verify
+      expired: "காலாவதி", // TODO verify
+    },
+  },
   offline: {
     message: "நீங்கள் இணைப்பில் இல்லை. முன்மாதிரி இந்தச் சாதனத்தில் தொடர்ந்து செயல்படும்.", // TODO verify
   },
@@ -223,6 +392,21 @@ export const ta: PartialDictionary = {
     backHome: "முகப்புக்குத் திரும்பு", // TODO verify
   },
   engine: {
+    draft: {
+      reason: {
+        itemsFromText: "உங்கள் விவரத்தில் {count} உணவு வகைகள் அடையாளம் காணப்பட்டன.", // TODO verify
+        typicalItemsVoice: "உருவகப்படுத்தப்பட்ட குரல் குறிப்பு: உங்களைப் போன்ற கடையில் வழக்கமாக மீதமாகும் உணவுகள் பயன்படுத்தப்பட்டன.", // TODO verify
+        typicalItemsPhoto: "உருவகப்படுத்தப்பட்ட புகைப்படச் சோதனை: உங்களைப் போன்ற கடையில் வழக்கமாக மீதமாகும் உணவுகள் பயன்படுத்தப்பட்டன.", // TODO verify
+        typicalItemsText: "உணவுப் பெயர் இல்லாததால், உங்களைப் போன்ற கடையில் வழக்கமாக மீதமாகும் உணவுகள் பயன்படுத்தப்பட்டன.", // TODO verify
+        portionsFromText: "உங்கள் விவரத்திலிருந்து {portions} பங்குகள் எடுக்கப்பட்டன.", // TODO verify
+        portionsFromForecast: "எண் இல்லாததால் இன்றிரவு முன்கணிப்பு ({portions} பங்குகள்) பயன்படுத்தப்பட்டது.", // TODO verify
+        portionsDefault: "எண்ணோ முன்கணிப்போ இல்லாததால் {portions} பங்குகளில் தொடங்கப்பட்டது.", // TODO verify
+        allergens: "சாத்தியமான ஒவ்வாமைகள் வழக்கமான சமையல் முறைகளும் உங்கள் சொற்களும் அடிப்படையானவை, ஆய்வகச் சோதனை அல்ல.", // TODO verify
+        vegetarian: "எல்லா உணவுகளும் வழக்கமாகச் சைவம்.", // TODO verify
+        noBeef: "மாட்டிறைச்சி குறிப்பிடப்படவில்லை, இந்த உணவுகளில் வழக்கமாக அது இருக்காது.", // TODO verify
+        halal: "ஹலால் ஒருபோதும் ஊகிக்கப்படாது: உங்களுக்குத் தெரிந்தால் மட்டும் குறியிடுங்கள்.", // TODO verify
+      },
+    },
     safety: {
       explain: {
         room_temp: "{cookedAt} மணிக்கு சமைத்து அறை வெப்பநிலையில் வைக்கப்பட்டது: {hours} மணி நேரம் பாதுகாப்பானது (WHO Five Keys), எனவே {safeUntil} வரை.", // TODO verify
@@ -293,6 +477,41 @@ export const ta: PartialDictionary = {
     },
   },
   data: {
+    foodItems: {
+      rice_curry: "சோறும் கறியும்", // TODO verify
+      buns: "பன்", // TODO verify
+      kottu: "கொத்து", // TODO verify
+      string_hoppers: "இடியாப்பம்", // TODO verify
+      dhal: "பருப்புக் கறி", // TODO verify
+      bread: "பாண்", // TODO verify
+      short_eats: "சிற்றுண்டிகள்", // TODO verify
+      cake: "கேக்", // TODO verify
+      fried_rice: "பிரைட் ரைஸ்", // TODO verify
+      chicken_curry: "கோழிக் கறி", // TODO verify
+    },
+    diet: {
+      vegetarian: "சைவம்", // TODO verify
+      halal: "ஹலால்", // TODO verify
+      no_beef: "மாட்டிறைச்சி இல்லை", // TODO verify
+      contains_egg: "முட்டை உள்ளது", // TODO verify
+    },
+    allergens: {
+      gluten: "குளூட்டன்", // TODO verify
+      nuts: "கொட்டைகள்", // TODO verify
+      dairy: "பால் பொருட்கள்", // TODO verify
+      egg: "முட்டை", // TODO verify
+      seafood: "கடல் உணவு", // TODO verify
+    },
+    storage: {
+      room_temp: "அறை வெப்பநிலை", // TODO verify
+      hot_held: "சூடாக வைக்கப்பட்டது", // TODO verify
+      refrigerated: "குளிரூட்டப்பட்டது", // TODO verify
+    },
+    storageHint: {
+      room_temp: "2 மணி நேரம் பாதுகாப்பானது", // TODO verify
+      hot_held: "60 °C க்கு மேல் · 4 மணி நேரம் பாதுகாப்பானது", // TODO verify
+      refrigerated: "5 °C க்குக் கீழ் · 24 மணி நேரம் பாதுகாப்பானது", // TODO verify
+    },
     listings: {
       buns: "மீன் பன் மற்றும் டீ பன்", // TODO verify
       rice: "காய்கறி சோறு மற்றும் கறி", // TODO verify
