@@ -56,7 +56,7 @@ export function DemoClock({ className }: { className?: string }) {
     <div
       data-slot="demo-clock"
       className={cn(
-        "fixed right-3 bottom-[calc(var(--bottom-nav-offset,0px)+0.75rem)] z-30 print:hidden md:right-4 md:bottom-4",
+        "fixed right-3 bottom-[calc(var(--bottom-nav-offset,0px)+var(--sticky-action-h,0px)+0.75rem)] z-30 print:hidden md:right-4 md:bottom-4",
         className,
       )}
     >

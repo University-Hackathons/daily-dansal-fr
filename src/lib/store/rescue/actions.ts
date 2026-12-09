@@ -113,11 +113,12 @@ function estimate(listing: Listing, volunteer: Volunteer, point: DansalPoint, at
 
 /* ───────────────────────── Listing ───────────────────────── */
 
-export type CreateListingInput = Omit<Listing, "id" | "pickup" | "title"> & {
-  title?: TranslationKey;
-  /** Dish name typed by the donor. */
-  name?: string;
-};
+export type CreateListingInput = Omit<Listing, "id" | "pickup" | "title"> &
+  Partial<Pick<StoredListing, "items" | "dietTags" | "allergens" | "notes" | "capture">> & {
+    title?: TranslationKey;
+    /** Dish name typed by the donor. */
+    name?: string;
+  };
 
 /** A seed/sample Listing as createListing input (drops id and pickup). */
 export function listingInput(listing: Listing, overrides: Partial<CreateListingInput> = {}): CreateListingInput {
@@ -549,5 +550,26 @@ export function sendSms(
     sentAt: at,
   });
   logEvent(data, { at, action: "sendSms", ok: true, note: `${pointId}: ${template}` });
+  return id;
+}
+
+/* ───────────────────────── Standing hold ───────────────────────── */
+
+/**
+ * "Hold a volunteer for tonight": records that the donor expects surplus
+ * around closing time, so matching can plan ahead. One per donor per evening.
+ * Returns the hold id, or null if one already exists (or the donor is unknown).
+ */
+export function holdVolunteer(data: RescueData, donorId: string, expectedPortions: number, now: Now): string | null {
+  const at = iso(now);
+  const donor = findDonor(donorId);
+  if (!donor) return refuse(data, "holdVolunteer", at, `unknown donor ${donorId}`) || null;
+  const date = slClock(at).date;
+  if (data.holds.some((h) => h.donorId === donorId && h.date === date)) {
+    return refuse(data, "holdVolunteer", at, "already holding a volunteer tonight") || null;
+  }
+  const id = nextId(data, "hold");
+  data.holds.push({ id, donorId, date, expectedPortions, readyAround: donor.hours.end, createdAt: at });
+  logEvent(data, { at, action: "holdVolunteer", ok: true, note: `${donorId} ~${expectedPortions} portions` });
   return id;
 }

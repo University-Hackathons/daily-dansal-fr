@@ -1,5 +1,6 @@
 import { DEMO_PERSONAS } from "@/lib/data";
 import type { Role } from "@/lib/navigation";
+import { slClock } from "@/lib/engine/time";
 import { isFinal } from "./machine";
 import type { DemoNotification, Rescue, RescueData } from "./types";
 
@@ -15,6 +16,16 @@ export const donorActiveRescues = (data: RescueData, donorId: string = DEMO_PERS
 
 export const donorRecords = (data: RescueData, donorId: string = DEMO_PERSONAS.donor) =>
   rescues(data).filter((r) => r.donorId === donorId).sort(byNewest);
+
+/** Tonight's standing hold for this donor, if any. */
+export const tonightHold = (data: RescueData, now: Date | string, donorId: string = DEMO_PERSONAS.donor) =>
+  data.holds.find((h) => h.donorId === donorId && h.date === slClock(now).date);
+
+/** Meals served from this donor's food (host counts, never who). */
+export const donorMealsServed = (data: RescueData, donorId: string = DEMO_PERSONAS.donor) =>
+  rescues(data)
+    .filter((r) => r.donorId === donorId && r.status === "confirmed")
+    .reduce((sum, r) => sum + (r.servings ?? 0), 0);
 
 /* Volunteer */
 

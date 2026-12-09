@@ -246,3 +246,29 @@ describe("scenarios", () => {
     expect(notificationsFor(store(), "donor")[0].kind).toBe("noVolunteer");
   });
 });
+
+describe("standing hold and quick-list extras", () => {
+  it("holds a volunteer once per evening", () => {
+    expect(store().holdVolunteer("d-sunrise", 18, at("18:00"))).not.toBeNull();
+    expect(store().holds[0]).toMatchObject({ donorId: "d-sunrise", date: "2026-12-11", expectedPortions: 18, readyAround: "20:30" });
+    expect(store().holdVolunteer("d-sunrise", 18, at("19:00"))).toBeNull();
+    expect(lastEvent()).toMatchObject({ action: "holdVolunteer", ok: false });
+  });
+
+  it("keeps quick-list items, allergens and notes on the listing", () => {
+    const id = list(
+      {
+        ...sample("l-buns"),
+        items: [{ kind: "key", key: "buns" }, { kind: "text", text: "Fish buns" }],
+        allergens: ["gluten", "egg"],
+        dietTags: ["no_beef", "contains_egg"],
+        notes: "Back door",
+      },
+      at("20:00"),
+    );
+    const listing = store().listings[rescue(id).listingId];
+    expect(listing.items).toHaveLength(2);
+    expect(listing.notes).toBe("Back door");
+    expect(rescue(id).status).toBe("listed");
+  });
+});

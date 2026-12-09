@@ -51,3 +51,8 @@ export function isWithinWindow(at: Date | string, window: TimeWindow): boolean {
     (window.days.includes(previous) && minutes < end)
   );
 }
+
+/** The Sri Lanka time "HH:mm" on the same Sri Lanka date as `day`, as a Date. */
+export function slTimeOnDate(day: Date | string, time: string): Date {
+  return new Date(`${slClock(day).date}T${time}:00+05:30`);
+}

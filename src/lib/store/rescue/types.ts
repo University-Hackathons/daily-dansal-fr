@@ -1,4 +1,5 @@
 import type { Listing } from "@/lib/data/types";
+import type { Allergen, DietTag, FoodItem } from "@/lib/engine/draft";
 import type { Explanation } from "@/lib/engine/explain";
 import type { ScreeningLevel } from "@/lib/engine/screening";
 import type { TranslateVars } from "@/lib/i18n/translate";
@@ -24,6 +25,27 @@ export type RescueStatus =
 export interface StoredListing extends Listing {
   /** Dish name typed by the donor (user content, not translated). */
   name?: string;
+  /** Quick-list form: checked food items, diet tags, possible allergens. */
+  items?: FoodItem[];
+  dietTags?: DietTag[];
+  allergens?: Allergen[];
+  /** Pickup notes for the volunteer. */
+  notes?: string;
+  /** How the donor captured it (the photo itself never leaves the device). */
+  capture?: { photo: boolean; voice: boolean; description: string };
+  createdAt: string;
+}
+
+/** "Hold a volunteer for tonight": a standing request made before closing. */
+export interface StandingHold {
+  id: string;
+  donorId: string;
+  /** Sri Lanka date it is for. */
+  date: string;
+  /** Expected portions (tonight's forecast) when it was made. */
+  expectedPortions: number;
+  /** Around when the food will be ready ("HH:mm"). */
+  readyAround: string;
   createdAt: string;
 }
 
@@ -173,4 +195,5 @@ export interface RescueData {
   smsMessages: SmsMessage[];
   eventLog: EventLogEntry[];
   volunteerActivity: Record<string, VolunteerActivity>;
+  holds: StandingHold[];
 }
