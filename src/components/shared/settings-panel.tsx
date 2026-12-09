@@ -1,5 +1,6 @@
 "use client";
 
+import { DemoDataSettings } from "@/components/shared/demo-data-settings";
 import { DisplaySettings } from "@/components/shared/display-settings";
 import { ResponsiveDialog } from "@/components/shared/responsive-dialog";
 import { useT } from "@/lib/i18n/use-t";
@@ -21,7 +22,10 @@ export function SettingsPanel() {
       title={t("settings.title")}
       description={t("settings.description")}
     >
-      <DisplaySettings />
+      <div className="flex flex-col gap-4">
+        <DisplaySettings />
+        <DemoDataSettings />
+      </div>
     </ResponsiveDialog>
   );
 }

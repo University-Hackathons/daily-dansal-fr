@@ -1,0 +1,176 @@
+import type { Listing } from "@/lib/data/types";
+import type { Explanation } from "@/lib/engine/explain";
+import type { ScreeningLevel } from "@/lib/engine/screening";
+import type { TranslateVars } from "@/lib/i18n/translate";
+import type { TranslationKey } from "@/lib/i18n/types";
+import type { Role } from "@/lib/navigation";
+
+/** Every state a rescue can be in. See machine.ts for the allowed moves. */
+export type RescueStatus =
+  | "draft"
+  | "listed"
+  | "flagged"
+  | "matched"
+  | "picked_up"
+  | "delivered"
+  | "confirmed"
+  | "no_volunteer"
+  | "escalated"
+  | "expired"
+  | "rejected_at_hub"
+  | "cancelled";
+
+/** A listing as stored: the engine's Listing plus an optional typed dish name. */
+export interface StoredListing extends Listing {
+  /** Dish name typed by the donor (user content, not translated). */
+  name?: string;
+  createdAt: string;
+}
+
+/** A pending offer to one volunteer (before they accept). */
+export interface RescueOffer {
+  volunteerId: string;
+  pointId: string;
+  score: number;
+  offeredAt: string;
+  /** When they'd reach the donor if they accept now. */
+  pickupEta: string;
+  /** When they'd reach the Point. */
+  arrivesAt: string;
+  reasons: Explanation[];
+}
+
+export interface Rescue {
+  id: string;
+  listingId: string;
+  donorId: string;
+  status: RescueStatus;
+  createdAt: string;
+  updatedAt: string;
+  /** cookedAt + storage window. Fixed when the listing is created or fixed. */
+  safeUntil: string;
+  screening?: { level: ScreeningLevel; reasons: Explanation[] };
+  offer: RescueOffer | null;
+  /** Volunteers who said no to this rescue (not offered it again). */
+  declinedBy: string[];
+  volunteerId?: string;
+  pointId?: string;
+  pickupEta?: string;
+  arrivesAt?: string;
+  matchScore?: number;
+  matchReasons?: Explanation[];
+  /** Taken by a volunteer from the open list rather than by offer. */
+  adopted?: boolean;
+  matchedAt?: string;
+  pickedUpAt?: string;
+  deliveredAt?: string;
+  confirmedAt?: string;
+  rejectedAt?: string;
+  expiredAt?: string;
+  escalatedAt?: string;
+  /** Meals served at the Point (host count; never who ate them). */
+  servings?: number;
+  rejectReason?: RejectReason;
+}
+
+export type RejectReason = "temperature" | "packaging" | "time" | "other";
+
+/** Points are only ever written here by hostConfirm. */
+export interface LedgerEntry {
+  id: string;
+  rescueId: string;
+  role: "donor" | "volunteer";
+  personId: string;
+  points: number;
+  capped: boolean;
+  reasons: Explanation[];
+  at: string;
+}
+
+export type NotificationKind =
+  | "offer"
+  | "noVolunteer"
+  | "escalated"
+  | "matched"
+  | "incoming"
+  | "pickedUp"
+  | "delivered"
+  | "confirmed"
+  | "pointsEarned"
+  | "rejected"
+  | "expired"
+  | "flagged";
+
+export interface DemoNotification {
+  id: string;
+  role: Role;
+  recipientId: string;
+  kind: NotificationKind;
+  title: TranslationKey;
+  body: TranslationKey;
+  /** The UI adds {dish} from the listing, in the reader's language. */
+  vars: TranslateVars;
+  rescueId?: string;
+  listingId?: string;
+  createdAt: string;
+  read: boolean;
+}
+
+export interface HandoverLog {
+  id: string;
+  rescueId: string;
+  kind: "pickup" | "delivery" | "host_confirm" | "host_reject";
+  at: string;
+  by: Role;
+  personId: string;
+  servings?: number;
+  reason?: RejectReason;
+}
+
+export type SmsTemplate = "mealsReady" | "openTonight";
+
+/** What the shared basic phone receives. No names, no numbers of recipients. */
+export interface SmsMessage {
+  id: string;
+  pointId: string;
+  template: SmsTemplate;
+  body: TranslationKey;
+  vars: TranslateVars;
+  sentAt: string;
+}
+
+export interface EventLogEntry {
+  id: string;
+  at: string;
+  action: string;
+  rescueId?: string;
+  from?: RescueStatus;
+  to?: RescueStatus;
+  /** False when the move was refused (invalid transition or bad input). */
+  ok: boolean;
+  note?: string;
+}
+
+/** Per-volunteer counters that change during the evening (fairness, caps). */
+export interface VolunteerActivity {
+  offersToday: number;
+  notificationsThisWeek: number;
+}
+
+export type ScenarioName = "tonight" | "empty" | "nearExpiry" | "noVolunteer";
+
+/** Everything the rescue store persists. */
+export interface RescueData {
+  scenario: ScenarioName;
+  /** Bumped on reset / loadScenario, so toasts aren't replayed. */
+  generation: number;
+  seq: number;
+  listings: Record<string, StoredListing>;
+  rescues: Record<string, Rescue>;
+  pointsLedger: LedgerEntry[];
+  notifications: DemoNotification[];
+  handoverLogs: HandoverLog[];
+  smsMessages: SmsMessage[];
+  eventLog: EventLogEntry[];
+  volunteerActivity: Record<string, VolunteerActivity>;
+}

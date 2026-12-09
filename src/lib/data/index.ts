@@ -12,3 +12,4 @@ export {
   RAINY_DATES,
   generateSurplusHistory,
 } from "./surplus-history";
+export { DEMO_PERSONAS } from "./personas";

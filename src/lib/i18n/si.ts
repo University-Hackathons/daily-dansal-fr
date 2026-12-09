@@ -80,6 +80,16 @@ export const si: PartialDictionary = {
     estimate: "ඇස්තමේන්තුව", // TODO verify
   },
   settings: {
+    demo: {
+      title: "ආදර්ශන දත්ත", // TODO verify
+      hint: "සියලු ලැයිස්තු, බේරාගැනීම්, දැනුම්දීම් සහ ආදර්ශන ඔරලෝසුව සිකුරාදා රාත්‍රී 8:00 ට නැවත සකසයි.", // TODO verify
+      reset: "ආදර්ශනය යළි සකසන්න", // TODO verify
+      confirmTitle: "ආදර්ශනය යළි සකසන්නද?", // TODO verify
+      confirmBody: "මෙම උපාංගයේ කළ සියල්ල මකා නියැදි සන්ධ්‍යාව නැවත පූරණය කරයි. ඔබේ භාෂා සහ දර්ශන සැකසුම් එලෙසම පවතී.", // TODO verify
+      confirm: "ඔව්, යළි සකසන්න", // TODO verify
+      cancel: "අවලංගු කරන්න", // TODO verify
+      done: "ආදර්ශනය සිකුරාදා රාත්‍රී 8:00 ට යළි සකසන ලදී", // TODO verify
+    },
     title: "සැකසුම්", // TODO verify
     description: "භාෂාව, අකුරු, වෙනස, දත්ත සහ චලනය. මෙම උපාංගයේ සුරැකේ.", // TODO verify
     lowData: "අඩු දත්ත ප්‍රකාරය", // TODO verify
@@ -102,6 +112,106 @@ export const si: PartialDictionary = {
     title: "දැනුම්දීම්", // TODO verify
     emptyTitle: "තවම දැනුම්දීම් නැත", // TODO verify
     emptyBody: "ගැළපීම්, එකතු කිරීම් සහ ආරක්ෂක ඇඟවීම් මෙහි පෙන්වයි.", // TODO verify
+    unread: "නොකියවූ {count}", // TODO verify
+    openWithCount: "දැනුම්දීම්, නොකියවූ {count}", // TODO verify
+    newBadge: "නව", // TODO verify
+  },
+  demoClock: {
+    title: "ආදර්ශන ඔරලෝසුව", // TODO verify
+    open: "ආදර්ශන ඔරලෝසුව විවෘත කරන්න", // TODO verify
+    collapse: "ආදර්ශන ඔරලෝසු පාලක සඟවන්න", // TODO verify
+    pill: "ආදර්ශනය {time}", // TODO verify
+    running: "සැබෑ වේගයෙන් ධාවනය වේ", // TODO verify
+    paused: "විරාම කර ඇත", // TODO verify
+    play: "ධාවනය", // TODO verify
+    pause: "විරාමය", // TODO verify
+    plus15: "+විනාඩි 15", // TODO verify
+    plus1h: "+පැය 1", // TODO verify
+    reset: "රාත්‍රී 8:00 ට ආපසු", // TODO verify
+    hint: "මුළු ආදර්ශනයේම වේලාව ගෙන යයි. ආරක්ෂක ඔරලෝසු එය අනුගමනය කරයි.", // TODO verify
+    jumped: "ආදර්ශන වේලාව දැන් {time}", // TODO verify
+  },
+  rescue: {
+    listing: {
+      defaultTitle: "අතිරික්ත ආහාර", // TODO verify
+    },
+    status: {
+      draft: "කෙටුම්පත", // TODO verify
+      listed: "ලැයිස්තුගත", // TODO verify
+      flagged: "නිවැරදි කළ යුතුය", // TODO verify
+      matched: "ගැළපිණි", // TODO verify
+      picked_up: "එකතු කරන ලදී", // TODO verify
+      delivered: "භාර දෙන ලදී", // TODO verify
+      confirmed: "ආරක්ෂිත බව තහවුරුයි", // TODO verify
+      no_volunteer: "තවම ස්වේච්ඡා සේවකයෙක් නැත", // TODO verify
+      escalated: "ඉහළට යොමු කළා", // TODO verify
+      expired: "කල් ඉකුත් විය", // TODO verify
+      rejected_at_hub: "පිළිගත්තේ නැත", // TODO verify
+      cancelled: "අවලංගු කළා", // TODO verify
+    },
+    notify: {
+      offer: {
+        title: "නව බේරාගැනීමේ යෝජනාවක්", // TODO verify
+        body: "{donor} වෙතින් {dish} කොටස් {portions}ක් {point} සඳහා. එකතු කිරීම {time} පමණ.", // TODO verify
+      },
+      noVolunteer: {
+        title: "තවම නිදහස් ස්වේච්ඡා සේවකයෙක් නැත", // TODO verify
+        body: "දැන් {dish} ගෙන යාමට අවට කිසිවෙක් නැත. ඔබට එය ඉහළට යොමු කළ හැක.", // TODO verify
+      },
+      escalated: {
+        title: "හදිසි: ආහාරයට ස්වේච්ඡා සේවකයෙක් අවශ්‍යයි", // TODO verify
+        body: "{donor} වෙතින් {dish} කොටස් {portions}ක්, {safeUntil} දක්වා ආරක්ෂිතයි. මඟ යන ඕනෑම අයෙකුට ගත හැක.", // TODO verify
+      },
+      matched: {
+        title: "ගැළපිණි", // TODO verify
+        body: "{volunteer} {eta} පමණ {dish} එකතු කර {point} වෙත ගෙන යයි.", // TODO verify
+      },
+      incoming: {
+        title: "ආහාර පැමිණෙමින්", // TODO verify
+        body: "{volunteer} සමඟ {dish} කොටස් {portions}ක්, {eta} පමණ පැමිණේ.", // TODO verify
+      },
+      pickedUp: {
+        title: "එකතු කළා", // TODO verify
+        body: "{volunteer} {time} ට {dish} එකතු කළා.", // TODO verify
+      },
+      delivered: {
+        title: "පැමිණියා: කරුණාකර පරීක්ෂා කරන්න", // TODO verify
+        body: "{volunteer} {time} ට {dish} භාර දුන්නා. අද රාත්‍රී කොටසේ පරීක්ෂා කර තහවුරු කරන්න.", // TODO verify
+      },
+      confirmed: {
+        title: "ආහාර වේල් {meals}ක් බෙදුවා", // TODO verify
+        body: "{dish} ආරක්ෂිත බව {point} තහවුරු කළා. ඔබට ලකුණු {points}ක් ලැබුණා.", // TODO verify
+      },
+      pointsEarned: {
+        title: "+ලකුණු {points}", // TODO verify
+        body: "{dish} ආරක්ෂිත බව {point} තහවුරු කළා: ආහාර වේල් {meals}ක් බෙදුවා.", // TODO verify
+      },
+      rejected: {
+        title: "{point} හි පිළිගත්තේ නැත", // TODO verify
+        temperature: "{dish} ආරක්ෂිත උෂ්ණත්වයක නොතිබුණා. මෙම බේරාගැනීමට ලකුණු නැත.", // TODO verify
+        packaging: "{dish} හානි වූ හෝ විවෘත ඇසුරුමකින් පැමිණියා. මෙම බේරාගැනීමට ලකුණු නැත.", // TODO verify
+        time: "{dish} ආරක්ෂිතව බෙදීමට ප්‍රමාද වී පැමිණියා. මෙම බේරාගැනීමට ලකුණු නැත.", // TODO verify
+        other: "සත්කාරකට {dish} ගැන ආරක්ෂක ගැටලුවක් තිබුණා. මෙම බේරාගැනීමට ලකුණු නැත.", // TODO verify
+      },
+      expired: {
+        title: "ආරක්ෂක ඔරලෝසුව අවසන් විය", // TODO verify
+        body: "{dish} එහි ආරක්ෂිත වේලාව ({time}) ඉක්මවූ නිසා අගුළු දැමුණා.", // TODO verify
+      },
+      flagged: {
+        title: "ලැයිස්තුව නිවැරදි කළ යුතුය", // TODO verify
+        body: "{dish} තවම ලැයිස්තුගත කළ නොහැක. හේතුව බැලීමට එය විවෘත කරන්න.", // TODO verify
+      },
+    },
+    reject: {
+      temperature: "ප්‍රමාණවත් ලෙස උණු හෝ සීතල නැත", // TODO verify
+      packaging: "ඇසුරුම හානි වී හෝ විවෘතයි", // TODO verify
+      time: "ප්‍රමාද වී පැමිණියා", // TODO verify
+      other: "වෙනත් ආරක්ෂක ගැටලුවක්", // TODO verify
+    },
+    sms: {
+      mealsReady: "Daily Dansal: {point} හි දැන් ආහාර වේල් {meals}ක් සූදානම්. {until} දක්වා සැමට විවෘතයි.", // TODO verify
+      openTonight: "Daily Dansal: {point} අද රාත්‍රී {until} දක්වා විවෘතයි. ඕනෑම අයෙකුට නොමිලේ ආහාර.", // TODO verify
+    },
   },
   offline: {
     message: "ඔබ නොබැඳි ය. මූලාකෘතිය මෙම උපාංගයේ දිගටම ක්‍රියා කරයි.", // TODO verify

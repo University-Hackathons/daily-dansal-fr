@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ArrowLeftIcon, MessageSquareTextIcon } from "lucide-react";
+import { DemoClock } from "@/components/shared/demo-clock";
 import { EmptyState } from "@/components/shared/empty-state";
 import { LanguageSwitcher } from "@/components/shared/language-switcher";
 import { PageContainer } from "@/components/shared/layout";
@@ -40,6 +41,7 @@ export function SmsPlaceholder() {
           />
         </PageContainer>
       </main>
+      <DemoClock />
     </>
   );
 }

@@ -80,6 +80,16 @@ export const ta: PartialDictionary = {
     estimate: "மதிப்பீடு", // TODO verify
   },
   settings: {
+    demo: {
+      title: "டெமோ தரவு", // TODO verify
+      hint: "அனைத்து பட்டியல்கள், மீட்புகள், அறிவிப்புகள் மற்றும் டெமோ கடிகாரத்தை வெள்ளி இரவு 8:00 க்கு மீட்டமைக்கிறது.", // TODO verify
+      reset: "டெமோவை மீட்டமை", // TODO verify
+      confirmTitle: "டெமோவை மீட்டமைக்கவா?", // TODO verify
+      confirmBody: "இந்தச் சாதனத்தில் செய்த அனைத்தையும் அழித்து மாதிரி மாலையை மீண்டும் ஏற்றும். உங்கள் மொழி மற்றும் காட்சி அமைப்புகள் மாறாது.", // TODO verify
+      confirm: "ஆம், மீட்டமை", // TODO verify
+      cancel: "ரத்துசெய்", // TODO verify
+      done: "டெமோ வெள்ளி இரவு 8:00 க்கு மீட்டமைக்கப்பட்டது", // TODO verify
+    },
     title: "அமைப்புகள்", // TODO verify
     description: "மொழி, எழுத்து, மாறுபாடு, தரவு மற்றும் இயக்கம். இந்தச் சாதனத்தில் சேமிக்கப்படும்.", // TODO verify
     lowData: "குறைந்த தரவு முறை", // TODO verify
@@ -102,6 +112,106 @@ export const ta: PartialDictionary = {
     title: "அறிவிப்புகள்", // TODO verify
     emptyTitle: "இன்னும் அறிவிப்புகள் இல்லை", // TODO verify
     emptyBody: "பொருத்தங்கள், சேகரிப்புகள் மற்றும் பாதுகாப்பு எச்சரிக்கைகள் இங்கே தோன்றும்.", // TODO verify
+    unread: "படிக்காதவை {count}", // TODO verify
+    openWithCount: "அறிவிப்புகள், படிக்காதவை {count}", // TODO verify
+    newBadge: "புதியது", // TODO verify
+  },
+  demoClock: {
+    title: "டெமோ கடிகாரம்", // TODO verify
+    open: "டெமோ கடிகாரத்தைத் திற", // TODO verify
+    collapse: "டெமோ கடிகாரக் கட்டுப்பாடுகளை மறை", // TODO verify
+    pill: "டெமோ {time}", // TODO verify
+    running: "உண்மையான வேகத்தில் இயங்குகிறது", // TODO verify
+    paused: "இடைநிறுத்தப்பட்டது", // TODO verify
+    play: "இயக்கு", // TODO verify
+    pause: "இடைநிறுத்து", // TODO verify
+    plus15: "+15 நிமி", // TODO verify
+    plus1h: "+1 மணி", // TODO verify
+    reset: "இரவு 8:00 க்குத் திரும்பு", // TODO verify
+    hint: "முழு டெமோவின் நேரத்தையும் நகர்த்துகிறது. பாதுகாப்புக் கடிகாரங்கள் அதைப் பின்பற்றும்.", // TODO verify
+    jumped: "டெமோ நேரம் இப்போது {time}", // TODO verify
+  },
+  rescue: {
+    listing: {
+      defaultTitle: "மிகை உணவு", // TODO verify
+    },
+    status: {
+      draft: "வரைவு", // TODO verify
+      listed: "பட்டியலிடப்பட்டது", // TODO verify
+      flagged: "திருத்தம் தேவை", // TODO verify
+      matched: "பொருத்தப்பட்டது", // TODO verify
+      picked_up: "சேகரிக்கப்பட்டது", // TODO verify
+      delivered: "ஒப்படைக்கப்பட்டது", // TODO verify
+      confirmed: "பாதுகாப்பானது என உறுதி", // TODO verify
+      no_volunteer: "இன்னும் தன்னார்வலர் இல்லை", // TODO verify
+      escalated: "மேலே அனுப்பப்பட்டது", // TODO verify
+      expired: "காலாவதியானது", // TODO verify
+      rejected_at_hub: "ஏற்கப்படவில்லை", // TODO verify
+      cancelled: "ரத்துசெய்யப்பட்டது", // TODO verify
+    },
+    notify: {
+      offer: {
+        title: "புதிய மீட்பு வாய்ப்பு", // TODO verify
+        body: "{donor} இலிருந்து {dish} {portions} பங்குகள், {point} க்கு. சுமார் {time} க்கு சேகரிப்பு.", // TODO verify
+      },
+      noVolunteer: {
+        title: "இன்னும் தன்னார்வலர் கிடைக்கவில்லை", // TODO verify
+        body: "இப்போது {dish} ஐ எடுக்க அருகில் யாரும் இல்லை. நீங்கள் அதை மேலே அனுப்பலாம்.", // TODO verify
+      },
+      escalated: {
+        title: "அவசரம்: உணவுக்கு தன்னார்வலர் தேவை", // TODO verify
+        body: "{donor} இலிருந்து {dish} {portions} பங்குகள், {safeUntil} வரை பாதுகாப்பானது. வழியில் செல்லும் எவரும் எடுக்கலாம்.", // TODO verify
+      },
+      matched: {
+        title: "பொருத்தப்பட்டது", // TODO verify
+        body: "{volunteer} சுமார் {eta} க்கு {dish} ஐ சேகரித்து {point} க்கு கொண்டு செல்வார்.", // TODO verify
+      },
+      incoming: {
+        title: "உணவு வருகிறது", // TODO verify
+        body: "{volunteer} உடன் {dish} {portions} பங்குகள், சுமார் {eta} க்கு வரும்.", // TODO verify
+      },
+      pickedUp: {
+        title: "சேகரிக்கப்பட்டது", // TODO verify
+        body: "{volunteer} {time} க்கு {dish} ஐ சேகரித்தார்.", // TODO verify
+      },
+      delivered: {
+        title: "வந்தது: சரிபார்க்கவும்", // TODO verify
+        body: "{volunteer} {time} க்கு {dish} ஐ ஒப்படைத்தார். இன்றிரவு பகுதியில் சரிபார்த்து உறுதிசெய்யவும்.", // TODO verify
+      },
+      confirmed: {
+        title: "{meals} உணவுகள் வழங்கப்பட்டன", // TODO verify
+        body: "{dish} பாதுகாப்பானது என {point} உறுதிசெய்தது. நீங்கள் {points} புள்ளிகள் பெற்றீர்கள்.", // TODO verify
+      },
+      pointsEarned: {
+        title: "+{points} புள்ளிகள்", // TODO verify
+        body: "{dish} பாதுகாப்பானது என {point} உறுதிசெய்தது: {meals} உணவுகள் வழங்கப்பட்டன.", // TODO verify
+      },
+      rejected: {
+        title: "{point} இல் ஏற்கப்படவில்லை", // TODO verify
+        temperature: "{dish} பாதுகாப்பான வெப்பநிலையில் இல்லை. இந்த மீட்புக்குப் புள்ளிகள் இல்லை.", // TODO verify
+        packaging: "{dish} சேதமடைந்த அல்லது திறந்த பொதியுடன் வந்தது. இந்த மீட்புக்குப் புள்ளிகள் இல்லை.", // TODO verify
+        time: "{dish} பாதுகாப்பாக வழங்க மிகத் தாமதமாக வந்தது. இந்த மீட்புக்குப் புள்ளிகள் இல்லை.", // TODO verify
+        other: "{dish} பற்றி விருந்தோம்புநருக்குப் பாதுகாப்புக் கவலை இருந்தது. இந்த மீட்புக்குப் புள்ளிகள் இல்லை.", // TODO verify
+      },
+      expired: {
+        title: "பாதுகாப்புக் கடிகாரம் முடிந்தது", // TODO verify
+        body: "{dish} அதன் பாதுகாப்பான நேரத்தை ({time}) கடந்ததால் பூட்டப்பட்டது.", // TODO verify
+      },
+      flagged: {
+        title: "பட்டியலுக்குத் திருத்தம் தேவை", // TODO verify
+        body: "{dish} ஐ இன்னும் பட்டியலிட முடியாது. காரணத்தைப் பார்க்க அதைத் திறக்கவும்.", // TODO verify
+      },
+    },
+    reject: {
+      temperature: "போதுமான சூடு அல்லது குளிர் இல்லை", // TODO verify
+      packaging: "பொதி சேதமடைந்தது அல்லது திறந்துள்ளது", // TODO verify
+      time: "தாமதமாக வந்தது", // TODO verify
+      other: "வேறு பாதுகாப்புக் கவலை", // TODO verify
+    },
+    sms: {
+      mealsReady: "Daily Dansal: {point} இல் இப்போது {meals} உணவுகள் தயார். {until} வரை அனைவருக்கும் திறந்திருக்கும்.", // TODO verify
+      openTonight: "Daily Dansal: {point} இன்றிரவு {until} வரை திறந்திருக்கும். எவருக்கும் இலவச உணவு.", // TODO verify
+    },
   },
   offline: {
     message: "நீங்கள் இணைப்பில் இல்லை. முன்மாதிரி இந்தச் சாதனத்தில் தொடர்ந்து செயல்படும்.", // TODO verify
