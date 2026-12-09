@@ -161,6 +161,10 @@ export const si: PartialDictionary = {
         title: "ආහාර පැමිණෙමින්", // TODO verify
         body: "{volunteer} සමඟ {dish} කොටස් {portions}ක්, {eta} පමණ පැමිණේ.", // TODO verify
       },
+      checkedIn: {
+        title: "ස්වේච්ඡා සේවකයා පැමිණියා", // TODO verify
+        body: "{volunteer} {dish} සඳහා ඔබේ දොරකඩ සිටී. භාරදීම විවෘත කරන්න.", // TODO verify
+      },
       pickedUp: {
         title: "එකතු කළා", // TODO verify
         body: "{volunteer} {time} ට {dish} එකතු කළා.", // TODO verify
@@ -367,10 +371,139 @@ export const si: PartialDictionary = {
         volunteer: "ස්වේච්ඡා සේවකයා", // TODO verify
         point: "දන්සල් ස්ථානය", // TODO verify
         waiting: "ලැයිස්තුව සජීවී වූ විගස ගැළපීම ආරම්භ වේ.", // TODO verify
+        factors: "ලකුණු විස්තරය", // TODO verify
+        panel: "ගැළපීමේ විස්තර", // TODO verify
       },
+      timeline: {
+        title: "ප්‍රගතිය", // TODO verify
+        pending: "තවම නැත", // TODO verify
+        checkin: "{volunteer} {time} ට පැමිණියා", // TODO verify
+        handover: "ඔබ {time} ට භාරදීම තහවුරු කළා", // TODO verify
+        scanned: "{volunteer} ඔබේ භාරදීමේ කේතය ස්කෑන් කළා", // TODO verify
+        state: {
+          done: "අවසන්", // TODO verify
+          current: "දැන්", // TODO verify
+          upcoming: "තවම නැත", // TODO verify
+          stopped: "මෙතැනින් නතර විය", // TODO verify
+        },
+      },
+      volunteer: {
+        title: "ඔබේ ස්වේච්ඡා සේවකයා", // TODO verify
+        offeredTitle: "යෝජනා කළේ", // TODO verify
+        eta: "{time} පමණ පැමිණේ", // TODO verify
+        collected: "{time} ට එකතු කළා", // TODO verify
+        offered: "පිළිගත්තොත් {time} පමණ එකතු කළ හැක", // TODO verify
+      },
+      point: {
+        title: "ගමනාන්තය", // TODO verify
+        arrives: "{time} පමණ පැමිණේ", // TODO verify
+        delivered: "{time} ට භාර දුන්නා", // TODO verify
+        openToAll: "සැමට විවෘතයි. ප්‍රශ්න නොඅසා ඕනෑම කෙනෙකුට මෙහි ආහාර ලබාගත හැක.", // TODO verify
+      },
+      chat: {
+        open: "{name} ට පණිවිඩයක්", // TODO verify
+        title: "{name} ට පණිවිඩයක්", // TODO verify
+        description: "අනුකරණය කළ කතාබහ: කිසිවක් යවන්නේ නැත.", // TODO verify
+        log: "පණිවිඩ", // TODO verify
+        empty: "තවම පණිවිඩ නැත. ඉක්මන් පිළිතුරක් තෝරන්න.", // TODO verify
+        quick: "ඉක්මන් පිළිතුරු", // TODO verify
+        you: "ඔබ", // TODO verify
+        sent: "පණිවිඩය යැව්වා (අනුකරණය)", // TODO verify
+        replies: {
+          ready: "ආහාර ඇසුරුම් කර සූදානම්.", // TODO verify
+          backDoor: "කරුණාකර පිටුපස දොරට එන්න.", // TODO verify
+          late: "කරුණාකර තව විනාඩි 5ක් දෙන්න.", // TODO verify
+        },
+        answers: {
+          ready: "හොඳයි, ඉක්මනින් හමුවෙමු!", // TODO verify
+          backDoor: "හරි, පිටුපස දොරට එන්නම්.", // TODO verify
+          late: "කමක් නැහැ, මම ඉන්නම්.", // TODO verify
+        },
+      },
+      handover: {
+        bannerTitle: "{name} පැමිණියා", // TODO verify
+        bannerBody: "ආහාර පරීක්ෂා කර භාර දෙන්න.", // TODO verify
+        open: "භාරදීම අරඹන්න", // TODO verify
+        showCode: "කේතය පෙන්වන්න", // TODO verify
+        close: "වසන්න", // TODO verify
+        title: "{name} ට භාර දෙන්න", // TODO verify
+        description: "සෑම අයිතමයක්ම සලකුණු කර තහවුරු කරන්න. {name} ද කේතය ස්කෑන් කර තහවුරු කරයි.", // TODO verify
+        checklist: "භාරදීමේ පිරික්සුම් ලැයිස්තුව", // TODO verify
+        items: {
+          sealed: "මුද්‍රා තබා වසා ඇත", // TODO verify
+          withinSafeTime: "තවමත් ආරක්ෂිත කාලය තුළ", // TODO verify
+          allergenLabel: "ආසාත්මිකතා ලේබලය අලවා ඇත", // TODO verify
+          photo: "එකතු කිරීමේදී ඡායාරූපය (විකල්ප)", // TODO verify
+        },
+        withinHint: "ආරක්ෂිත ඔරලෝසුවෙන් පරීක්ෂා කළා: විනාඩි {minutes}ක් ඉතිරියි.", // TODO verify
+        expiredHint: "ආරක්ෂිත ඔරලෝසුව ඉක්මවා ඇත. මෙය භාර නොදෙන්න.", // TODO verify
+        requiredHint: "තහවුරු කිරීමට අවශ්‍ය අයිතම සලකුණු කරන්න.", // TODO verify
+        readyHint: "සියල්ල සූදානම්. භාර දීමට තහවුරු කරන්න.", // TODO verify
+        qr: "තහවුරු කිරීමට {name} මෙම කේතය ස්කෑන් කරයි", // TODO verify
+        qrAlt: "මෙම ගලවා ගැනීමේ භාරදීමේ QR කේතය", // TODO verify
+        confirm: "භාරදීම තහවුරු කරන්න", // TODO verify
+        done: "භාරදීම තහවුරුයි. {name} කේතය ස්කෑන් කරයි.", // TODO verify
+        failed: "භාරදීම තහවුරු කළ නොහැකි විය. ලැයිස්තුව සහ ආරක්ෂිත ඔරලෝසුව පරීක්ෂා කරන්න.", // TODO verify
+        waiting: "{name} කේතය ස්කෑන් කරන තෙක් රැඳී සිටී", // TODO verify
+        waitingBody: "ඔබ තහවුරු කළා. ස්වේච්ඡා සේවකයාටද තහවුරු කිරීමට කේතය පෙන්වන්න.", // TODO verify
+      },
+    },
+    records: {
+      title: "සහතික වාර්තාව", // TODO verify
+      description: "සෑම භාරදීමක්ම පරීක්ෂා කර වේලාව සටහන් කර ඇත.", // TODO verify
+      note: "සැලකිල්ලේ වාර්තාවකි, නීතිමය සහතිකයක් නොවේ.", // TODO verify
+      emptyTitle: "තවම වාර්තා නැත", // TODO verify
+      emptyBody: "ඔබ කරන සෑම ලැයිස්තුවක්ම එහි භාරදීමේ පරීක්ෂා සමඟ මෙහි දිස්වේ.", // TODO verify
+      columns: {
+        time: "ලැයිස්තු කළේ", // TODO verify
+        items: "ආහාර", // TODO verify
+        portions: "කොටස්", // TODO verify
+        storage: "ගබඩා කිරීම", // TODO verify
+        safeUntil: "ආරක්ෂිත වේලාව", // TODO verify
+        donor: "ඔබේ තහවුරුව", // TODO verify
+        volunteer: "ස්වේච්ඡා සේවක තහවුරුව", // TODO verify
+        host: "සත්කාරක පරීක්ෂාව", // TODO verify
+        open: "වාර්තාව විවෘත කරන්න", // TODO verify
+      },
+      cardMeta: "{time} · කොටස් {portions} · {storage} · {safeUntil} දක්වා ආරක්ෂිතයි", // TODO verify
+      confirmedAt: "{time} ට තහවුරු කළා", // TODO verify
+      notYet: "තවම නැත", // TODO verify
+      host: {
+        confirmed: "ආරක්ෂිතයි · ආහාර වේල් {meals}ක් බෙදුවා", // TODO verify
+        rejected: "පිළිගත්තේ නැත: {reason}", // TODO verify
+        waiting: "සත්කාරක පරීක්ෂාව බලාපොරොත්තුවෙන්", // TODO verify
+      },
+      view: "බලන්න", // TODO verify
+      viewOne: "{item} සඳහා වාර්තාව බලන්න", // TODO verify
+      back: "සියලු වාර්තා", // TODO verify
+      print: "මුද්‍රණය / PDF ලෙස සුරකින්න", // TODO verify
+      detailMeta: "{donor} · {date} · {time} ට ලැයිස්තු කළා", // TODO verify
+      food: "ආහාර", // TODO verify
+      cookedAt: "පිසූ හෝ ගින්නෙන් ඉවත් කළ වේලාව", // TODO verify
+      confirmations: "තහවුරු කිරීම්", // TODO verify
+      volunteerNamed: "ස්වේච්ඡා සේවකයා ({name})", // TODO verify
+      hostNamed: "සත්කාරක ({point})", // TODO verify
+      noChecklist: "තවම භාරදීමක් නැත.", // TODO verify
+      yes: "ඔව්", // TODO verify
+      no: "නැත", // TODO verify
+      trail: "භාරදීමේ සටහන", // TODO verify
+      kind: {
+        checkin: "ස්වේච්ඡා සේවකයා පැමිණියා", // TODO verify
+        donor_handover: "දායකයා භාරදීම තහවුරු කළා", // TODO verify
+        pickup: "ස්වේච්ඡා සේවකයා එකතු කිරීම තහවුරු කළා", // TODO verify
+        delivery: "ස්ථානයට භාර දුන්නා", // TODO verify
+        host_confirm: "සත්කාරක ආරක්ෂිත බව තහවුරු කළා", // TODO verify
+        host_reject: "සත්කාරක පිළිගත්තේ නැත", // TODO verify
+      },
+      printFooter: "Daily Dansal මූලාකෘතිය · කෘත්‍රිම දත්ත · සහතික වාර්තාවෙන් මුද්‍රණය කළා.", // TODO verify
     },
   },
   safetyClock: {
+    min: "මිනි.", // TODO verify
+    announce: {
+      left: "විනාඩි {minutes}ක් ඉතිරියි. {time} දක්වා ආරක්ෂිතයි.", // TODO verify
+      expired: "ආරක්ෂිත ඔරලෝසුව ඉකුත් විය. මෙම ආහාර තවදුරටත් භාර දිය නොහැක.", // TODO verify
+    },
     title: "ආරක්ෂක ඔරලෝසුව", // TODO verify
     safeUntil: "{time} දක්වා ආරක්ෂිතයි", // TODO verify
     minutesLeft: "මිනිත්තු {minutes} ක් ඉතිරියි", // TODO verify
@@ -381,6 +514,12 @@ export const si: PartialDictionary = {
       hurry: "ඉක්මන් කරන්න", // TODO verify
       expired: "කල් ඉකුත්", // TODO verify
     },
+  },
+  map: {
+    title: "මාර්ගය", // TODO verify
+    summary: "{from} සිට {to} දක්වා, කි.මී. {km} පමණ.", // TODO verify
+    trip: "ගමන, කි.මී. {km} පමණ", // TODO verify
+    route: "ස්වේච්ඡා සේවකයාගේ සාමාන්‍ය මාර්ගය", // TODO verify
   },
   offline: {
     message: "ඔබ නොබැඳි ය. මූලාකෘතිය මෙම උපාංගයේ දිගටම ක්‍රියා කරයි.", // TODO verify

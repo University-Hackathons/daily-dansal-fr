@@ -2,7 +2,7 @@ import { DEMO_PERSONAS } from "@/lib/data";
 import type { Role } from "@/lib/navigation";
 import { slClock } from "@/lib/engine/time";
 import { isFinal } from "./machine";
-import type { DemoNotification, Rescue, RescueData } from "./types";
+import type { DemoNotification, HandoverLog, Rescue, RescueData, RescueStatus, StoredListing } from "./types";
 
 /** Newest first. */
 const byNewest = (a: Rescue, b: Rescue) => b.updatedAt.localeCompare(a.updatedAt) || b.id.localeCompare(a.id);
@@ -86,3 +86,96 @@ export const notificationsFor = (data: RescueData, role: Role): DemoNotification
 
 export const unreadCount = (data: RescueData, role: Role) =>
   notificationsFor(data, role).filter((n) => !n.read).length;
+
+/* ───────────────────────── Rescue timeline ───────────────────────── */
+
+/** The happy path every rescue follows. */
+export const TIMELINE_STEPS = ["listed", "matched", "picked_up", "delivered", "confirmed"] as const;
+export type TimelineStepStatus = (typeof TIMELINE_STEPS)[number];
+
+/** Where the rescue ended instead of reaching "confirmed". */
+const OFF_PATH: RescueStatus[] = ["flagged", "no_volunteer", "escalated", "expired", "rejected_at_hub", "cancelled"];
+
+export interface TimelineStep {
+  status: RescueStatus;
+  /** When it got there, from the event log (refused moves are ignored). */
+  at?: string;
+  state: "done" | "current" | "upcoming" | "stopped";
+}
+
+/**
+ * listed → matched → picked up → delivered → confirmed, with timestamps from
+ * eventLog. If the rescue left the path (expired, rejected, …) that state is
+ * added after the last step it reached, marked "stopped".
+ */
+export function rescueTimeline(data: Pick<RescueData, "rescues" | "eventLog">, rescueId: string): TimelineStep[] {
+  const rescue = data.rescues[rescueId];
+  if (!rescue) return [];
+  const reachedAt = new Map<RescueStatus, string>();
+  for (const e of data.eventLog) {
+    if (e.rescueId === rescueId && e.ok && e.to) reachedAt.set(e.to, e.at);
+  }
+  if (!reachedAt.has("listed") && rescue.status !== "draft") reachedAt.set("listed", rescue.createdAt);
+
+  const current = TIMELINE_STEPS.indexOf(rescue.status as TimelineStepStatus);
+  const lastReached = TIMELINE_STEPS.reduce((last, s, i) => (reachedAt.has(s) ? i : last), -1);
+  const reached = current >= 0 ? current : lastReached;
+  const offPath = OFF_PATH.includes(rescue.status);
+
+  const steps: TimelineStep[] = TIMELINE_STEPS.map((status, i) => ({
+    status,
+    at: i <= reached ? reachedAt.get(status) : undefined,
+    state: i < reached || (i === reached && (status === "confirmed" || offPath)) ? "done" : i === reached ? "current" : "upcoming",
+  }));
+  if (offPath) {
+    // Escalated is still on its way (another try at matching), not stopped.
+    const state = rescue.status === "escalated" ? "current" : "stopped";
+    steps.splice(reached + 1, 0, { status: rescue.status, at: reachedAt.get(rescue.status), state });
+    if (state === "stopped") return steps.slice(0, reached + 2);
+  }
+  return steps;
+}
+
+/* ───────────────────────── Assurance Record ───────────────────────── */
+
+export interface AssuranceRecord {
+  rescue: Rescue;
+  listing: StoredListing;
+  /** Volunteer arrived at the donor. */
+  checkin?: HandoverLog;
+  /** Donor's confirmation, with the checklist. */
+  donorHandover?: HandoverLog;
+  /** Volunteer's confirmation (scanned the QR). */
+  volunteerPickup?: HandoverLog;
+  delivery?: HandoverLog;
+  /** Host's check at the Point: confirmed safe, or rejected with a reason. */
+  hostCheck?: HandoverLog;
+}
+
+/** Everything the Assurance Record shows for one rescue. */
+export function assuranceRecord(
+  data: Pick<RescueData, "rescues" | "listings" | "handoverLogs">,
+  rescueId: string,
+): AssuranceRecord | undefined {
+  const rescue = data.rescues[rescueId];
+  const listing = rescue && data.listings[rescue.listingId];
+  if (!rescue || !listing) return undefined;
+  const logs = data.handoverLogs.filter((h) => h.rescueId === rescueId);
+  const find = (kind: HandoverLog["kind"]) => logs.find((h) => h.kind === kind);
+  return {
+    rescue,
+    listing,
+    checkin: find("checkin"),
+    donorHandover: find("donor_handover"),
+    volunteerPickup: find("pickup"),
+    delivery: find("delivery"),
+    hostCheck: find("host_confirm") ?? find("host_reject"),
+  };
+}
+
+/** The donor's Assurance Records, newest first (drafts are left out). */
+export const donorAssuranceRecords = (data: RescueData, donorId: string = DEMO_PERSONAS.donor) =>
+  donorRecords(data, donorId)
+    .filter((r) => r.status !== "draft")
+    .map((r) => assuranceRecord(data, r.id))
+    .filter((r): r is AssuranceRecord => r !== undefined);

@@ -2,11 +2,14 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { SAMPLE_LISTINGS } from "@/lib/data";
 import { listingInput, type CreateListingInput } from "./rescue/actions";
 import {
+  assuranceRecord,
   donorActiveRescues,
+  donorAssuranceRecords,
   hostAwaitingCheck,
   hostIncoming,
   notificationsFor,
   pointsBalance,
+  rescueTimeline,
   unreadCount,
   useRescueStore,
   volunteerOffers,
@@ -213,7 +216,19 @@ describe("simulated volunteers and notifications", () => {
     expect(rescue(id).status).toBe("listed");
     store().tick(at("20:03"));
     expect(rescue(id).status).toBe("matched");
-    store().tick(at("20:45"));
+    // Tharindu checks in at the pickup ETA; Ruwan (the reviewer's donor) must hand over.
+    const eta = rescue(id).pickupEta!;
+    store().tick(eta);
+    expect(rescue(id).status).toBe("matched");
+    expect(store().handoverLogs.map((h) => h.kind)).toEqual(["checkin"]);
+    expect(unreadCount(store(), "donor")).toBeGreaterThan(0);
+    const full = { sealed: true, withinSafeTime: true, allergenLabel: true, photo: false };
+    expect(store().donorConfirmHandover(id, full, eta)).toBe(true);
+    // The simulated volunteer scans the QR a minute later.
+    store().tick(new Date(new Date(eta).getTime() + 60_000));
+    expect(rescue(id).status).toBe("picked_up");
+    expect(store().handoverLogs.map((h) => h.kind)).toEqual(["checkin", "donor_handover", "pickup"]);
+    store().tick(at("20:50"));
     // Delivered to St. Anne's, the reviewer's Point: waits for the host.
     expect(rescue(id).status).toBe("delivered");
     expect(hostAwaitingCheck(store())).toHaveLength(1);
@@ -270,5 +285,84 @@ describe("standing hold and quick-list extras", () => {
     expect(listing.items).toHaveLength(2);
     expect(listing.notes).toBe("Back door");
     expect(rescue(id).status).toBe("listed");
+  });
+});
+
+describe("handover at the donor", () => {
+  const full = { sealed: true, withinSafeTime: true, allergenLabel: true, photo: false };
+
+  it("refuses a handover before check-in, an incomplete checklist, or twice", () => {
+    const id = list(sample("l-buns"), at("20:00"));
+    store().tick(at("20:03"));
+    expect(store().donorConfirmHandover(id, full, at("20:04"))).toBe(false);
+    expect(store().volunteerCheckIn(id, at("20:10"))).toBe(true);
+    expect(store().volunteerCheckIn(id, at("20:11"))).toBe(false);
+    expect(store().donorConfirmHandover(id, { ...full, allergenLabel: false }, at("20:11"))).toBe(false);
+    expect(store().donorConfirmHandover(id, full, at("20:11"))).toBe(true);
+    expect(store().donorConfirmHandover(id, full, at("20:12"))).toBe(false);
+    const log = store().handoverLogs.find((h) => h.kind === "donor_handover");
+    expect(log).toMatchObject({ by: "donor", personId: "d-sunrise", checklist: full });
+  });
+
+  it("refuses a handover past the Safety Clock", () => {
+    const id = list(sample("l-buns"), at("20:00"));
+    store().tick(at("20:03"));
+    store().volunteerCheckIn(id, at("20:10"));
+    const late = new Date(new Date(rescue(id).safeUntil).getTime() + 60_000);
+    expect(store().donorConfirmHandover(id, full, late)).toBe(false);
+    expect(lastEvent()).toMatchObject({ action: "donorConfirmHandover", ok: false, note: "past the Safety Clock" });
+  });
+
+  it("keeps the match factors for \"Why this match?\"", () => {
+    const id = list(sample("l-buns"), at("20:00"));
+    expect(rescue(id).offer?.factors?.map((f) => f.id)).toContain("timeMargin");
+    store().tick(at("20:03"));
+    expect(rescue(id).matchFactors?.length).toBeGreaterThan(0);
+  });
+
+  it("other donors hand over by themselves", () => {
+    const id = list(sample("l-kottu"), at("20:00"));
+    store().declineOffer(id, "v-hashini", at("20:01"));
+    store().tick(at("21:30"));
+    const kinds = store().handoverLogs.filter((h) => h.rescueId === id).map((h) => h.kind);
+    expect(kinds.slice(0, 3)).toEqual(["checkin", "donor_handover", "pickup"]);
+  });
+});
+
+describe("timeline and Assurance Record", () => {
+  const full = { sealed: true, withinSafeTime: true, allergenLabel: true, photo: true };
+
+  it("builds the timeline from the event log", () => {
+    const id = list(sample("l-buns"), at("20:00"));
+    store().tick(at("20:03"));
+    const steps = rescueTimeline(store(), id);
+    expect(steps.map((s) => s.status)).toEqual(["listed", "matched", "picked_up", "delivered", "confirmed"]);
+    expect(steps.map((s) => s.state)).toEqual(["done", "current", "upcoming", "upcoming", "upcoming"]);
+    expect(steps[1].at).toBe(new Date(at("20:03")).toISOString());
+    expect(steps[2].at).toBeUndefined();
+  });
+
+  it("ends the timeline where a rescue stopped", () => {
+    const id = list(sample("l-buns", { portions: 120, cookedAt: at("19:45") }), at("20:00"));
+    const steps = rescueTimeline(store(), id);
+    expect(steps.map((s) => [s.status, s.state])).toEqual([
+      ["listed", "done"],
+      ["no_volunteer", "stopped"],
+    ]);
+  });
+
+  it("collects both confirmations and the host check", () => {
+    const id = list(sample("l-buns"), at("20:00"));
+    store().tick(at("20:03"));
+    const eta = rescue(id).pickupEta!;
+    store().tick(eta);
+    store().donorConfirmHandover(id, full, eta);
+    store().tick(at("20:50"));
+    store().hostConfirm(id, 20, at("20:55"));
+    const record = assuranceRecord(store(), id)!;
+    expect(record.donorHandover?.checklist).toEqual(full);
+    expect(record.volunteerPickup?.by).toBe("volunteer");
+    expect(record.hostCheck).toMatchObject({ kind: "host_confirm", servings: 20 });
+    expect(donorAssuranceRecords(store()).map((r) => r.rescue.id)).toContain(id);
   });
 });

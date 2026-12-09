@@ -1,8 +1,16 @@
 // Synthetic data for prototype — not real people
-import { SAMPLE_LISTINGS } from "@/lib/data";
 import { addMinutes } from "@/lib/engine/time";
-import { confirmListing, createListing, listingInput, sendSms, type CreateListingInput } from "./actions";
-import { tick } from "./simulation";
+import { DEMO_PERSONAS, SAMPLE_LISTINGS } from "@/lib/data";
+import {
+  confirmListing,
+  createListing,
+  donorConfirmHandover,
+  handoverFor,
+  listingInput,
+  sendSms,
+  type CreateListingInput,
+} from "./actions";
+import { FULL_CHECKLIST, tick } from "./simulation";
 import type { RescueData, ScenarioName } from "./types";
 
 export function emptyData(scenario: ScenarioName = "empty", generation = 0): RescueData {
@@ -77,6 +85,17 @@ const SCENARIOS: Record<ScenarioName, { start: string; steps: Step[] }> = {
 export const SCENARIO_END = at("20:00");
 export const SCENARIO_NAMES = Object.keys(SCENARIOS) as ScenarioName[];
 
+/** Scenario history: Ruwan already confirmed handovers before the reviewer arrived. */
+function handOverAsRuwan(data: RescueData, now: string) {
+  for (const rescue of Object.values(data.rescues)) {
+    if (rescue.donorId !== DEMO_PERSONAS.donor || rescue.status !== "matched") continue;
+    const logs = handoverFor(data, rescue.id);
+    if (logs.some((h) => h.kind === "checkin") && !logs.some((h) => h.kind === "donor_handover")) {
+      donorConfirmHandover(data, rescue.id, { ...FULL_CHECKLIST, photo: true }, now);
+    }
+  }
+}
+
 export function buildScenario(name: ScenarioName, generation = 0): RescueData {
   const data = emptyData(name, generation);
   const { start, steps } = SCENARIOS[name];
@@ -84,6 +103,7 @@ export function buildScenario(name: ScenarioName, generation = 0): RescueData {
   for (let t = new Date(start); t.getTime() <= end; t = addMinutes(t, 1)) {
     const now = t.toISOString();
     tick(data, now);
+    handOverAsRuwan(data, now);
     for (const step of steps) if (new Date(step.at).getTime() === t.getTime()) step.run(data, now);
   }
   // Scenario history isn't news: start with everything read.
