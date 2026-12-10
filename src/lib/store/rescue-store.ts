@@ -27,6 +27,7 @@ export * from "./rescue/selectors";
 export { ALLOWED_TRANSITIONS, FINAL_STATES, PRE_DELIVERY_STATES, canTransition, isFinal } from "./rescue/machine";
 export {
   HOST_CHECK_KEYS,
+  PHONE_REPLY_MAX,
   ON_TIME_GRACE_MINUTES,
   REQUIRED_CHECKLIST,
   applyProfile,
@@ -76,6 +77,8 @@ export interface RescueActions {
   hostConfirm: (rescueId: string, servings: number, now?: Now, checks?: HostChecks) => boolean;
   hostReject: (rescueId: string, reason: RejectReason, now?: Now, checks?: HostChecks) => boolean;
   broadcastSms: (pointId: string, input: ops.BroadcastInput, now?: Now) => string | null;
+  /** A reply typed on the shared basic phone; returns the automatic answer's id. */
+  phoneReply: (text: string, now?: Now) => string | null;
   escalate: (rescueId: string, now?: Now) => boolean;
   adoptRescue: (rescueId: string, volunteerId: string, now?: Now) => boolean;
   /** Expires rescues whose Safety Clock ran out. Returns how many. */
@@ -105,6 +108,7 @@ const DATA_KEYS = [
   "notifications",
   "handoverLogs",
   "smsMessages",
+  "smsPhone",
   "eventLog",
   "volunteerActivity",
   "holds",
@@ -160,6 +164,7 @@ export const useRescueStore = create<RescueState>()(
         hostConfirm: (id, servings, now, checks) => run((d) => ops.hostConfirm(d, id, servings, time(now), checks)),
         hostReject: (id, reason, now, checks) => run((d) => ops.hostReject(d, id, reason, time(now), checks)),
         broadcastSms: (pointId, input, now) => run((d) => ops.broadcastSms(d, pointId, input, time(now))),
+        phoneReply: (text, now) => run((d) => ops.phoneReply(d, text, time(now))),
         escalate: (id, now) => run((d) => ops.escalate(d, id, time(now))),
         adoptRescue: (id, v, now) => run((d) => ops.adoptRescue(d, id, v, time(now))),
         expireOverdue: (now) => run((d) => ops.expireOverdue(d, time(now))),

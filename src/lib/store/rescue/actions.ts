@@ -13,7 +13,8 @@ import { screenListing } from "@/lib/engine/screening";
 import { DEFAULT_QUIET_HOURS, buildRoute, inDailyWindow } from "@/lib/engine/volunteer";
 import { addMinutes, formatSlTime, slClock, toDate } from "@/lib/engine/time";
 import type { TranslateVars } from "@/lib/i18n/translate";
-import type { TranslationKey } from "@/lib/i18n/types";
+import type { Locale, TranslationKey } from "@/lib/i18n/types";
+import { BATH_MAX, parseReply } from "@/lib/engine/sms-reply";
 import type { Role } from "@/lib/navigation";
 import { PRE_DELIVERY_STATES, logEvent, nextId, transition } from "./machine";
 import type {
@@ -25,6 +26,7 @@ import type {
   Rescue,
   RescueData,
   RescueStatus,
+  SmsPhone,
   SmsTemplate,
   StoredListing,
 } from "./types";
@@ -730,6 +732,98 @@ export function sendSms(
   });
   logEvent(data, { at, action: "sendSms", ok: true, note: `${pointId}: ${template}` });
   return id;
+}
+
+/* ───────────────────────── The shared basic phone ───────────────────────── */
+
+/** Kamala's phone joined St. Anne's SMS list on 1 December (a fictional date). */
+export const PHONE_SUBSCRIBED_AT = "2026-12-01T17:00:00+05:30";
+/** Replies longer than one SMS are cut, like a basic phone would. */
+export const PHONE_REPLY_MAX = 160;
+
+export function initialPhone(pointId: string = DEMO_PERSONAS.host): SmsPhone {
+  const point = findPoint(pointId);
+  const at = new Date(PHONE_SUBSCRIBED_AT).toISOString();
+  return {
+    pointId,
+    locale: "en",
+    subscribed: true,
+    plates: 0,
+    changes: [{ at, locale: "en", subscribed: true }],
+    entries: [
+      {
+        id: "ph-welcome",
+        at,
+        direction: "received",
+        body: "rescue.phone.reply.welcome",
+        vars: { point: point?.name ?? "" },
+        locale: "en",
+      },
+    ],
+  };
+}
+
+function phoneAnswer(data: RescueData, at: string, body: TranslationKey, vars: TranslateVars = {}): string {
+  const id = nextId(data, "ph");
+  data.smsPhone.entries.push({ id, at, direction: "received", body, vars, locale: data.smsPhone.locale });
+  return id;
+}
+
+/**
+ * A reply typed on the shared phone, answered automatically by keyword
+ * rules (no AI): BATH <n> counts plates for the host's anonymous demand,
+ * SI / TA / EN switch the language of later messages, STOP unsubscribes,
+ * START joins again, HELP lists the keywords. Returns the answer's id.
+ */
+export function phoneReply(data: RescueData, text: string, now: Now): string | null {
+  const at = iso(now);
+  const typed = text.trim().slice(0, PHONE_REPLY_MAX);
+  if (!typed) return refuse(data, "phoneReply", at, "empty reply") || null;
+  const phone = data.smsPhone;
+  const point = findPoint(phone.pointId);
+  const vars = { point: point?.name ?? "", from: point?.hours.start ?? "", until: point?.hours.end ?? "" };
+  phone.entries.push({ id: nextId(data, "ph"), at, direction: "sent", text: typed, locale: phone.locale });
+  const cmd = parseReply(typed);
+  logEvent(data, { at, action: "phoneReply", ok: true, note: cmd.kind });
+
+  if (!phone.subscribed && cmd.kind !== "start" && cmd.kind !== "help") {
+    return phoneAnswer(data, at, "rescue.phone.reply.unsubscribed");
+  }
+  switch (cmd.kind) {
+    case "bath":
+      phone.plates = cmd.plates;
+      return phoneAnswer(data, at, "rescue.phone.reply.bath", { ...vars, plates: cmd.plates });
+    case "bathInvalid":
+      return phoneAnswer(data, at, "rescue.phone.reply.bathInvalid", { max: BATH_MAX });
+    case "language":
+      phone.locale = cmd.locale;
+      phone.changes.push({ at, locale: cmd.locale });
+      return phoneAnswer(data, at, "rescue.phone.reply.language");
+    case "stop":
+      phone.subscribed = false;
+      phone.changes.push({ at, subscribed: false });
+      return phoneAnswer(data, at, "rescue.phone.reply.stop", vars);
+    case "start":
+      if (!phone.subscribed) {
+        phone.subscribed = true;
+        phone.changes.push({ at, subscribed: true });
+      }
+      return phoneAnswer(data, at, "rescue.phone.reply.start", vars);
+    case "help":
+      return phoneAnswer(data, at, "rescue.phone.reply.help");
+    default:
+      return phoneAnswer(data, at, "rescue.phone.reply.unknown");
+  }
+}
+
+/** The phone's language and subscription at `at` (null before it joined). */
+export function phoneStateAt(phone: SmsPhone, at: string): { locale: Locale; subscribed: boolean } | null {
+  const changes = [...phone.changes].sort((a, b) => a.at.localeCompare(b.at)).filter((c) => c.at <= at);
+  if (changes.length === 0) return null;
+  return changes.reduce<{ locale: Locale; subscribed: boolean }>(
+    (state, c) => ({ locale: c.locale ?? state.locale, subscribed: c.subscribed ?? state.subscribed }),
+    { locale: "en", subscribed: true },
+  );
 }
 
 /* ───────────────────────── Standing hold ───────────────────────── */

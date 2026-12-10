@@ -4,7 +4,7 @@ import type { Explanation } from "@/lib/engine/explain";
 import type { MatchFactor } from "@/lib/engine/matching";
 import type { ScreeningLevel } from "@/lib/engine/screening";
 import type { TranslateVars } from "@/lib/i18n/translate";
-import type { TranslationKey } from "@/lib/i18n/types";
+import type { Locale, TranslationKey } from "@/lib/i18n/types";
 import type { Role } from "@/lib/navigation";
 
 /** Every state a rescue can be in. See machine.ts for the allowed moves. */
@@ -210,6 +210,41 @@ export interface SmsMessage {
   sentTo?: number;
 }
 
+/** A reply typed on the shared basic phone, or Daily Dansal's automatic answer. */
+export interface PhoneEntry {
+  id: string;
+  at: string;
+  /** "sent" = typed on the phone; "received" = automatic answer. */
+  direction: "sent" | "received";
+  /** What was typed (sent only). */
+  text?: string;
+  body?: TranslationKey;
+  vars?: TranslateVars;
+  /** The phone's language when this was written. */
+  locale: Locale;
+}
+
+/** A language or subscription change, so each SMS shows as it arrived. */
+export interface PhoneChange {
+  at: string;
+  locale?: Locale;
+  subscribed?: boolean;
+}
+
+/**
+ * The shared basic phone shown at /sms (Kamala's). Never a name or a number:
+ * only its language, whether it is subscribed and the plates asked for tonight.
+ */
+export interface SmsPhone {
+  pointId: string;
+  locale: Locale;
+  subscribed: boolean;
+  /** Plates asked for tonight with BATH <n> (the latest reply counts, once). */
+  plates: number;
+  changes: PhoneChange[];
+  entries: PhoneEntry[];
+}
+
 export interface EventLogEntry {
   id: string;
   at: string;
@@ -278,6 +313,7 @@ export interface RescueData {
   notifications: DemoNotification[];
   handoverLogs: HandoverLog[];
   smsMessages: SmsMessage[];
+  smsPhone: SmsPhone;
   eventLog: EventLogEntry[];
   volunteerActivity: Record<string, VolunteerActivity>;
   holds: StandingHold[];

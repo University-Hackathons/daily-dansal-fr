@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { GUIDED_DEMO_HREF, landingSectionIds } from "@/components/landing/sections";
+import { GUIDED_DEMO_HREF, POINTS_HREF, landingSectionIds } from "@/components/landing/sections";
 import { StatusBadge, type RescueStatus } from "@/components/shared/status-badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -55,6 +55,14 @@ export const Hero = () => {
               {t("landing.hero.secondary")}
             </Link>
           </div>
+          <p className="text-base">
+            <Link
+              href={POINTS_HREF}
+              className="inline-flex min-h-11 items-center gap-1 font-semibold text-primary underline underline-offset-4"
+            >
+              {t("landing.hero.pointsLink")}
+            </Link>
+          </p>
         </div>
 
         <div className="relative hidden w-full items-center justify-center sm:mx-auto sm:flex sm:max-w-[420px] md:mx-0 md:max-w-full">

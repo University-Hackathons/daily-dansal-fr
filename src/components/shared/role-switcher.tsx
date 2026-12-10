@@ -6,6 +6,7 @@ import {
   ChevronsUpDownIcon,
   InfoIcon,
   LogOutIcon,
+  MessageSquareTextIcon,
   SlidersHorizontalIcon,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -36,6 +37,7 @@ import {
   ROLES,
   type Role,
 } from "@/lib/navigation";
+import { SMS_INBOX_HREF } from "@/components/landing/sections";
 
 function initials(name: string) {
   return name
@@ -87,6 +89,14 @@ function RoleMenuItems({ role }: { role: Role }) {
             </DropdownMenuItem>
           );
         })}
+        {/* Recipients never get a workspace or an account: this opens the SMS page. */}
+        <DropdownMenuItem onClick={() => go(SMS_INBOX_HREF)}>
+          <MessageSquareTextIcon aria-hidden className="size-5" />
+          <span className="grid flex-1 leading-tight">
+            <span className="font-medium">{t("roles.recipient")}</span>
+            <span className="text-sm text-muted-foreground">{t("roles.personas.recipient")}</span>
+          </span>
+        </DropdownMenuItem>
       </DropdownMenuGroup>
       <DropdownMenuSeparator />
       <DropdownMenuGroup>

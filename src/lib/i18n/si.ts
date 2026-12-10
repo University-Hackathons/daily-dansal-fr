@@ -23,12 +23,14 @@ export const si: PartialDictionary = {
     toLight: "ආලෝකමත් තේමාවට මාරු වන්න", // TODO verify
   },
   roles: {
+    recipient: "ලබන්නා", // TODO verify
     donor: "දායකයා", // TODO verify
     volunteer: "ස්වේච්ඡා සේවකයා", // TODO verify
     host: "දන්සල් ස්ථාන සත්කාරක", // TODO verify
     personas: {
       volunteerOrg: "Katubedda ↔ Dehiwala",
       hostOrg: "දන්සල් ස්ථානය, Moratuwa", // TODO verify
+      recipient: "SMS පමණි · ගිණුමක් නැත", // TODO verify
     },
   },
   workspace: {
@@ -207,6 +209,19 @@ export const si: PartialDictionary = {
       mealsReady: "Daily Dansal: {point} හි දැන් ආහාර වේල් {meals}ක් සූදානම්. {until} දක්වා සැමට විවෘතයි.", // TODO verify
       openTonight: "Daily Dansal: {point} අද රාත්‍රී {until} දක්වා විවෘතයි. ඕනෑම අයෙකුට නොමිලේ ආහාර.", // TODO verify
       broadcast: "Daily Dansal: {from}-{until} {point}, {address} හි නොමිලේ ආහාර. {food}. සැමට සාදරයෙන් පිළිගනිමු. BATH <සංඛ්‍යාව>, SI හෝ TA ලෙස පිළිතුරු දෙන්න.", // TODO verify
+    },
+    phone: {
+      reply: {
+        welcome: "Daily Dansal: නොමිලේ ආහාර සූදානම් වූ විට {point} වෙතින් SMS ලැබේ. සැමට සාදරයෙන් පිළිගනිමු. HELP = උදව්, STOP = නවත්වන්න.", // TODO verify
+        bath: "ස්තුතියි. {point} ඔබව බලාපොරොත්තු වේ (පිඟාන {plates}). {from}-{until} සැමට නොමිලේ. කිසිදු ප්‍රශ්නයක් නැත.", // TODO verify
+        bathInvalid: "කරුණාකර BATH සහ 1 සිට {max} දක්වා අංකයක් යවන්න, උදා: BATH 2.", // TODO verify
+        language: "ඔබට දැන් සිංහලෙන් පණිවිඩ ලැබේ. ඉංග්‍රීසි සඳහා EN, දෙමළ සඳහා TA.", // TODO verify
+        stop: "{point} වෙතින් තවදුරටත් SMS නොලැබේ. නැවත එක්වීමට START යවන්න. ආහාර සැමට නොමිලේ.", // TODO verify
+        start: "නැවත සාදරයෙන් පිළිගනිමු. නොමිලේ ආහාර ඇති විට {point} වෙතින් SMS ලැබේ. HELP = උදව්.", // TODO verify
+        help: "Daily Dansal: BATH <අංකය> = අද රෑ පිඟාන. SI = සිංහල. TA = දෙමළ. EN = English. STOP = SMS නවත්වන්න. START = නැවත එක්වන්න.", // TODO verify
+        unknown: "සමාවන්න, තේරුණේ නැත. මූල පද සඳහා HELP යවන්න.", // TODO verify
+        unsubscribed: "ඔබ දායක වී නැත. නැවත SMS ලබා ගැනීමට START යවන්න.", // TODO verify
+      },
     },
   },
   donor: {
@@ -643,11 +658,91 @@ export const si: PartialDictionary = {
   offline: {
     message: "ඔබ නොබැඳි ය. මූලාකෘතිය මෙම උපාංගයේ දිගටම ක්‍රියා කරයි.", // TODO verify
   },
+  publicPoints: {
+    title: "අද රෑ දන්සල් ස්ථාන", // TODO verify
+    description: "නොමිලේ පිසූ ආහාර, සැමට විවෘතයි. පිවිසීමක්, ගිණුමක් හෝ ප්‍රශ්න නැත.", // TODO verify
+    welcome: "සැමට විවෘතයි · කිසිදු ප්‍රශ්නයක් නැත. කිසිවක් ගෙන ඒමට හෝ පෙන්වීමට අවශ්‍ය නැත.", // TODO verify
+    kinds: {
+      church: "පල්ලි ශාලාව", // TODO verify
+      temple: "විහාරය", // TODO verify
+      mosque: "පල්ලියේ ප්‍රජා මුළුතැන්ගෙය", // TODO verify
+      kitchen: "ප්‍රජා මුළුතැන්ගෙය", // TODO verify
+    },
+    openToAll: "සැමට විවෘතයි · කිසිදු ප්‍රශ්නයක් නැත", // TODO verify
+    when: "විවෘත", // TODO verify
+    hours: "අද රෑ {from} සිට {until} දක්වා", // TODO verify
+    state: {
+      open: "දැන් විවෘතයි", // TODO verify
+      later: "{from} ට විවෘත වේ", // TODO verify
+      closed: "අද රෑට වසා ඇත", // TODO verify
+    },
+    where: "ලිපිනය", // TODO verify
+    food: "ආහාර", // TODO verify
+    foodBySms: "ආහාර පැමිණෙන විට ආහාර වර්ග SMS මගින් දැනුම් දෙනු ලැබේ.", // TODO verify
+    loading: "අද රෑ ආහාර පරීක්ෂා කරමින්…", // TODO verify
+    diet: {
+      vegetarian: "නිර්මාංශ ආහාර", // TODO verify
+      halal: "හලාල් ආහාර", // TODO verify
+      no_beef: "හරක් මස් නැත", // TODO verify
+      no_pork: "ඌරු මස් නැත", // TODO verify
+    },
+    smsTitle: "ස්මාර්ට් දුරකථනයක් නැද්ද? SMS භාවිත කරන්න", // TODO verify
+    smsBody: "සාමාන්‍ය දුරකථනයක් SMS ලැයිස්තුවට එක් කරන ලෙස ඕනෑම ස්ථානයකින් ඉල්ලන්න. ආහාර සූදානම් වූ විට සිංහල, දෙමළ හෝ ඉංග්‍රීසියෙන් නොමිලේ පණිවිඩයක් ලැබේ.", // TODO verify
+    privacy: "මෙම පිටුව ඔබව ලුහුබඳින්නේ හෝ ඔබේ ස්ථානය ඉල්ලන්නේ නැත. රූප නොමැතිව සහ මන්දගාමී සම්බන්ධතා මත ක්‍රියා කරයි.", // TODO verify
+  },
   sms: {
-    title: "SMS එන ලිපි", // TODO verify
-    description: "හවුල් සාමාන්‍ය දුරකථනයකට ලැබෙන දේ. යෙදුමක් නැත, ගිණුමක් නැත, නමක් සටහන් නොවේ.", // TODO verify
-    placeholderBody: "SMS එන ලිපි පසු පියවරකදී ගොඩනැගේ.", // TODO verify
+    title: "කමලාගේ සාමාන්‍ය දුරකථනයට ලැබෙන දේ", // TODO verify
+    description: "St. Anne's Hall වෙත දායක වූ එක් පොදු සාමාන්‍ය දුරකථනයක SMS. නම් හෝ අංක පෙන්වන්නේ නැත.", // TODO verify
     backHome: "මුල් පිටුවට", // TODO verify
+    banner: "මෙම පිටුව සාමාන්‍ය දුරකථනයකට ලැබෙන SMS පණිවිඩ පෙන්වයි. යෙදුමක්, දත්ත සැලසුමක් හෝ ගිණුමක් අවශ්‍ය නැත.", // TODO verify
+    today: "අද", // TODO verify
+    count: "අකුරු {length}/{limit}", // TODO verify
+    parts: "SMS {count}", // TODO verify
+    unsubscribed: "මෙම දුරකථනය {point} වෙතින් SMS නවත්වා ඇත.", // TODO verify
+    subscribeAgain: "නැවත දායක වන්න", // TODO verify
+    thread: {
+      title: "Daily Dansal · {point}", // TODO verify
+      label: "පණිවිඩ", // TODO verify
+      loading: "පණිවිඩ පූරණය වෙමින්…", // TODO verify
+      received: "ලැබුණි", // TODO verify
+      sent: "මෙම දුරකථනය පිළිතුරු දුන්නා", // TODO verify
+      phoneLanguage: "දුරකථන භාෂාව: {language}", // TODO verify
+    },
+    reply: {
+      quick: "ඉක්මන් පිළිතුරු", // TODO verify
+      plates: "අද රෑට පිඟාන", // TODO verify
+      fewer: "පිඟානක් අඩුවෙන්", // TODO verify
+      more: "පිඟානක් වැඩියෙන්", // TODO verify
+      label: "පිළිතුරක් ටයිප් කරන්න", // TODO verify
+      placeholder: "උදා: BATH 2", // TODO verify
+      send: "යවන්න", // TODO verify
+    },
+    help: {
+      title: "එය ක්‍රියා කරන ආකාරය", // TODO verify
+      intro: "එක් මූල පදයකින් පිළිතුරු දෙන්න. කැපිටල් හෝ සිම්පල් අකුරු දෙකම හරි.", // TODO verify
+      bathKeyword: "BATH <අංකය>", // TODO verify
+      keywords: {
+        BATH: "අද රෑට පිඟාන කීයක් තබාගත යුතුදැයි ස්ථානයට කියන්න (1 සිට {max}). අවසන් පිළිතුර ගණන් ගැනේ.", // TODO verify
+        SI: "ඉදිරි පණිවිඩ සිංහලෙන්.", // TODO verify
+        TA: "ඉදිරි පණිවිඩ දෙමළෙන්.", // TODO verify
+        EN: "ඉදිරි පණිවිඩ ඉංග්‍රීසියෙන්.", // TODO verify
+        STOP: "මෙම ස්ථානයෙන් සියලු පණිවිඩ නවත්වන්න.", // TODO verify
+        START: "STOP කළ පසු නැවත දායක වන්න.", // TODO verify
+        HELP: "මූල පද ලැයිස්තුව SMS මගින් ලබාගන්න.", // TODO verify
+      },
+      notes: {
+        demand: "BATH පිළිතුරු ස්ථානයේ නිර්නාමික ගණනට පමණක් එකතු වේ. පිළිතුරු දුන්නේ කවුදැයි ස්ථානය කිසිදා නොදකී.", // TODO verify
+        language: "SI, TA සහ EN දුරකථනයේ භාෂාව වෙනස් කරයි, මෙම පිටුවේ නොවේ. පිටුව සඳහා ඉහළ භාෂා මෙනුව භාවිත කරන්න.", // TODO verify
+        privacy: "නමක්, හැඳුනුම්පතක් හෝ ඡායාරූපයක් කිසිදා ඉල්ලන්නේ නැත. ආහාර සැමට නොමිලේ.", // TODO verify
+      },
+    },
+    toast: {
+      failed: "පිළිතුර යැවිය නොහැකි විය. පළමුව යමක් ටයිප් කරන්න.", // TODO verify
+      stopped: "{point} වෙතින් දායකත්වය ඉවත් කළා.", // TODO verify
+      started: "{point} වෙත නැවත දායක වුණා.", // TODO verify
+      language: "දුරකථනයට දැන් {language} භාෂාවෙන් පණිවිඩ ලැබේ.", // TODO verify
+      bath: "යැව්වා. ස්ථානයේ නිර්නාමික ගණනට දැන් පිඟාන {plates}ක් ඇතුළත්.", // TODO verify
+    },
   },
   engine: {
     draft: {
@@ -933,6 +1028,7 @@ export const si: PartialDictionary = {
       previewMatched: "13:02 · Hashini පැමිණෙමින් සිටී", // TODO verify
       previewPicked: "13:15 · Sunrise Bakery වෙතින් රැගෙන ගියා", // TODO verify
       previewConfirmed: "13:40 · St. Anne's Hall හිදී ආරක්ෂිත බව පරීක්ෂා කළා", // TODO verify
+      pointsLink: "අද රෑ කෑමක් අවශ්‍යද? විවෘත දන්සල් ස්ථාන බලන්න", // TODO verify
     },
     overview: {
       title: "Daily Dansal ඇයි", // TODO verify
@@ -981,6 +1077,7 @@ export const si: PartialDictionary = {
       platform: "වේදිකාව", // TODO verify
       workspaces: "වැඩබිම්", // TODO verify
       resources: "සම්පත්", // TODO verify
+      points: "අද රෑ දන්සල් ස්ථාන", // TODO verify
     },
   },
   demo: {

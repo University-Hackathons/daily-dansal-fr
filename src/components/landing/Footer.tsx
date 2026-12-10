@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { GUIDED_DEMO_HREF, SIGN_IN_HREF, landingSectionIds } from "@/components/landing/sections";
+import { GUIDED_DEMO_HREF, POINTS_HREF, SIGN_IN_HREF, SMS_INBOX_HREF, landingSectionIds } from "@/components/landing/sections";
 import { BrandMark } from "@/components/shared/layout/brand-mark";
 import { useT } from "@/lib/i18n/use-t";
 import { DASHBOARD_BY_ROLE, ROLE_LABELS, ROLES } from "@/lib/navigation";
@@ -45,6 +45,12 @@ export const Footer = () => {
                 {t(ROLE_LABELS[role])}
               </Link>
             ))}
+            <Link href={SMS_INBOX_HREF} className={linkClass}>
+              {t("roles.recipient")}
+            </Link>
+            <Link href={POINTS_HREF} className={linkClass}>
+              {t("landing.footer.points")}
+            </Link>
           </nav>
           <nav aria-labelledby="footer-resources" className="flex flex-col">
             <h2 id="footer-resources" className="mb-1 text-sm font-semibold text-foreground">

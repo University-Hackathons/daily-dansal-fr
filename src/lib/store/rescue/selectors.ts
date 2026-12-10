@@ -1,10 +1,14 @@
 import { DANSAL_POINTS, DEMO_PERSONAS, VOLUNTEERS, servingsHistory, type ServingsNight } from "@/lib/data";
 import { pointsFor } from "@/lib/engine/points";
 import type { Role } from "@/lib/navigation";
+import { smsSegments, smsText, type SmsSegments } from "@/lib/engine/sms";
 import { slClock } from "@/lib/engine/time";
-import { effectiveVolunteers, pointsEarnedOnDay, withinGrace } from "./actions";
+import type { Locale } from "@/lib/i18n/types";
+import { effectiveVolunteers, phoneStateAt, pointsEarnedOnDay, withinGrace } from "./actions";
 import { isFinal } from "./machine";
 import type { DemoNotification, HandoverLog, Rescue, RescueData, RescueStatus, StoredListing } from "./types";
+import { FOOD_ITEM_KEYS, type FoodItemKey } from "@/lib/engine/draft";
+import { FOODS_SEPARATOR } from "@/lib/engine/sms";
 
 /** Newest first. */
 const byNewest = (a: Rescue, b: Rescue) => b.updatedAt.localeCompare(a.updatedAt) || b.id.localeCompare(a.id);
@@ -314,7 +318,7 @@ export function hostStats(data: RescueData, pointId: string = DEMO_PERSONAS.host
   return {
     arrivals: tonight.length,
     portions: tonight.reduce((sum, r) => sum + (data.listings[r.listingId]?.portions ?? 0), 0),
-    peopleExpected: point?.smsDemandTonight ?? 0,
+    peopleExpected: (point?.smsDemandTonight ?? 0) + (data.smsPhone?.pointId === pointId ? data.smsPhone.plates : 0),
     servedTonight: mealsServedAt(data, pointId),
   };
 }
@@ -339,4 +343,73 @@ export function servingsByNight(
     nights.set(date, (nights.get(date) ?? 0) + (r.servings ?? 0));
   }
   return [...nights].map(([date, servings]) => ({ date, servings })).sort((a, b) => a.date.localeCompare(b.date));
+}
+
+/* Recipient (the shared basic phone) */
+
+export interface PhoneThreadItem {
+  id: string;
+  at: string;
+  direction: "sent" | "received";
+  /** Exactly what the phone shows. */
+  text: string;
+  locale: Locale;
+  segments: SmsSegments;
+}
+
+/**
+ * The phone's thread, oldest first: the Point's SMS it was subscribed for
+ * (each in the language the phone had then), its replies and the automatic
+ * answers. No names or numbers anywhere.
+ */
+export function phoneThread(data: Pick<RescueData, "smsMessages" | "smsPhone">): PhoneThreadItem[] {
+  const phone = data.smsPhone;
+  const items: PhoneThreadItem[] = [];
+  for (const m of data.smsMessages) {
+    if (m.pointId !== phone.pointId) continue;
+    const state = phoneStateAt(phone, m.sentAt);
+    if (!state?.subscribed) continue;
+    const text = smsText(m, state.locale);
+    items.push({ id: m.id, at: m.sentAt, direction: "received", text, locale: state.locale, segments: smsSegments(text) });
+  }
+  for (const e of phone.entries) {
+    const text = e.direction === "sent" ? (e.text ?? "") : e.body ? smsText({ body: e.body, vars: e.vars ?? {} }, e.locale) : "";
+    items.push({ id: e.id, at: e.at, direction: e.direction, text, locale: e.locale, segments: smsSegments(text) });
+  }
+  // Same minute: keep the order things happened (a reply before its answer).
+  const order = new Map(items.map((item, i) => [item.id, i]));
+  return items.sort((a, b) => a.at.localeCompare(b.at) || seqOf(a.id) - seqOf(b.id) || order.get(a.id)! - order.get(b.id)!);
+}
+
+const seqOf = (id: string) => Number(id.split("-").at(-1)) || 0;
+
+/* Public Points page */
+
+/** Rescues that will (or did) feed people tonight. */
+const FEEDING: RescueStatus[] = ["matched", "picked_up", "delivered", "confirmed"];
+
+/**
+ * Food types per Point for tonight's public list: dishes on their way or
+ * served, plus food types the host broadcast by SMS. No people, only food.
+ */
+export function pointFoodTonight(
+  data: Pick<RescueData, "rescues" | "listings" | "smsMessages">,
+  now: Date | string,
+): Record<string, { listings: StoredListing[]; keys: FoodItemKey[] }> {
+  const today = slClock(now).date;
+  const out: Record<string, { listings: StoredListing[]; keys: FoodItemKey[] }> = {};
+  const entry = (pointId: string) => (out[pointId] ??= { listings: [], keys: [] });
+  for (const r of Object.values(data.rescues)) {
+    if (!r.pointId || !FEEDING.includes(r.status) || slClock(r.updatedAt).date !== today) continue;
+    const listing = data.listings[r.listingId];
+    if (listing) entry(r.pointId).listings.push(listing);
+  }
+  for (const m of data.smsMessages) {
+    if (m.template !== "broadcast" || slClock(m.sentAt).date !== today || typeof m.vars.foods !== "string") continue;
+    for (const k of m.vars.foods.split(FOODS_SEPARATOR)) {
+      const key = k as FoodItemKey;
+      if (FOOD_ITEM_KEYS.includes(key) && !entry(m.pointId).keys.includes(key)) entry(m.pointId).keys.push(key);
+    }
+  }
+  return out;
 }

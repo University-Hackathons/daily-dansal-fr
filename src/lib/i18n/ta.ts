@@ -23,12 +23,14 @@ export const ta: PartialDictionary = {
     toLight: "வெளிர் தீமிற்கு மாறு", // TODO verify
   },
   roles: {
+    recipient: "பெறுநர்", // TODO verify
     donor: "நன்கொடையாளர்", // TODO verify
     volunteer: "தன்னார்வலர்", // TODO verify
     host: "தன்சல் மைய நடத்துநர்", // TODO verify
     personas: {
       volunteerOrg: "Katubedda ↔ Dehiwala",
       hostOrg: "தன்சல் மையம், Moratuwa", // TODO verify
+      recipient: "SMS மட்டும் · கணக்கு இல்லை", // TODO verify
     },
   },
   workspace: {
@@ -207,6 +209,19 @@ export const ta: PartialDictionary = {
       mealsReady: "Daily Dansal: {point} இல் இப்போது {meals} உணவுகள் தயார். {until} வரை அனைவருக்கும் திறந்திருக்கும்.", // TODO verify
       openTonight: "Daily Dansal: {point} இன்றிரவு {until} வரை திறந்திருக்கும். எவருக்கும் இலவச உணவு.", // TODO verify
       broadcast: "Daily Dansal: {from}-{until} {point}, {address} இல் இலவச உணவு. {food}. அனைவரும் வரவேற்கப்படுகிறார்கள். BATH <எண்>, SI அல்லது TA என பதிலளிக்கவும்.", // TODO verify
+    },
+    phone: {
+      reply: {
+        welcome: "Daily Dansal: இலவச உணவு தயாரானதும் {point} இலிருந்து SMS வரும். அனைவரும் வரவேற்கப்படுகிறார்கள். HELP = உதவி, STOP = நிறுத்து.", // TODO verify
+        bath: "நன்றி. {point} உங்களை எதிர்பார்க்கிறது ({plates} தட்டுகள்). {from}-{until} அனைவருக்கும் இலவசம். கேள்விகள் இல்லை.", // TODO verify
+        bathInvalid: "BATH மற்றும் 1 முதல் {max} வரை ஒரு எண்ணை அனுப்பவும், எ.கா. BATH 2.", // TODO verify
+        language: "இனி தமிழில் செய்திகள் வரும். ஆங்கிலத்துக்கு EN, சிங்களத்துக்கு SI.", // TODO verify
+        stop: "{point} இலிருந்து இனி SMS வராது. மீண்டும் சேர START அனுப்பவும். உணவு அனைவருக்கும் இலவசம்.", // TODO verify
+        start: "மீண்டும் வருக. இலவச உணவு இருக்கும்போது {point} இலிருந்து SMS வரும். HELP = உதவி.", // TODO verify
+        help: "Daily Dansal: BATH <எண்> = இன்றிரவு தட்டுகள். SI = சிங்களம். TA = தமிழ். EN = English. STOP = SMS நிறுத்து. START = மீண்டும் சேர்.", // TODO verify
+        unknown: "மன்னிக்கவும், புரியவில்லை. முக்கியச் சொற்களுக்கு HELP அனுப்பவும்.", // TODO verify
+        unsubscribed: "நீங்கள் சந்தாதாரர் இல்லை. மீண்டும் SMS பெற START அனுப்பவும்.", // TODO verify
+      },
     },
   },
   donor: {
@@ -643,11 +658,91 @@ export const ta: PartialDictionary = {
   offline: {
     message: "நீங்கள் இணைப்பில் இல்லை. முன்மாதிரி இந்தச் சாதனத்தில் தொடர்ந்து செயல்படும்.", // TODO verify
   },
+  publicPoints: {
+    title: "இன்றிரவு தன்சல் மையங்கள்", // TODO verify
+    description: "இலவச சமைத்த உணவு, அனைவருக்கும் திறந்திருக்கும். உள்நுழைவு, கணக்கு, கேள்விகள் எதுவும் இல்லை.", // TODO verify
+    welcome: "அனைவருக்கும் திறந்திருக்கும் · கேள்விகள் இல்லை. எதையும் கொண்டு வரவோ காட்டவோ தேவையில்லை.", // TODO verify
+    kinds: {
+      church: "தேவாலய மண்டபம்", // TODO verify
+      temple: "விகாரை", // TODO verify
+      mosque: "பள்ளிவாசல் சமூக சமையலறை", // TODO verify
+      kitchen: "சமூக சமையலறை", // TODO verify
+    },
+    openToAll: "அனைவருக்கும் திறந்திருக்கும் · கேள்விகள் இல்லை", // TODO verify
+    when: "திறந்திருக்கும் நேரம்", // TODO verify
+    hours: "இன்றிரவு {from} முதல் {until} வரை", // TODO verify
+    state: {
+      open: "இப்போது திறந்துள்ளது", // TODO verify
+      later: "{from} க்கு திறக்கும்", // TODO verify
+      closed: "இன்றிரவு மூடப்பட்டது", // TODO verify
+    },
+    where: "முகவரி", // TODO verify
+    food: "உணவு", // TODO verify
+    foodBySms: "உணவு வந்ததும் உணவு வகைகள் SMS மூலம் தெரிவிக்கப்படும்.", // TODO verify
+    loading: "இன்றிரவு உணவைச் சரிபார்க்கிறது…", // TODO verify
+    diet: {
+      vegetarian: "சைவ உணவு", // TODO verify
+      halal: "ஹலால் உணவு", // TODO verify
+      no_beef: "மாட்டிறைச்சி இல்லை", // TODO verify
+      no_pork: "பன்றி இறைச்சி இல்லை", // TODO verify
+    },
+    smsTitle: "ஸ்மார்ட்போன் இல்லையா? SMS பயன்படுத்துங்கள்", // TODO verify
+    smsBody: "ஒரு சாதாரண தொலைபேசியை SMS பட்டியலில் சேர்க்க எந்த மையத்திடமும் கேளுங்கள். உணவு தயாரானதும் சிங்களம், தமிழ் அல்லது ஆங்கிலத்தில் இலவசச் செய்தி வரும்.", // TODO verify
+    privacy: "இந்தப் பக்கம் உங்களைக் கண்காணிப்பதில்லை, உங்கள் இருப்பிடத்தைக் கேட்பதில்லை. படங்கள் இல்லாமலும் மெதுவான இணைப்பிலும் வேலை செய்யும்.", // TODO verify
+  },
   sms: {
-    title: "SMS உள்பெட்டி", // TODO verify
-    description: "பகிரப்பட்ட சாதாரண தொலைபேசிக்கு வருவது. செயலி இல்லை, கணக்கு இல்லை, பெயர் பதிவு இல்லை.", // TODO verify
-    placeholderBody: "SMS உள்பெட்டி பிந்தைய கட்டத்தில் உருவாக்கப்படும்.", // TODO verify
+    title: "கமலாவின் சாதாரண தொலைபேசிக்கு வருவது", // TODO verify
+    description: "St. Anne's Hall இல் சந்தா செய்த ஒரு பகிரப்பட்ட சாதாரண தொலைபேசியின் SMS. பெயர்களோ எண்களோ காட்டப்படாது.", // TODO verify
     backHome: "முகப்புக்குத் திரும்பு", // TODO verify
+    banner: "இந்தப் பக்கம் ஒரு சாதாரண தொலைபேசிக்கு வரும் SMS செய்திகளைக் காட்டுகிறது. செயலி, டேட்டா திட்டம், கணக்கு எதுவும் தேவையில்லை.", // TODO verify
+    today: "இன்று", // TODO verify
+    count: "{length}/{limit} எழுத்துகள்", // TODO verify
+    parts: "{count} SMS", // TODO verify
+    unsubscribed: "இந்தத் தொலைபேசி {point} இலிருந்து SMS ஐ நிறுத்தியுள்ளது.", // TODO verify
+    subscribeAgain: "மீண்டும் சந்தா செய்", // TODO verify
+    thread: {
+      title: "Daily Dansal · {point}", // TODO verify
+      label: "செய்திகள்", // TODO verify
+      loading: "செய்திகள் ஏற்றப்படுகின்றன…", // TODO verify
+      received: "பெறப்பட்டது", // TODO verify
+      sent: "இந்தத் தொலைபேசி பதிலளித்தது", // TODO verify
+      phoneLanguage: "தொலைபேசி மொழி: {language}", // TODO verify
+    },
+    reply: {
+      quick: "விரைவு பதில்கள்", // TODO verify
+      plates: "இன்றிரவுக்கான தட்டுகள்", // TODO verify
+      fewer: "ஒரு தட்டு குறைவு", // TODO verify
+      more: "ஒரு தட்டு அதிகம்", // TODO verify
+      label: "பதிலைத் தட்டச்சு செய்யவும்", // TODO verify
+      placeholder: "எ.கா. BATH 2", // TODO verify
+      send: "அனுப்பு", // TODO verify
+    },
+    help: {
+      title: "இது எப்படி வேலை செய்கிறது", // TODO verify
+      intro: "ஒரு முக்கியச் சொல்லுடன் பதிலளிக்கவும். பெரிய அல்லது சிறிய எழுத்து இரண்டும் சரி.", // TODO verify
+      bathKeyword: "BATH <எண்>", // TODO verify
+      keywords: {
+        BATH: "இன்றிரவு எத்தனை தட்டுகள் வைக்க வேண்டும் என மையத்திடம் சொல்லுங்கள் (1 முதல் {max}). கடைசி பதில் கணக்கில் கொள்ளப்படும்.", // TODO verify
+        SI: "இனி வரும் செய்திகள் சிங்களத்தில்.", // TODO verify
+        TA: "இனி வரும் செய்திகள் தமிழில்.", // TODO verify
+        EN: "இனி வரும் செய்திகள் ஆங்கிலத்தில்.", // TODO verify
+        STOP: "இந்த மையத்திலிருந்து எல்லாச் செய்திகளையும் நிறுத்து.", // TODO verify
+        START: "STOP செய்த பின் மீண்டும் சந்தா செய்.", // TODO verify
+        HELP: "முக்கியச் சொற்களின் பட்டியலை SMS மூலம் பெறு.", // TODO verify
+      },
+      notes: {
+        demand: "BATH பதில்கள் மையத்தின் அடையாளமற்ற எதிர்பார்ப்பு எண்ணிக்கையில் மட்டுமே சேரும். யார் பதிலளித்தார் என்பதை மையம் ஒருபோதும் பார்க்காது.", // TODO verify
+        language: "SI, TA, EN ஆகியவை தொலைபேசியின் மொழியை மாற்றும், இந்தப் பக்கத்தின் மொழியை அல்ல. பக்கத்துக்கு மேலே உள்ள மொழி மெனுவைப் பயன்படுத்தவும்.", // TODO verify
+        privacy: "பெயர், அடையாள அட்டை அல்லது புகைப்படம் ஒருபோதும் கேட்கப்படாது. உணவு அனைவருக்கும் இலவசம்.", // TODO verify
+      },
+    },
+    toast: {
+      failed: "பதிலை அனுப்ப முடியவில்லை. முதலில் ஏதாவது தட்டச்சு செய்யவும்.", // TODO verify
+      stopped: "{point} இலிருந்து சந்தா நீக்கப்பட்டது.", // TODO verify
+      started: "{point} இல் மீண்டும் சந்தா செய்யப்பட்டது.", // TODO verify
+      language: "தொலைபேசிக்கு இனி {language} மொழியில் செய்திகள் வரும்.", // TODO verify
+      bath: "அனுப்பப்பட்டது. மையத்தின் அடையாளமற்ற எண்ணிக்கையில் இப்போது {plates} தட்டுகள் உள்ளன.", // TODO verify
+    },
   },
   engine: {
     draft: {
@@ -933,6 +1028,7 @@ export const ta: PartialDictionary = {
       previewMatched: "13:02 · Hashini வந்துகொண்டிருக்கிறார்", // TODO verify
       previewPicked: "13:15 · Sunrise Bakery இல் எடுக்கப்பட்டது", // TODO verify
       previewConfirmed: "13:40 · St. Anne's Hall இல் பாதுகாப்பானது என சரிபார்க்கப்பட்டது", // TODO verify
+      pointsLink: "இன்றிரவு உணவு தேவையா? திறந்துள்ள தன்சல் மையங்களைப் பாருங்கள்", // TODO verify
     },
     overview: {
       title: "ஏன் Daily Dansal", // TODO verify
@@ -981,6 +1077,7 @@ export const ta: PartialDictionary = {
       platform: "தளம்", // TODO verify
       workspaces: "பணியிடங்கள்", // TODO verify
       resources: "வளங்கள்", // TODO verify
+      points: "இன்றிரவு தன்சல் மையங்கள்", // TODO verify
     },
   },
   demo: {
