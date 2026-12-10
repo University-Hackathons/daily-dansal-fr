@@ -51,6 +51,9 @@ export const Footer = () => {
             <Link href={POINTS_HREF} className={linkClass}>
               {t("landing.footer.points")}
             </Link>
+            <Link href="/community" className={linkClass}>
+              {t("community.title")}
+            </Link>
           </nav>
           <nav aria-labelledby="footer-resources" className="flex flex-col">
             <h2 id="footer-resources" className="mb-1 text-sm font-semibold text-foreground">

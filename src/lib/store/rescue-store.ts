@@ -2,6 +2,7 @@ import { useSyncExternalStore } from "react";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { useShallow } from "zustand/react/shallow";
+import type { QuizAnswers } from "@/lib/engine/gamification";
 import type { MatchResult } from "@/lib/engine/matching";
 import type { TranslateVars } from "@/lib/i18n/translate";
 import type { Role } from "@/lib/navigation";
@@ -79,6 +80,14 @@ export interface RescueActions {
   broadcastSms: (pointId: string, input: ops.BroadcastInput, now?: Now) => string | null;
   /** A reply typed on the shared basic phone; returns the automatic answer's id. */
   phoneReply: (text: string, now?: Now) => string | null;
+  /** Freeze an exam/holiday week (a Monday) for Hashini's streak: max 2 a month. */
+  freezeWeek: (week: string, now?: Now) => boolean;
+  /** Undo a freeze for this week or a later one. */
+  unfreezeWeek: (week: string, now?: Now) => boolean;
+  setStreakPublic: (show: boolean, now?: Now) => void;
+  /** Safe Starter quiz: returns the ids of wrong answers ([] = passed). */
+  submitQuiz: (personId: string, answers: QuizAnswers, now?: Now) => string[];
+  markBadgesSeen: (personId: string, badgeIds: string[]) => void;
   escalate: (rescueId: string, now?: Now) => boolean;
   adoptRescue: (rescueId: string, volunteerId: string, now?: Now) => boolean;
   /** Expires rescues whose Safety Clock ran out. Returns how many. */
@@ -109,6 +118,10 @@ const DATA_KEYS = [
   "handoverLogs",
   "smsMessages",
   "smsPhone",
+  "streakFreezes",
+  "streakPublic",
+  "quizPassed",
+  "badgesSeen",
   "eventLog",
   "volunteerActivity",
   "holds",
@@ -165,6 +178,11 @@ export const useRescueStore = create<RescueState>()(
         hostReject: (id, reason, now, checks) => run((d) => ops.hostReject(d, id, reason, time(now), checks)),
         broadcastSms: (pointId, input, now) => run((d) => ops.broadcastSms(d, pointId, input, time(now))),
         phoneReply: (text, now) => run((d) => ops.phoneReply(d, text, time(now))),
+        freezeWeek: (week, now) => run((d) => ops.freezeWeek(d, week, time(now))),
+        unfreezeWeek: (week, now) => run((d) => ops.unfreezeWeek(d, week, time(now))),
+        setStreakPublic: (show, now) => run((d) => ops.setStreakPublic(d, show, time(now))),
+        submitQuiz: (personId, answers, now) => run((d) => ops.submitQuiz(d, personId, answers, time(now))),
+        markBadgesSeen: (personId, badgeIds) => run((d) => ops.markBadgesSeen(d, personId, badgeIds)),
         escalate: (id, now) => run((d) => ops.escalate(d, id, time(now))),
         adoptRescue: (id, v, now) => run((d) => ops.adoptRescue(d, id, v, time(now))),
         expireOverdue: (now) => run((d) => ops.expireOverdue(d, time(now))),

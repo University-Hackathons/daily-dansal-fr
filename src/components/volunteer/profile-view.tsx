@@ -3,7 +3,9 @@
 import { useMemo } from "react";
 import Link from "next/link";
 import { SettingsIcon } from "lucide-react";
+import { BadgeGrid, CommunityLinks, PointsPanel, StreakCard } from "@/components/gamification";
 import { PageContainer } from "@/components/shared/layout";
+import { DEMO_PERSONAS } from "@/lib/data";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -97,6 +99,12 @@ export function VolunteerProfileView() {
           ) : null}
         </CardContent>
       </Card>
+      <PointsPanel personId={DEMO_PERSONAS.volunteer} role="volunteer" />
+      <div className="max-w-2xl">
+        <StreakCard />
+      </div>
+      <BadgeGrid personId={DEMO_PERSONAS.volunteer} role="volunteer" />
+      <CommunityLinks />
     </PageContainer>
   );
 }

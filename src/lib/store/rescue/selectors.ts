@@ -1,10 +1,34 @@
-import { DANSAL_POINTS, DEMO_PERSONAS, VOLUNTEERS, servingsHistory, type ServingsNight } from "@/lib/data";
-import { pointsFor } from "@/lib/engine/points";
+import {
+  BADGES,
+  BADGE_SEED,
+  DANSAL_POINTS,
+  DEMO_PERSONAS,
+  NEIGHBOURHOOD_GOALS,
+  SEASON,
+  SEASON_RECORDS,
+  TEAMS,
+  VOLUNTEERS,
+  getDonor,
+  servingsHistory,
+  type ServingsNight,
+} from "@/lib/data";
+import {
+  FREEZES_PER_MONTH,
+  badgeProgress,
+  computeStreak,
+  deliveredEarly,
+  freezesInMonth,
+  teamLeague,
+  weekStart,
+  type BadgeProgress,
+  type StreakEvent,
+} from "@/lib/engine/gamification";
+import { POINTS_RULES, pointsFor } from "@/lib/engine/points";
 import type { Role } from "@/lib/navigation";
 import { smsSegments, smsText, type SmsSegments } from "@/lib/engine/sms";
 import { slClock } from "@/lib/engine/time";
 import type { Locale } from "@/lib/i18n/types";
-import { effectiveVolunteers, phoneStateAt, pointsEarnedOnDay, withinGrace } from "./actions";
+import { REQUIRED_CHECKLIST, effectiveVolunteers, phoneStateAt, pointsEarnedOnDay, withinGrace } from "./actions";
 import { isFinal } from "./machine";
 import type { DemoNotification, HandoverLog, Rescue, RescueData, RescueStatus, StoredListing } from "./types";
 import { FOOD_ITEM_KEYS, type FoodItemKey } from "@/lib/engine/draft";
@@ -276,20 +300,40 @@ export function pendingVolunteerPoints(data: RescueData, rescueId: string): numb
 }
 
 /**
- * On-time streak: seed streak plus this session's rescues confirmed safe and
- * delivered on time, in order; a rejected or late one resets it.
- * Withdrawing before the deadline ("Can't make it") never touches it.
+ * What happened to each mission this volunteer accepted, for the streak:
+ * confirmed on time / late, rejected at the Point, or a no-show (accepted,
+ * never withdrew, and the food expired). Declines never appear here.
  */
-export function volunteerStreak(data: RescueData, volunteerId: string = DEMO_PERSONAS.volunteer): number {
-  let streak = VOLUNTEERS.find((v) => v.id === volunteerId)?.onTimeStreak ?? 0;
-  const finished = rescues(data)
-    .filter((r) => r.volunteerId === volunteerId && (r.status === "confirmed" || r.status === "rejected_at_hub"))
-    .sort((a, b) => (a.updatedAt < b.updatedAt ? -1 : 1));
-  for (const r of finished) {
-    streak = r.status === "confirmed" && withinGrace(r.deliveredAt, r.arrivesAt) ? streak + 1 : 0;
+export function streakEvents(data: RescueData, volunteerId: string = DEMO_PERSONAS.volunteer): StreakEvent[] {
+  const out: StreakEvent[] = [];
+  for (const r of rescues(data)) {
+    if (r.volunteerId !== volunteerId) continue;
+    if (r.status === "confirmed")
+      out.push({ at: r.confirmedAt ?? r.updatedAt, kind: withinGrace(r.deliveredAt, r.arrivesAt) ? "on_time" : "late" });
+    else if (r.status === "rejected_at_hub") out.push({ at: r.updatedAt, kind: "rejected" });
+    else if (r.status === "expired") out.push({ at: r.updatedAt, kind: "no_show" });
   }
-  return streak;
+  return out;
 }
+
+/** Kept-promise streak (seed + this session), with frozen weeks applied. */
+export function volunteerStreakInfo(data: RescueData, volunteerId: string = DEMO_PERSONAS.volunteer) {
+  const seed = VOLUNTEERS.find((v) => v.id === volunteerId)?.onTimeStreak ?? 0;
+  const freezes = volunteerId === DEMO_PERSONAS.volunteer ? (data.streakFreezes ?? []) : [];
+  return computeStreak(seed, streakEvents(data, volunteerId), freezes);
+}
+
+/**
+ * Kept-promise streak: +1 per on-time mission the host confirmed. A no-show
+ * breaks it (unless the week was frozen); declining or withdrawing before
+ * the deadline ("Can't make it") never does.
+ */
+export const volunteerStreak = (data: RescueData, volunteerId: string = DEMO_PERSONAS.volunteer) =>
+  volunteerStreakInfo(data, volunteerId).streak;
+
+/** Freezes left in the month of `now` (2 per month). */
+export const freezesLeft = (data: Pick<RescueData, "streakFreezes">, now: Date | string) =>
+  Math.max(0, FREEZES_PER_MONTH - freezesInMonth(data.streakFreezes ?? [], weekStart(now)));
 
 /** Delivered by this volunteer, waiting for the host to check. */
 export const volunteerAwaitingHost = (data: RescueData, volunteerId: string = DEMO_PERSONAS.volunteer) =>
@@ -412,4 +456,85 @@ export function pointFoodTonight(
     }
   }
   return out;
+}
+
+/* ───────────────────────── Gamification ───────────────────────── */
+
+/** Badge progress for a person: seed history plus this session, never kg. */
+export function badgesFor(
+  data: RescueData,
+  personId: string,
+  role: "donor" | "volunteer",
+  now: Date | string,
+): BadgeProgress[] {
+  const seed = BADGE_SEED[personId] ?? { fullChecklistHandovers: 0, earlyDeliveries: 0, rescueDates: [] };
+  const handoverKind = role === "volunteer" ? "pickup" : "donor_handover";
+  const fullChecklist = data.handoverLogs.filter(
+    (h) => h.kind === handoverKind && h.personId === personId && !!h.checklist && REQUIRED_CHECKLIST.every((k) => h.checklist![k]),
+  ).length;
+  const mine = rescues(data).filter((r) => (role === "volunteer" ? r.volunteerId : r.donorId) === personId);
+  const confirmed = mine.filter((r) => r.status === "confirmed");
+  const early = confirmed.filter((r) => r.deliveredAt && deliveredEarly(r.deliveredAt, r.safeUntil, 30)).length;
+  const week = weekStart(now);
+  const days = new Set(
+    [...seed.rescueDates, ...confirmed.map((r) => slClock(r.confirmedAt ?? r.updatedAt).date)].filter(
+      (d) => weekStart(`${d}T12:00:00+05:30`) === week,
+    ),
+  );
+  const stats = {
+    quizPassed: !!data.quizPassed?.[personId],
+    fullChecklistHandovers: seed.fullChecklistHandovers + fullChecklist,
+    earlyDeliveries: seed.earlyDeliveries + early,
+    rescueDaysThisWeek: days.size,
+  };
+  return BADGES.filter((b) => b.roles.includes(role)).map((b) => badgeProgress(b, stats));
+}
+
+/** Rescues whose points are still waiting for the host's confirmation. */
+export function pendingPointsFor(data: RescueData, personId: string, role: "donor" | "volunteer") {
+  const waiting: RescueStatus[] = ["matched", "picked_up", "delivered"];
+  return rescues(data)
+    .filter((r) => (role === "volunteer" ? r.volunteerId : r.donorId) === personId && waiting.includes(r.status))
+    .sort(byNewest)
+    .map((r) => ({
+      rescue: r,
+      /** Most this rescue can earn once the host confirms (on time, before the cap). */
+      upTo: pointsFor({ role, outcome: "confirmed_safe", onTime: true, earnedToday: 0 }).points,
+    }));
+}
+
+/** Points summary for a profile: total, today against the cap, ledger newest first. */
+export function pointsSummary(data: RescueData, personId: string, now: Date | string) {
+  const entries = ledgerFor(data, personId).sort((a, b) => b.at.localeCompare(a.at) || b.id.localeCompare(a.id));
+  const today = pointsEarnedOnDay(data, personId, now);
+  const day = slClock(now).date;
+  return {
+    total: entries.reduce((s, e) => s + e.points, 0),
+    today,
+    /** Today's cap is reached (or an award today was cut by it). */
+    capReached: today >= POINTS_RULES.dailyCap || entries.some((e) => e.capped && slClock(e.at).date === day),
+    entries,
+  };
+}
+
+/** Neighbourhood goals: seed + tonight's host-confirmed meals by the donor's area. */
+export function neighbourhoodProgress(data: RescueData) {
+  return NEIGHBOURHOOD_GOALS.map((goal) => {
+    const tonight = rescues(data)
+      .filter((r) => r.status === "confirmed" && getDonor(r.donorId)?.area === goal.area && (r.confirmedAt ?? "").startsWith(SEASON.starts.slice(0, 7)))
+      .reduce((s, r) => s + (r.servings ?? 0), 0);
+    return { ...goal, meals: goal.mealsBefore + tonight };
+  });
+}
+
+/** Team league: season records plus this session's host-confirmed missions. */
+export function leagueTable(data: RescueData) {
+  const records = Object.fromEntries(Object.entries(SEASON_RECORDS).map(([id, r]) => [id, { ...r }]));
+  for (const r of rescues(data)) {
+    if (r.status !== "confirmed" || !r.volunteerId) continue;
+    const rec = (records[r.volunteerId] ??= { missions: 0, onTime: 0 });
+    rec.missions += 1;
+    if (withinGrace(r.deliveredAt, r.arrivesAt)) rec.onTime += 1;
+  }
+  return teamLeague(TEAMS, records);
 }

@@ -15,6 +15,7 @@ import { addMinutes, formatSlTime, slClock, toDate } from "@/lib/engine/time";
 import type { TranslateVars } from "@/lib/i18n/translate";
 import type { Locale, TranslationKey } from "@/lib/i18n/types";
 import { BATH_MAX, parseReply } from "@/lib/engine/sms-reply";
+import { canFreeze, gradeQuiz, weekStart, type QuizAnswers } from "@/lib/engine/gamification";
 import type { Role } from "@/lib/navigation";
 import { PRE_DELIVERY_STATES, logEvent, nextId, transition } from "./machine";
 import type {
@@ -83,7 +84,12 @@ export function effectiveVolunteers(
   opts: { relaxCaps?: boolean; at?: Now } = {},
 ): Volunteer[] {
   return VOLUNTEERS.filter(
-    (v) => !(opts.at !== undefined && v.id === DEMO_PERSONAS.volunteer && inQuietHours(data, opts.at)),
+    (v) =>
+      !(
+        opts.at !== undefined &&
+        v.id === DEMO_PERSONAS.volunteer &&
+        (inQuietHours(data, opts.at) || (data.streakFreezes ?? []).includes(weekStart(opts.at)))
+      ),
   ).map((seed) => {
     const v = seed.id === DEMO_PERSONAS.volunteer ? applyProfile(seed, data.volunteerProfile) : seed;
     const activity = data.volunteerActivity[v.id];
@@ -824,6 +830,53 @@ export function phoneStateAt(phone: SmsPhone, at: string): { locale: Locale; sub
     (state, c) => ({ locale: c.locale ?? state.locale, subscribed: c.subscribed ?? state.subscribed }),
     { locale: "en", subscribed: true },
   );
+}
+
+/* ───────────────────────── Gamification ───────────────────────── */
+
+/**
+ * Freezes an exam or holiday week for Hashini's kept-promise streak: a
+ * no-show that week doesn't break it, and she gets no offers that week.
+ * This week or later only, at most 2 per month.
+ */
+export function freezeWeek(data: RescueData, week: string, now: Now): boolean {
+  const at = iso(now);
+  const monday = weekStart(`${week}T12:00:00+05:30`);
+  const why = canFreeze(data.streakFreezes, monday, at);
+  if (why) return refuse(data, "freezeWeek", at, `${monday}: ${why}`);
+  data.streakFreezes.push(monday);
+  data.streakFreezes.sort();
+  logEvent(data, { at, action: "freezeWeek", ok: true, note: monday });
+  return true;
+}
+
+/** Removes a freeze for this week or a later one (past weeks stay as they were). */
+export function unfreezeWeek(data: RescueData, week: string, now: Now): boolean {
+  const at = iso(now);
+  if (!data.streakFreezes.includes(week) || week < weekStart(at)) return refuse(data, "unfreezeWeek", at, week);
+  data.streakFreezes = data.streakFreezes.filter((w) => w !== week);
+  logEvent(data, { at, action: "unfreezeWeek", ok: true, note: week });
+  return true;
+}
+
+export function setStreakPublic(data: RescueData, show: boolean, now: Now): void {
+  data.streakPublic = show;
+  logEvent(data, { at: iso(now), action: "setStreakPublic", ok: true, note: String(show) });
+}
+
+/** Grades the Safe Starter quiz; all five right unlocks the badge. Returns wrong ids. */
+export function submitQuiz(data: RescueData, personId: string, answers: QuizAnswers, now: Now): string[] {
+  const at = iso(now);
+  const wrong = gradeQuiz(answers);
+  if (wrong.length === 0 && !data.quizPassed[personId]) data.quizPassed[personId] = at;
+  logEvent(data, { at, action: "submitQuiz", ok: wrong.length === 0, note: `${personId}: ${5 - wrong.length}/5` });
+  return wrong;
+}
+
+export function markBadgesSeen(data: RescueData, personId: string, badgeIds: string[]): void {
+  const seen = new Set(data.badgesSeen[personId] ?? []);
+  for (const id of badgeIds) seen.add(id);
+  data.badgesSeen[personId] = [...seen];
 }
 
 /* ───────────────────────── Standing hold ───────────────────────── */

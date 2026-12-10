@@ -129,16 +129,20 @@ export interface Mission {
   teamIds: string[];
 }
 
+export type BadgeId = "safe-starter" | "cold-chain-keeper" | "clock-beater" | "zero-waste-week";
+
 export interface BadgeDefinition {
-  id: string;
+  id: BadgeId;
   name: TranslationKey;
   description: TranslationKey;
+  /** Who can earn it. Recipients never can. */
+  roles: ("donor" | "volunteer")[];
   /** What earns it: reliability and safety only, never volume. */
   criterion:
-    | { type: "on_time_streak"; count: number }
-    | { type: "safe_handovers"; count: number }
-    | { type: "zero_cancellations"; weeks: number }
-    | { type: "mission_member"; missionId: string };
+    | { type: "quiz"; questions: number }
+    | { type: "full_checklist_handovers"; count: number }
+    | { type: "early_deliveries"; count: number; minutesLeft: number }
+    | { type: "rescue_days_in_week"; days: number };
 }
 
 /** A surplus food listing as the engine sees it. */
