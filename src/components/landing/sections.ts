@@ -13,3 +13,6 @@ export const SIGN_IN_HREF = "/auth";
 
 /** What the recipient's shared basic phone receives (SMS only, no account). */
 export const SMS_INBOX_HREF = "/sms";
+
+/** Public list of tonight's Dansal Points (no login, no location request). */
+export const POINTS_HREF = "/points";

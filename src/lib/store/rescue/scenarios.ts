@@ -7,6 +7,7 @@ import {
   donorConfirmHandover,
   handoverFor,
   listingInput,
+  initialPhone,
   sendSms,
   type CreateListingInput,
 } from "./actions";
@@ -24,6 +25,7 @@ export function emptyData(scenario: ScenarioName = "empty", generation = 0): Res
     notifications: [],
     handoverLogs: [],
     smsMessages: [],
+    smsPhone: initialPhone(),
     eventLog: [],
     volunteerActivity: {},
     holds: [],
