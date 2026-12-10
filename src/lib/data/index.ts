@@ -13,3 +13,4 @@ export {
   generateSurplusHistory,
 } from "./surplus-history";
 export { DEMO_PERSONAS } from "./personas";
+export { servingsHistory, type ServingsNight } from "./point-history";

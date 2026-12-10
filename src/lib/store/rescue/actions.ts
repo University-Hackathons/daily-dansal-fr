@@ -18,6 +18,7 @@ import type { Role } from "@/lib/navigation";
 import { PRE_DELIVERY_STATES, logEvent, nextId, transition } from "./machine";
 import type {
   HandoverChecklist,
+  HostChecks,
   VolunteerProfile,
   NotificationKind,
   RejectReason,
@@ -581,11 +582,31 @@ export const withinGrace = (actual: string | undefined, planned: string | undefi
  * only place points are written (engine.pointsFor), and it texts the
  * shared phone that meals are ready.
  */
-export function hostConfirm(data: RescueData, rescueId: string, servings: number, now: Now): boolean {
+/** Every arrival check must pass to accept: the safe-time one is decided by the Safety Clock. */
+export const HOST_CHECK_KEYS: (keyof HostChecks)[] = ["withinSafeTime", "packagingIntact", "looksNormal", "matchesListing"];
+
+/**
+ * The host accepts and serves. With `checks` (the arrival check in /host),
+ * every check must pass and the Safety Clock must still be running: food
+ * safety is decided by rules, never by points.
+ */
+export function hostConfirm(
+  data: RescueData,
+  rescueId: string,
+  servings: number,
+  now: Now,
+  checks?: HostChecks,
+): boolean {
   const at = iso(now);
   const rescue = data.rescues[rescueId];
   if (!rescue) return refuse(data, "hostConfirm", at, "unknown rescue");
   const listing = data.listings[rescue.listingId];
+  if (checks) {
+    if (new Date(at).getTime() >= new Date(rescue.safeUntil).getTime()) {
+      return refuse(data, "hostConfirm", at, "past the Safety Clock", rescue);
+    }
+    if (HOST_CHECK_KEYS.some((k) => !checks[k])) return refuse(data, "hostConfirm", at, "arrival check incomplete", rescue);
+  }
   if (!Number.isInteger(servings) || servings < 1 || servings > listing.portions) {
     return refuse(data, "hostConfirm", at, `servings must be 1–${listing.portions}`, rescue);
   }
@@ -593,7 +614,16 @@ export function hostConfirm(data: RescueData, rescueId: string, servings: number
   rescue.confirmedAt = at;
   rescue.servings = servings;
   const point = findPoint(rescue.pointId ?? "");
-  data.handoverLogs.push({ id: nextId(data, "h"), rescueId, kind: "host_confirm", at, by: "host", personId: rescue.pointId ?? "", servings });
+  data.handoverLogs.push({
+    id: nextId(data, "h"),
+    rescueId,
+    kind: "host_confirm",
+    at,
+    by: "host",
+    personId: rescue.pointId ?? "",
+    servings,
+    ...(checks ? { hostChecks: { ...checks } } : {}),
+  });
 
   const award = (role: "donor" | "volunteer", personId: string, onTime: boolean) => {
     const result = pointsFor({ role, outcome: "confirmed_safe", onTime, earnedToday: pointsEarnedOnDay(data, personId, at) });
@@ -613,17 +643,41 @@ export function hostConfirm(data: RescueData, rescueId: string, servings: number
 }
 
 /** Host found a problem: delivered → rejected_at_hub. Zero points for everyone. */
-export function hostReject(data: RescueData, rescueId: string, reason: RejectReason, now: Now): boolean {
+/**
+ * The host can't accept the food: 0 points for everyone (no ledger entries),
+ * flagged for review, and the donor gets a gentle note with what to do with
+ * the food instead (compost or animal feed, never people).
+ */
+export function hostReject(
+  data: RescueData,
+  rescueId: string,
+  reason: RejectReason,
+  now: Now,
+  checks?: HostChecks,
+): boolean {
   const at = iso(now);
   const rescue = data.rescues[rescueId];
   if (!transition(data, rescueId, "rejected_at_hub", at, "hostReject") || !rescue) return false;
   rescue.rejectedAt = at;
   rescue.rejectReason = reason;
-  data.handoverLogs.push({ id: nextId(data, "h"), rescueId, kind: "host_reject", at, by: "host", personId: rescue.pointId ?? "", reason });
-  const keys = { body: `rescue.notify.rejected.${reason}` as TranslationKey };
+  rescue.needsReview = true;
+  data.handoverLogs.push({
+    id: nextId(data, "h"),
+    rescueId,
+    kind: "host_reject",
+    at,
+    by: "host",
+    personId: rescue.pointId ?? "",
+    reason,
+    ...(checks ? { hostChecks: { ...checks } } : {}),
+  });
   const vars = { point: findPoint(rescue.pointId ?? "")?.name ?? "" };
-  notify(data, "donor", rescue.donorId, "rejected", rescue, at, vars, keys);
-  notify(data, "volunteer", rescue.volunteerId, "rejected", rescue, at, vars, keys);
+  notify(data, "donor", rescue.donorId, "rejected", rescue, at, vars, {
+    body: `rescue.notify.rejectedDonor.${reason}` as TranslationKey,
+  });
+  notify(data, "volunteer", rescue.volunteerId, "rejected", rescue, at, vars, {
+    body: `rescue.notify.rejected.${reason}` as TranslationKey,
+  });
   return true;
 }
 
@@ -887,4 +941,39 @@ export function volunteerWithdraw(data: RescueData, rescueId: string, volunteerI
   }, { title: "rescue.notify.volunteerWithdrew.title", body: "rescue.notify.volunteerWithdrew.body" });
   runMatching(data, rescueId, at);
   return true;
+}
+
+/* ───────────────────────── Host broadcast ───────────────────────── */
+
+export interface BroadcastInput {
+  from: string;
+  until: string;
+  /** Food item keys (data.foodItems), translated on each phone. */
+  foods: string[];
+}
+
+/**
+ * "Send to subscribers": one SMS to every phone subscribed to this Point.
+ * Stored once, with the subscriber count only (no numbers, no names); each
+ * phone reads it in its own language (reply SI or TA to switch).
+ */
+export function broadcastSms(data: RescueData, pointId: string, input: BroadcastInput, now: Now): string | null {
+  const at = iso(now);
+  const point = findPoint(pointId);
+  if (!point) return refuse(data, "broadcastSms", at, `unknown Point ${pointId}`) || null;
+  if (input.foods.length === 0 || input.from === input.until) {
+    return refuse(data, "broadcastSms", at, "needs a time window and a food type") || null;
+  }
+  const id = nextId(data, "s");
+  data.smsMessages.push({
+    id,
+    pointId,
+    template: "broadcast",
+    body: "rescue.sms.broadcast",
+    vars: { point: point.name, address: point.address, from: input.from, until: input.until, foods: input.foods.join(",") },
+    sentAt: at,
+    sentTo: point.smsSubscribers,
+  });
+  logEvent(data, { at, action: "broadcastSms", ok: true, note: `${pointId}: ${point.smsSubscribers} subscribers` });
+  return id;
 }

@@ -13,7 +13,7 @@ export const POYA_DATES = ["2026-11-05", "2026-12-04"];
 export const RAINY_DATES = ["2026-10-22", "2026-11-12", "2026-11-13", "2026-11-26", "2026-12-08"];
 
 /** Small seeded PRNG so the "random" history is the same on every load. */
-function mulberry32(seed: number) {
+export function mulberry32(seed: number) {
   let a = seed;
   return () => {
     a |= 0;
@@ -24,7 +24,7 @@ function mulberry32(seed: number) {
   };
 }
 
-function isoDate(d: Date): string {
+export function isoDate(d: Date): string {
   return d.toISOString().slice(0, 10);
 }
 

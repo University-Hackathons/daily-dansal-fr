@@ -13,6 +13,7 @@ import { tick } from "./rescue/simulation";
 import type { ClockTime, Weekday } from "@/lib/data/types";
 import type {
   HandoverChecklist,
+  HostChecks,
   VolunteerProfile,
   RejectReason,
   RescueData,
@@ -25,6 +26,7 @@ export * from "./rescue/types";
 export * from "./rescue/selectors";
 export { ALLOWED_TRANSITIONS, FINAL_STATES, PRE_DELIVERY_STATES, canTransition, isFinal } from "./rescue/machine";
 export {
+  HOST_CHECK_KEYS,
   ON_TIME_GRACE_MINUTES,
   REQUIRED_CHECKLIST,
   applyProfile,
@@ -34,6 +36,7 @@ export {
   inQuietHours,
   quietHours,
   listingInput,
+  type BroadcastInput,
   type CreateListingInput,
   type ListingFix,
   type MissionPlace,
@@ -70,8 +73,9 @@ export interface RescueActions {
   volunteerHandToHost: (rescueId: string, volunteerId: string, now?: Now) => boolean;
   volunteerWithdraw: (rescueId: string, volunteerId: string, now?: Now) => boolean;
   confirmDelivery: (rescueId: string, now?: Now) => boolean;
-  hostConfirm: (rescueId: string, servings: number, now?: Now) => boolean;
-  hostReject: (rescueId: string, reason: RejectReason, now?: Now) => boolean;
+  hostConfirm: (rescueId: string, servings: number, now?: Now, checks?: HostChecks) => boolean;
+  hostReject: (rescueId: string, reason: RejectReason, now?: Now, checks?: HostChecks) => boolean;
+  broadcastSms: (pointId: string, input: ops.BroadcastInput, now?: Now) => string | null;
   escalate: (rescueId: string, now?: Now) => boolean;
   adoptRescue: (rescueId: string, volunteerId: string, now?: Now) => boolean;
   /** Expires rescues whose Safety Clock ran out. Returns how many. */
@@ -153,8 +157,9 @@ export const useRescueStore = create<RescueState>()(
         volunteerHandToHost: (id, v, now) => run((d) => ops.volunteerHandToHost(d, id, v, time(now))),
         volunteerWithdraw: (id, v, now) => run((d) => ops.volunteerWithdraw(d, id, v, time(now))),
         confirmDelivery: (id, now) => run((d) => ops.confirmDelivery(d, id, time(now))),
-        hostConfirm: (id, servings, now) => run((d) => ops.hostConfirm(d, id, servings, time(now))),
-        hostReject: (id, reason, now) => run((d) => ops.hostReject(d, id, reason, time(now))),
+        hostConfirm: (id, servings, now, checks) => run((d) => ops.hostConfirm(d, id, servings, time(now), checks)),
+        hostReject: (id, reason, now, checks) => run((d) => ops.hostReject(d, id, reason, time(now), checks)),
+        broadcastSms: (pointId, input, now) => run((d) => ops.broadcastSms(d, pointId, input, time(now))),
         escalate: (id, now) => run((d) => ops.escalate(d, id, time(now))),
         adoptRescue: (id, v, now) => run((d) => ops.adoptRescue(d, id, v, time(now))),
         expireOverdue: (now) => run((d) => ops.expireOverdue(d, time(now))),

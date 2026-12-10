@@ -1,4 +1,4 @@
-import { DEMO_PERSONAS, VOLUNTEERS } from "@/lib/data";
+import { DANSAL_POINTS, DEMO_PERSONAS, VOLUNTEERS, servingsHistory, type ServingsNight } from "@/lib/data";
 import { pointsFor } from "@/lib/engine/points";
 import type { Role } from "@/lib/navigation";
 import { slClock } from "@/lib/engine/time";
@@ -292,3 +292,51 @@ export const volunteerAwaitingHost = (data: RescueData, volunteerId: string = DE
   rescues(data)
     .filter((r) => r.volunteerId === volunteerId && r.status === "delivered")
     .sort(byNewest);
+
+/* ───────────────────────── Host: tonight, broadcasts, history ───────────────────────── */
+
+/**
+ * Everything coming to the Point tonight: arrived and waiting for the check
+ * first, then on the way by expected arrival.
+ */
+export function hostTonight(data: RescueData, pointId: string = DEMO_PERSONAS.host): Rescue[] {
+  const arrived = hostAwaitingCheck(data, pointId);
+  const coming = hostIncoming(data, pointId).sort((a, b) =>
+    (a.arrivesAt ?? a.updatedAt).localeCompare(b.arrivesAt ?? b.updatedAt),
+  );
+  return [...arrived, ...coming];
+}
+
+/** Summary tiles: counts only. People expected = anonymous SMS replies, never who. */
+export function hostStats(data: RescueData, pointId: string = DEMO_PERSONAS.host) {
+  const tonight = hostTonight(data, pointId);
+  const point = DANSAL_POINTS.find((p) => p.id === pointId);
+  return {
+    arrivals: tonight.length,
+    portions: tonight.reduce((sum, r) => sum + (data.listings[r.listingId]?.portions ?? 0), 0),
+    peopleExpected: point?.smsDemandTonight ?? 0,
+    servedTonight: mealsServedAt(data, pointId),
+  };
+}
+
+export const hostBroadcasts = (data: Pick<RescueData, "smsMessages">, pointId: string = DEMO_PERSONAS.host) =>
+  data.smsMessages
+    .filter((m) => m.pointId === pointId && m.template === "broadcast")
+    .sort((a, b) => b.sentAt.localeCompare(a.sentAt));
+
+/**
+ * Servings per night at the Point: 14 seeded nights plus tonight from the
+ * store. Counts only, no recipient data of any kind.
+ */
+export function servingsByNight(
+  data: Pick<RescueData, "rescues">,
+  pointId: string = DEMO_PERSONAS.host,
+): ServingsNight[] {
+  const nights = new Map(servingsHistory(pointId).map((n) => [n.date, n.servings]));
+  for (const r of Object.values(data.rescues)) {
+    if (r.pointId !== pointId || r.status !== "confirmed" || !r.confirmedAt) continue;
+    const date = slClock(r.confirmedAt).date;
+    nights.set(date, (nights.get(date) ?? 0) + (r.servings ?? 0));
+  }
+  return [...nights].map(([date, servings]) => ({ date, servings })).sort((a, b) => a.date.localeCompare(b.date));
+}

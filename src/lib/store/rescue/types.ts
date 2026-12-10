@@ -102,9 +102,12 @@ export interface Rescue {
   /** Meals served at the Point (host count; never who ate them). */
   servings?: number;
   rejectReason?: RejectReason;
+  /** Rejected at the hub: the team reviews what happened (no blame, no points). */
+  needsReview?: boolean;
 }
 
-export type RejectReason = "temperature" | "packaging" | "time" | "other";
+/** "time" = expired (past the Safety Clock). */
+export type RejectReason = "temperature" | "packaging" | "time" | "not_as_listed" | "other";
 
 /** Points are only ever written here by hostConfirm. */
 export interface LedgerEntry {
@@ -182,9 +185,18 @@ export interface HandoverLog {
   servings?: number;
   reason?: RejectReason;
   checklist?: HandoverChecklist;
+  /** The host's arrival check at the Point. */
+  hostChecks?: HostChecks;
 }
 
-export type SmsTemplate = "mealsReady" | "openTonight";
+export interface HostChecks {
+  withinSafeTime: boolean;
+  packagingIntact: boolean;
+  looksNormal: boolean;
+  matchesListing: boolean;
+}
+
+export type SmsTemplate = "mealsReady" | "openTonight" | "broadcast";
 
 /** What the shared basic phone receives. No names, no numbers of recipients. */
 export interface SmsMessage {
@@ -194,6 +206,8 @@ export interface SmsMessage {
   body: TranslationKey;
   vars: TranslateVars;
   sentAt: string;
+  /** How many subscribed phones it went to (a count only). */
+  sentTo?: number;
 }
 
 export interface EventLogEntry {
