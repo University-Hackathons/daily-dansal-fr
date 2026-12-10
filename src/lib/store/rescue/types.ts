@@ -314,6 +314,14 @@ export interface RescueData {
   handoverLogs: HandoverLog[];
   smsMessages: SmsMessage[];
   smsPhone: SmsPhone;
+  /** Hashini's frozen weeks (Mondays, "YYYY-MM-DD"): exam or holiday weeks. */
+  streakFreezes: string[];
+  /** Show Hashini's streak on the team page (private by default). */
+  streakPublic: boolean;
+  /** Safe Starter quiz passed, by person id → when. */
+  quizPassed: Record<string, string>;
+  /** Badges a person has already been told about (for the unlock toast). */
+  badgesSeen: Record<string, string[]>;
   eventLog: EventLogEntry[];
   volunteerActivity: Record<string, VolunteerActivity>;
   holds: StandingHold[];

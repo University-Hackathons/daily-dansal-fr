@@ -690,6 +690,192 @@ export const si: PartialDictionary = {
     smsBody: "සාමාන්‍ය දුරකථනයක් SMS ලැයිස්තුවට එක් කරන ලෙස ඕනෑම ස්ථානයකින් ඉල්ලන්න. ආහාර සූදානම් වූ විට සිංහල, දෙමළ හෝ ඉංග්‍රීසියෙන් නොමිලේ පණිවිඩයක් ලැබේ.", // TODO verify
     privacy: "මෙම පිටුව ඔබව ලුහුබඳින්නේ හෝ ඔබේ ස්ථානය ඉල්ලන්නේ නැත. රූප නොමැතිව සහ මන්දගාමී සම්බන්ධතා මත ක්‍රියා කරයි.", // TODO verify
   },
+  gamification: {
+    months: {
+      jan: "ජන", // TODO verify
+      feb: "පෙබ", // TODO verify
+      mar: "මාර්", // TODO verify
+      apr: "අප්‍රේ", // TODO verify
+      may: "මැයි", // TODO verify
+      jun: "ජූනි", // TODO verify
+      jul: "ජූලි", // TODO verify
+      aug: "අගෝ", // TODO verify
+      sep: "සැප්", // TODO verify
+      oct: "ඔක්", // TODO verify
+      nov: "නොවැ", // TODO verify
+      dec: "දෙසැ", // TODO verify
+    },
+    points: {
+      title: "ලකුණු", // TODO verify
+      total: "මුළු ලකුණු", // TODO verify
+      today: "අද (දෛනික සීමාව)", // TODO verify
+      pendingCount: "ස්ථානයේ තහවුරුව බලාපොරොත්තුවෙන්", // TODO verify
+      capTitle: "ඔබ අද ලකුණු {cap} සීමාවට ළඟා විය", // TODO verify
+      capBody: "අද තවත් බේරාගැනීම් තවමත් මිනිසුන්ට ආහාර දෙයි, නමුත් අමතර ලකුණු නැත. සීමාව මෙය තරඟයක් නොව ආරක්ෂිත, ස්ථාවර උදව්වක් ලෙස තබයි.", // TODO verify
+      pendingTitle: "බලාපොරොත්තුවෙන්: තවම ලකුණු නොවේ", // TODO verify
+      pendingHint: "ආහාර ආරක්ෂිතව පැමිණි බව ස්ථානය තහවුරු කළ විට පමණක් ලකුණු ලැබේ.", // TODO verify
+      upTo: "තහවුරු කළ පසු ලකුණු {points} දක්වා", // TODO verify
+      ledger: "ලකුණු ලේඛනය", // TODO verify
+      ledgerHint: "සෑම ඇතුළත් කිරීමක්ම ස්ථානයේ තහවුරුවකින් පැමිණේ. ප්‍රතික්ෂේප කළ ආහාර සැමට 0යි.", // TODO verify
+      emptyTitle: "තවම ලකුණු නැත", // TODO verify
+      emptyBody: "ස්ථානය ආරක්ෂිතව ලැබුණු බව තහවුරු කළ පසු ලකුණු මෙහි පෙනේ.", // TODO verify
+      cols: {
+        when: "කවදා", // TODO verify
+        rescue: "බේරාගැනීම", // TODO verify
+        why: "හේතුව", // TODO verify
+        points: "ලකුණු", // TODO verify
+      },
+    },
+    badges: {
+      title: "ලාංඡන", // TODO verify
+      hint: "ආරක්ෂිත, විශ්වාසදායක පුරුදු සඳහා. කිලෝග්‍රෑම් හෝ මිනිසුන් ගණන සඳහා කිසිදා නැත.", // TODO verify
+      earned: "ලැබුණා", // TODO verify
+      locked: "අගුළු දමා ඇත", // TODO verify
+      progress: "{current}/{target}", // TODO verify
+      progressLabel: "{badge} දක්වා ප්‍රගතිය", // TODO verify
+      unlocked: "ලාංඡනය ලැබුණා: {badge}", // TODO verify
+    },
+    quiz: {
+      open: "ප්‍රශ්නාවලිය කරන්න", // TODO verify
+      title: "ආරක්ෂිත ආරම්භය ප්‍රශ්නාවලිය", // TODO verify
+      description: "පිසූ ආහාර ආරක්ෂිතව තබා ගැනීම ගැන ඉක්මන් ප්‍රශ්න පහක්. ලාංඡනයට පහම නිවැරදි විය යුතුය.", // TODO verify
+      check: "පිළිතුරු පරීක්ෂා කරන්න", // TODO verify
+      notYet: "{total}න් {right}ක් නිවැරදියි. ඉඟි කියවා නැවත උත්සාහ කරන්න.", // TODO verify
+      questions: {
+        roomTemp: {
+          q: "පිසූ බත් කාමර උෂ්ණත්වයේ තබා ඇත. බෙදීමට කොපමණ කාලයක් ආරක්ෂිතද?", // TODO verify
+          why: "කාමර උෂ්ණත්වයේ පිසූ ආහාර පැය 2ක් දක්වා ආරක්ෂිතයි (WHO යතුරු පහ). සාමාන්‍ය සුවඳ ආරක්ෂිත බව අදහස් නොකරයි.", // TODO verify
+        },
+        hands: {
+          q: "පිසූ ආහාර අල්ලන්න පෙර ඔබ…", // TODO verify
+          why: "සබන් සහ පිරිසිදු ජලයෙන් අත් සෝදන්න. අත්වැසුම් පිරිසිදු අත් වෙනුවට නොවේ.", // TODO verify
+        },
+        separate: {
+          q: "අමු සහ පිසූ ආහාර ගෙන යා යුත්තේ කෙසේද?", // TODO verify
+          why: "විෂබීජ නොපැතිරෙන ලෙස අමු සහ පිසූ ආහාර වෙනම බඳුන්වල තබන්න.", // TODO verify
+        },
+        damaged: {
+          q: "ඉරුණු බෑගයක ආහාර පැමිණේ. ස්ථානය කුමක් කළ යුතුද?", // TODO verify
+          why: "හානි වූ ඇසුරුම යනු ආහාර දූෂිත විය හැකි බවයි: බෙදන්න එපා. ප්‍රතික්ෂේප කළ ආහාරවලට ලකුණු නැත, කිසිවෙකුට දොස් නැත.", // TODO verify
+        },
+        keepCold: {
+          q: "කරිය පැය 2ක් ඇතුළත බෙදන්නේ නැත. එය කොහේ තැබිය යුතුද?", // TODO verify
+          why: "5 °C හෝ අඩු ශීතකරණයක සිසිල් කරන්න. මෝටර් රථයක් හෝ මේසයක් ප්‍රමාණවත් සීතල නැත.", // TODO verify
+        },
+      },
+      options: {
+        sixHours: "පැය 6ක් දක්වා", // TODO verify
+        twoHours: "පැය 2ක් දක්වා", // TODO verify
+        smell: "නරක සුවඳ එන තුරු", // TODO verify
+        wipe: "රෙද්දකින් පිසදමන්න", // TODO verify
+        gloves: "අපිරිසිදු අත්වලට අත්වැසුම් දමන්න", // TODO verify
+        soap: "සබන් සහ පිරිසිදු ජලයෙන් සෝදන්න", // TODO verify
+        separate: "වෙනම, වසා ඇති බඳුන්වල", // TODO verify
+        sameBox: "පියනක් ඇත්නම් එකම පෙට්ටියේ", // TODO verify
+        cold: "සීතල නම් එකට", // TODO verify
+        serveFast: "නරක් වීමට පෙර ඉක්මනින් බෙදන්න", // TODO verify
+        dontServe: "බෙදන්න එපා, “පිළිගත නොහැක” තෝරන්න", // TODO verify
+        repack: "නැවත ඇසුරුම් කර බෙදන්න", // TODO verify
+        counter: "පියනක් සමඟ මේසය මත", // TODO verify
+        car: "මෝටර් රථයේ වසා ඇති පෙට්ටියක", // TODO verify
+        fridge: "5 °C හෝ අඩු ශීතකරණයක", // TODO verify
+      },
+    },
+    streak: {
+      title: "රැකි පොරොන්දු පෙළ", // TODO verify
+      private: "පෞද්ගලිකයි: ඔබ බෙදා ගැනීමට තීරණය කරන තුරු ඔබට පමණක් පෙනේ.", // TODO verify
+      unit: "පිළිවෙළින් රැකි පොරොන්දු", // TODO verify
+      rules: {
+        onTime: "නියමිත වේලාවට ගෙන ගොස් ස්ථානය ආරක්ෂිත බව තහවුරු කළ සෑම මෙහෙයුමකටම +1.", // TODO verify
+        noShow: "පිළිගත් පසු නොපැමිණීම එය බිඳ දමයි.", // TODO verify
+        decline: "යෝජනාවක් ප්‍රතික්ෂේප කිරීම හෝ කාලසීමාවට පෙර “යා නොහැක” කිසිදා එය බිඳ නොදමයි.", // TODO verify
+      },
+      forgiven: "ශීත කළ සති ඔබේ පෙළ මඟ හැරුණු මෙහෙයුම් {count}කින් ආරක්ෂා කළා.", // TODO verify
+      freezeTitle: "සතියක් ශීත කරන්න", // TODO verify
+      freezeHint: "විභාග හෝ නිවාඩුවක්ද? මසකට සති {max}ක් දක්වා ශීත කරන්න. එම සතියේ යෝජනා නොලැබේ, පෙළ ආරක්ෂිතයි. මෙම මාසයේ {left}ක් ඉතිරියි.", // TODO verify
+      thisWeek: "මෙම සතිය", // TODO verify
+      freeze: "ශීත කිරීමට තට්ටු කරන්න", // TODO verify
+      frozenState: "ශීත කර ඇත", // TODO verify
+      frozen: "{week} සතිය ශීත කළා. එම සතියේ යෝජනා නැත.", // TODO verify
+      unfrozen: "{week} සතිය නැවත විවෘතයි.", // TODO verify
+      noOffers: "මෙම සතිය ශීත කර ඇත: නව යෝජනා නොලැබේ.", // TODO verify
+      refused: {
+        past: "එම සතිය දැනටමත් ගෙවී ගොස් ඇත.", // TODO verify
+        already: "එම සතිය දැනටමත් ශීත කර ඇත.", // TODO verify
+        monthLimit: "මසකට උපරිම සති {max}ක් පමණක් ශීත කළ හැක.", // TODO verify
+      },
+      showLabel: "මගේ පෙළ කණ්ඩායම් පිටුවේ පෙන්වන්න", // TODO verify
+      showHint: "ඔබේ කණ්ඩායමට සහ ප්‍රජා පිටුවේ අනෙක් අයට පෙනේ. පෙරනිමියෙන් අක්‍රියයි.", // TODO verify
+      nowPublic: "ඔබේ පෙළ දැන් කණ්ඩායම් පිටුවේ පෙනේ.", // TODO verify
+      nowPrivate: "ඔබේ පෙළ නැවත පෞද්ගලිකයි.", // TODO verify
+    },
+    links: {
+      community: "ප්‍රජාව සහ කණ්ඩායම් ලීගය", // TODO verify
+      rules: "ලකුණු ක්‍රියා කරන ආකාරය", // TODO verify
+    },
+    donorProfile: {
+      description: "Sunrise Bakery සඳහා ලකුණු සහ ලාංඡන. ලකුණු ලැබෙන්නේ ස්ථානය තහවුරු කළ ආරක්ෂිත බේරාගැනීම්වලින් පමණි.", // TODO verify
+      owner: "හිමිකරු", // TODO verify
+      address: "ලිපිනය", // TODO verify
+    },
+  },
+  community: {
+    title: "ප්‍රජාව", // TODO verify
+    description: "අසල්වැසි ඉලක්ක සහ කණ්ඩායම් ලීගය. ස්ථානය තහවුරු කළ ආරක්ෂිත ආහාර වේල් පමණි. පුද්ගල ශ්‍රේණිගත කිරීම් නැත.", // TODO verify
+    recipientsNote: "ආහාර ලබන අය මෙහි කිසිදා ගණන් කරනු, ශ්‍රේණිගත කරනු හෝ නම් කරනු නොලැබේ.", // TODO verify
+    mission: {
+      title: "අසල්වැසි ඉලක්ක", // TODO verify
+      hint: "ස්ථානය ආරක්ෂිත බව තහවුරු කළ ආහාර වේල් ලෙස ගණන් කෙරේ. කිලෝග්‍රෑම් කිසිදා ගණන් නොකෙරේ.", // TODO verify
+      goal: "{area}: {month} මාසයේ ආරක්ෂිත ආහාර වේල් {meals} / {target}", // TODO verify
+    },
+    league: {
+      title: "කණ්ඩායම් ලීගය", // TODO verify
+      hint: "සක්‍රිය සාමාජිකයෙකුට නියමිත වේලාවට සම්පූර්ණ කිරීමේ අනුපාතය අනුව, එබැවින් විශාල කණ්ඩායම් ප්‍රමාණයෙන් ජය නොගනී.", // TODO verify
+      ends: "වාරය {year} {month} {day} අවසන් වේ.", // TODO verify
+      whoCounts: "ලීගයේ ගණන් ගන්නේ කවුද?", // TODO verify
+      qualify: "මෙම වාරයේ මෙහෙයුම් {min}ක් කළ පසු සාමාජිකයෙක් ගණන් ගැනේ, එබැවින් එක් වාසනාවන්ත ගමනකට ඉහළට යා නොහැක.", // TODO verify
+      notRanked: "තවම ශ්‍රේණිගත නැත", // TODO verify
+      noIndividuals: "කණ්ඩායම් පමණි: පුද්ගලයන් කිසිදා ශ්‍රේණිගත නොකෙරේ.", // TODO verify
+      cols: {
+        rank: "#", // TODO verify
+        team: "කණ්ඩායම", // TODO verify
+        active: "සක්‍රිය සාමාජිකයින්", // TODO verify
+        rate: "නියමිත වේලාවට අනුපාතය", // TODO verify
+      },
+    },
+    shared: {
+      title: "බෙදාගත් පෙළ · {team}", // TODO verify
+      streak: "{name}: පිළිවෙළින් රැකි පොරොන්දු {count} (කැමැත්තෙන් බෙදාගත්)", // TODO verify
+    },
+    rules: {
+      title: "ලකුණු ක්‍රියා කරන ආකාරය", // TODO verify
+      description: "ලකුණු විශ්වාසනීයත්වය සහ ආරක්ෂාව ඇගයීමට, කිසිදා ප්‍රමාණයට නොවේ. මෙන්න සියලු නීති.", // TODO verify
+      earnsTitle: "ලකුණු ලැබෙන්නේ කුමකටද", // TODO verify
+      earns: {
+        volunteer: "ස්වේච්ඡා සේවකයින්: ඔබේ බෙදාහැරීම ආරක්ෂිත බව ස්ථානය තහවුරු කළ විට ලකුණු {volunteerBase}.", // TODO verify
+        volunteerOnTime: "නියමිත වේලාවට ගෙන ගියේ නම් තවත් +{volunteerOnTimeBonus}.", // TODO verify
+        donor: "පරිත්‍යාගශීලීන්: ඔබේ ආහාර ආරක්ෂිතව පැමිණි බව ස්ථානය තහවුරු කළ විට ලකුණු {donorBase}.", // TODO verify
+        donorOnTime: "ආහාර නියමිත වේලාවට සූදානම් නම් තවත් +{donorOnTimeBonus}.", // TODO verify
+      },
+      neverTitle: "කිසිදා ලකුණු නොලැබෙන්නේ කුමකටද", // TODO verify
+      never: {
+        kg: "පරිත්‍යාග කළ කිලෝග්‍රෑම්. බර කිසිදා ගණන් නොකෙරේ.", // TODO verify
+        receiving: "ආහාර ලැබීම. දන්සල් ස්ථානයක ආහාර ගන්නා අය කිසිදා ලකුණු කරනු, ශ්‍රේණිගත කරනු හෝ නම් කරනු නොලැබේ.", // TODO verify
+        listing: "ආහාර ලැයිස්තුගත කිරීම පමණක්. ආරක්ෂිතව මිනිසුන් වෙත ළඟා වන තුරු කිසිවක් ගණන් නොවේ.", // TODO verify
+        declining: "යෝජනාවක් ප්‍රතික්ෂේප කිරීමට කිසිවක් වැය නොවේ. නැහැ කීම සැමවිටම හරි.", // TODO verify
+      },
+      guardsTitle: "සාධාරණත්වය රකින නීති", // TODO verify
+      guards: {
+        host: "ලකුණු නිකුත් වන්නේ ස්ථානය ආරක්ෂිතව ලැබුණු බව තහවුරු කළ විට පමණි.", // TODO verify
+        rejection: "ස්ථානයේදී ප්‍රතික්ෂේප කළ ආහාර සැමට ලකුණු 0යි.", // TODO verify
+        checkins: "භාරදීම් පරිත්‍යාගශීලියා සහ ස්ථානයේ පිවිසුම් කේත භාවිත කරයි, එබැවින් මෙහෙයුමක් ව්‍යාජ කළ නොහැක.", // TODO verify
+        cap: "පුද්ගලයෙකුට දිනකට ලකුණු {cap} සීමාව. අමතර බේරාගැනීම් තවමත් උදව් වේ, නමුත් වැඩි ලකුණු නැත.", // TODO verify
+        league: "කණ්ඩායම් ලීගය එකතුව නොව සක්‍රිය සාමාජිකයෙකුට නියමිත වේලාවට අනුපාතය භාවිත කරයි, ගණන් ගැනීමට මෙහෙයුම් 3ක් අවශ්‍යයි.", // TODO verify
+      },
+      recipients: "ලබන්නන්ට කිසිදා ගිණුමක් අවශ්‍ය නැති අතර ලකුණු, ලාංඡන හෝ ලීගවල කොටසක් නොවේ.", // TODO verify
+      back: "ප්‍රජා පිටුවට ආපසු", // TODO verify
+    },
+  },
   sms: {
     title: "කමලාගේ සාමාන්‍ය දුරකථනයට ලැබෙන දේ", // TODO verify
     description: "St. Anne's Hall වෙත දායක වූ එක් පොදු සාමාන්‍ය දුරකථනයක SMS. නම් හෝ අංක පෙන්වන්නේ නැත.", // TODO verify
@@ -902,21 +1088,21 @@ export const si: PartialDictionary = {
       },
     },
     badges: {
-      onTime5: {
-        name: "නියම වෙලාවට", // TODO verify
-        description: "ආරක්ෂක සීමාවට පෙර පිළිවෙළින් එකතු කිරීම් පහක්.", // TODO verify
+      safeStarter: {
+        name: "ආරක්ෂිත ආරම්භය", // TODO verify
+        description: "ප්‍රශ්න 5ක ආහාර ආරක්ෂණ ප්‍රශ්නාවලිය සමත් වන්න.", // TODO verify
       },
-      safeHands10: {
-        name: "ආරක්ෂිත අත්", // TODO verify
-        description: "සත්කාරකයා ආරක්ෂිත බව තහවුරු කළ භාර දීම් දහයක්.", // TODO verify
+      coldChainKeeper: {
+        name: "සීතල දාම රකින්නා", // TODO verify
+        description: "සියලු පිරික්සුම් ලකුණු කළ භාරදීම් 5ක්.", // TODO verify
       },
-      steady4w: {
-        name: "ස්ථාවර", // TODO verify
-        description: "සති හතරක් බේරා ගැනීමක් අවලංගු නොකර.", // TODO verify
+      clockBeater: {
+        name: "ඔරලෝසුව පරදවන්නා", // TODO verify
+        description: "ආරක්ෂිත ඔරලෝසුවේ මිනිත්තු 30+ ඉතිරිව තහවුරු කළ බෙදාහැරීම් 5ක්.", // TODO verify
       },
-      katubeddaFridays: {
-        name: "සිකුරාදා නිත්‍ය", // TODO verify
-        description: "කටුබැද්ද සිකුරාදා වසා දැමීම් මෙහෙයුමට උදව් විය.", // TODO verify
+      zeroWasteWeek: {
+        name: "අපතේ නොයන සතිය", // TODO verify
+        description: "එක් සතියක දින 5ක අතිරික්තය බේරා ආරක්ෂිත බව තහවුරු විය.", // TODO verify
       },
     },
   },
