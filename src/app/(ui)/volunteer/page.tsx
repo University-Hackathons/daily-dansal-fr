@@ -1,5 +1,6 @@
-import { WorkspacePlaceholder } from "@/components/shared/workspace-placeholder";
+import { MissionsView } from "@/components/volunteer/missions-view";
 
-export default function Page() {
-  return <WorkspacePlaceholder />;
+/** Missions on your way (Hashini). */
+export default function VolunteerMissionsPage() {
+  return <MissionsView />;
 }

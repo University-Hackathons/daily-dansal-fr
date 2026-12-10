@@ -515,11 +515,75 @@ export const ta: PartialDictionary = {
       expired: "காலாவதி", // TODO verify
     },
   },
+  volunteer: {
+    setup: {
+      title: "உங்கள் நேரங்கள்", // TODO verify
+      welcomeTitle: "வணக்கம் ஹஷினி — உங்கள் வழியை அமைக்கவும்", // TODO verify
+      vehicle: "நீங்கள் எப்படிப் பயணிக்கிறீர்கள்?", // TODO verify
+      capacity: "எத்தனை பங்குகளைக் கொண்டு செல்ல முடியும்?", // TODO verify
+      route: "வழக்கமான வழி", // TODO verify
+      routeStart: "தொடக்கம்", // TODO verify
+      routeEnd: "முடிவு", // TODO verify
+      free: "ஓய்வு நேரங்கள்", // TODO verify
+      days: "நாட்கள்", // TODO verify
+      from: "இருந்து", // TODO verify
+      to: "வரை", // TODO verify
+      cap: "வாராந்திர அழைப்பு வரம்பு", // TODO verify
+      capValue: "வாரத்திற்கு {count}", // TODO verify
+      quiet: "அமைதி நேரம்", // TODO verify
+      save: "சேமி", // TODO verify
+      cancel: "ரத்து செய்", // TODO verify
+      skip: "இப்போது தவிர்", // TODO verify
+      saved: "சேமிக்கப்பட்டது. இனி அழைப்புகள் உங்கள் வழி மற்றும் நேரத்தைப் பின்பற்றும்.", // TODO verify
+      errors: {
+        days: "குறைந்தது ஒரு நாளைத் தேர்ந்தெடுக்கவும்.", // TODO verify
+        sameArea: "தொடக்கமும் முடிவும் வேறுபட வேண்டும்.", // TODO verify
+      },
+    },
+    missions: {
+      title: "உங்கள் வழியில் உள்ள பணிகள்", // TODO verify
+      detour: "+{minutes} நிமி. மாற்றுப்பாதை", // TODO verify
+      portions: "{count} பங்குகள்", // TODO verify
+      deliverBy: "{time} க்குள் ஒப்படைக்கவும்", // TODO verify
+      accept: "ஏற்கவும்", // TODO verify
+      decline: "இன்றிரவு இல்லை", // TODO verify
+      declined: "பரவாயில்லை — மறுப்பது உங்கள் தொடர்ச்சியை ஒருபோதும் பாதிக்காது", // TODO verify
+      offersUsed: "வாராந்திர அழைப்புகள் {cap} இல் {used} பயன்படுத்தப்பட்டன", // TODO verify
+      quiet: "அமைதி நேரம் {start}–{end}", // TODO verify
+      changeAvailability: "நேரங்களை மாற்றவும்", // TODO verify
+      empty: {
+        title: "இப்போது உங்கள் வழியில் பணிகள் இல்லை", // TODO verify
+      },
+      panel: {
+        title: "உங்கள் வழி", // TODO verify
+        offers: "இந்த வார அழைப்புகள்", // TODO verify
+      },
+    },
+    adopt: {
+      question: "{donor} இல் {days} {time} ஐ ஏற்றுக்கொள்வீர்களா?", // TODO verify
+      accept: "இந்த நேரத்தை ஏற்கவும்", // TODO verify
+      notNow: "இப்போது இல்லை", // TODO verify
+    },
+    adopted: {
+      title: "ஏற்றுக்கொண்ட மீட்புகள்", // TODO verify
+      when: "{days} {time} க்கு", // TODO verify
+      release: "ஏற்பதை நிறுத்து", // TODO verify
+    },
+    active: {
+      title: "செயலில் உள்ள பணிகள்", // TODO verify
+      back: "பணிகளுக்குத் திரும்பு", // TODO verify
+    },
+    profile: {
+      edit: "அமைப்பை மாற்றவும்", // TODO verify
+    },
+  },
   map: {
     title: "வழி", // TODO verify
     summary: "{from} முதல் {to} வரை, சுமார் {km} கி.மீ.", // TODO verify
     trip: "பயணம், சுமார் {km} கி.மீ.", // TODO verify
     route: "தன்னார்வலரின் வழக்கமான வழி", // TODO verify
+    routeSummary: "{from} இலிருந்து {to} வரை வழக்கமான வழி, சுமார் {km} கி.மீ.", // TODO verify
+    routeLength: "உங்கள் வழி, சுமார் {km} கி.மீ.", // TODO verify
   },
   offline: {
     message: "நீங்கள் இணைப்பில் இல்லை. முன்மாதிரி இந்தச் சாதனத்தில் தொடர்ந்து செயல்படும்.", // TODO verify
@@ -616,6 +680,24 @@ export const ta: PartialDictionary = {
     },
   },
   data: {
+    weekdayShort: {
+      "0": "ஞா", // TODO verify
+      "1": "தி", // TODO verify
+      "2": "செ", // TODO verify
+      "3": "பு", // TODO verify
+      "4": "வி", // TODO verify
+      "5": "வெ", // TODO verify
+      "6": "ச", // TODO verify
+    },
+    weekdayPlural: {
+      "0": "ஞாயிறுகளில்", // TODO verify
+      "1": "திங்கள்களில்", // TODO verify
+      "2": "செவ்வாய்களில்", // TODO verify
+      "3": "புதன்களில்", // TODO verify
+      "4": "வியாழன்களில்", // TODO verify
+      "5": "வெள்ளிகளில்", // TODO verify
+      "6": "சனிக்கிழமைகளில்", // TODO verify
+    },
     foodItems: {
       rice_curry: "சோறும் கறியும்", // TODO verify
       buns: "பன்", // TODO verify

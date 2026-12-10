@@ -27,6 +27,9 @@ export function emptyData(scenario: ScenarioName = "empty", generation = 0): Res
     eventLog: [],
     volunteerActivity: {},
     holds: [],
+    volunteerProfile: null,
+    volunteerSetupSkipped: false,
+    adoptions: [],
   };
 }
 

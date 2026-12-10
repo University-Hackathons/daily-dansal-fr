@@ -9,8 +9,10 @@ import { getDemoNow } from "./clock-store";
 import * as ops from "./rescue/actions";
 import { buildScenario } from "./rescue/scenarios";
 import { tick } from "./rescue/simulation";
+import type { ClockTime, Weekday } from "@/lib/data/types";
 import type {
   HandoverChecklist,
+  VolunteerProfile,
   RejectReason,
   RescueData,
   RescueStatus,
@@ -21,7 +23,15 @@ import type {
 export * from "./rescue/types";
 export * from "./rescue/selectors";
 export { ALLOWED_TRANSITIONS, FINAL_STATES, PRE_DELIVERY_STATES, canTransition, isFinal } from "./rescue/machine";
-export { ON_TIME_GRACE_MINUTES, REQUIRED_CHECKLIST, handoverFor, listingInput, type CreateListingInput, type ListingFix } from "./rescue/actions";
+export {
+  ON_TIME_GRACE_MINUTES,
+  REQUIRED_CHECKLIST,
+  applyProfile,
+  effectiveVolunteers,
+  handoverFor,
+  inQuietHours,
+  quietHours,
+  listingInput, type CreateListingInput, type ListingFix } from "./rescue/actions";
 export { SCENARIO_NAMES } from "./rescue/scenarios";
 export { SIM_ACCEPT_MINUTES, SIM_HOST_CONFIRM_MINUTES, SIM_SCAN_MINUTES } from "./rescue/simulation";
 
@@ -44,6 +54,10 @@ export interface RescueActions {
   volunteerCheckIn: (rescueId: string, now?: Now) => boolean;
   donorConfirmHandover: (rescueId: string, checklist: HandoverChecklist, now?: Now) => boolean;
   confirmPickup: (rescueId: string, now?: Now) => boolean;
+  saveVolunteerProfile: (profile: Omit<VolunteerProfile, "savedAt">, now?: Now) => boolean;
+  skipVolunteerSetup: (now?: Now) => boolean;
+  adoptSlot: (volunteerId: string, donorId: string, weekday: Weekday, time: ClockTime, now?: Now) => string | null;
+  releaseSlot: (slotId: string, now?: Now) => boolean;
   confirmDelivery: (rescueId: string, now?: Now) => boolean;
   hostConfirm: (rescueId: string, servings: number, now?: Now) => boolean;
   hostReject: (rescueId: string, reason: RejectReason, now?: Now) => boolean;
@@ -79,6 +93,9 @@ const DATA_KEYS = [
   "eventLog",
   "volunteerActivity",
   "holds",
+  "volunteerProfile",
+  "volunteerSetupSkipped",
+  "adoptions",
 ] as const satisfies readonly (keyof RescueData)[];
 
 export function pickData(state: RescueData): RescueData {
@@ -112,6 +129,11 @@ export const useRescueStore = create<RescueState>()(
         donorConfirmHandover: (id, checklist, now) =>
           run((d) => ops.donorConfirmHandover(d, id, checklist, time(now))),
         confirmPickup: (id, now) => run((d) => ops.confirmPickup(d, id, time(now))),
+        saveVolunteerProfile: (profile, now) => run((d) => ops.saveVolunteerProfile(d, profile, time(now))),
+        skipVolunteerSetup: (now) => run((d) => ops.skipVolunteerSetup(d, time(now))),
+        adoptSlot: (volunteerId, donorId, weekday, at, now) =>
+          run((d) => ops.adoptSlot(d, volunteerId, donorId, weekday, at, time(now))),
+        releaseSlot: (slotId, now) => run((d) => ops.releaseSlot(d, slotId, time(now))),
         confirmDelivery: (id, now) => run((d) => ops.confirmDelivery(d, id, time(now))),
         hostConfirm: (id, servings, now) => run((d) => ops.hostConfirm(d, id, servings, time(now))),
         hostReject: (id, reason, now) => run((d) => ops.hostReject(d, id, reason, time(now))),

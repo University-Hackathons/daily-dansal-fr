@@ -1,4 +1,4 @@
-import type { Listing } from "@/lib/data/types";
+import type { Area, ClockTime, Listing, Vehicle, Weekday } from "@/lib/data/types";
 import type { Allergen, DietTag, FoodItem } from "@/lib/engine/draft";
 import type { Explanation } from "@/lib/engine/explain";
 import type { MatchFactor } from "@/lib/engine/matching";
@@ -62,6 +62,8 @@ export interface RescueOffer {
   arrivesAt: string;
   reasons: Explanation[];
   factors?: MatchFactor[];
+  /** Extra minutes off the volunteer's usual route. */
+  detourMinutes?: number;
 }
 
 export interface Rescue {
@@ -85,6 +87,7 @@ export interface Rescue {
   matchReasons?: Explanation[];
   /** Weighted factors behind matchScore (engine.rankMatches), for "Why this match?". */
   matchFactors?: MatchFactor[];
+  detourMinutes?: number;
   /** Taken by a volunteer from the open list rather than by offer. */
   adopted?: boolean;
   matchedAt?: string;
@@ -204,6 +207,36 @@ export interface VolunteerActivity {
 
 export type ScenarioName = "tonight" | "empty" | "nearExpiry" | "noVolunteer";
 
+/**
+ * Hashini's own setup (/volunteer/setup). When saved it replaces her seed
+ * profile in matching: vehicle, capacity, route, free times, weekly cap and
+ * quiet hours (no offers while quiet).
+ */
+export interface VolunteerProfile {
+  vehicle: Vehicle;
+  capacity: number;
+  routeStart: Area;
+  routeEnd: Area;
+  days: Weekday[];
+  start: ClockTime;
+  end: ClockTime;
+  weeklyCap: number;
+  quietStart: ClockTime;
+  quietEnd: ClockTime;
+  savedAt: string;
+}
+
+/** Adopt-a-Rescue: a volunteer's standing weekly slot at one donor. */
+export interface AdoptionSlot {
+  id: string;
+  volunteerId: string;
+  donorId: string;
+  weekday: Weekday;
+  /** Pickup time ("HH:mm"). */
+  time: ClockTime;
+  createdAt: string;
+}
+
 /** Everything the rescue store persists. */
 export interface RescueData {
   scenario: ScenarioName;
@@ -219,4 +252,8 @@ export interface RescueData {
   eventLog: EventLogEntry[];
   volunteerActivity: Record<string, VolunteerActivity>;
   holds: StandingHold[];
+  volunteerProfile: VolunteerProfile | null;
+  /** Hashini chose "Skip for now" on the first-visit setup. */
+  volunteerSetupSkipped: boolean;
+  adoptions: AdoptionSlot[];
 }

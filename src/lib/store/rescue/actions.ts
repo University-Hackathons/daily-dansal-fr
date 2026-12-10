@@ -1,5 +1,5 @@
 import { DANSAL_POINTS, DONORS, DEMO_PERSONAS, VOLUNTEERS } from "@/lib/data";
-import type { DansalPoint, Listing, Volunteer } from "@/lib/data/types";
+import type { ClockTime, DansalPoint, Listing, Volunteer, Weekday } from "@/lib/data/types";
 import {
   distanceToRoute,
   rankMatches,
@@ -10,12 +10,15 @@ import {
 import { pointsFor } from "@/lib/engine/points";
 import { getSafeUntil, getSafetyStatus } from "@/lib/engine/safety";
 import { screenListing } from "@/lib/engine/screening";
+import { DEFAULT_QUIET_HOURS, buildRoute, inDailyWindow } from "@/lib/engine/volunteer";
 import { addMinutes, formatSlTime, slClock, toDate } from "@/lib/engine/time";
 import type { TranslateVars } from "@/lib/i18n/translate";
 import type { TranslationKey } from "@/lib/i18n/types";
 import type { Role } from "@/lib/navigation";
 import { PRE_DELIVERY_STATES, logEvent, nextId, transition } from "./machine";
-import type { HandoverChecklist,
+import type {
+  HandoverChecklist,
+  VolunteerProfile,
   NotificationKind,
   RejectReason,
   Rescue,
@@ -43,8 +46,43 @@ const findDonor = (id: string) => DONORS.find((d) => d.id === id);
 const firstName = (name: string) => name.split(" ")[0];
 
 /** Seed volunteers with tonight's counters applied (fairness and caps). */
-export function effectiveVolunteers(data: RescueData, opts: { relaxCaps?: boolean } = {}): Volunteer[] {
-  return VOLUNTEERS.map((v) => {
+/** The persona volunteer's seed data with her saved setup applied. */
+export function applyProfile(volunteer: Volunteer, profile: VolunteerProfile | null): Volunteer {
+  if (!profile) return volunteer;
+  return {
+    ...volunteer,
+    vehicle: profile.vehicle,
+    capacity: profile.capacity,
+    route: buildRoute(profile.routeStart, profile.routeEnd),
+    availability: [{ days: profile.days, start: profile.start, end: profile.end }],
+    weeklyNotificationCap: profile.weeklyCap,
+  };
+}
+
+/** True while Hashini's quiet hours are on: she gets no new offers. */
+export function inQuietHours(data: Pick<RescueData, "volunteerProfile">, at: Now): boolean {
+  const quiet = quietHours(data);
+  return inDailyWindow(iso(at), quiet.start, quiet.end);
+}
+
+/** Hashini's quiet hours: her saved ones, or 11 PM–7 AM. */
+export function quietHours(data: Pick<RescueData, "volunteerProfile">) {
+  const p = data.volunteerProfile;
+  return p ? { start: p.quietStart, end: p.quietEnd } : DEFAULT_QUIET_HOURS;
+}
+
+/**
+ * Volunteers as matching sees them now: today's offer counts, Hashini's saved
+ * setup, and (when `at` is given) nobody inside their quiet hours.
+ */
+export function effectiveVolunteers(
+  data: RescueData,
+  opts: { relaxCaps?: boolean; at?: Now } = {},
+): Volunteer[] {
+  return VOLUNTEERS.filter(
+    (v) => !(opts.at !== undefined && v.id === DEMO_PERSONAS.volunteer && inQuietHours(data, opts.at)),
+  ).map((seed) => {
+    const v = seed.id === DEMO_PERSONAS.volunteer ? applyProfile(seed, data.volunteerProfile) : seed;
     const activity = data.volunteerActivity[v.id];
     return {
       ...v,
@@ -247,7 +285,7 @@ export function runMatching(data: RescueData, rescueId: string, now: Now): Match
   if (rescue.offer) return refuse(data, "runMatching", at, "an offer is already pending", rescue) || null;
 
   const escalated = rescue.status === "escalated";
-  const volunteers = effectiveVolunteers(data, { relaxCaps: escalated }).filter(
+  const volunteers = effectiveVolunteers(data, { relaxCaps: escalated, at }).filter(
     (v) => escalated || !rescue.declinedBy.includes(v.id),
   );
   const best = rankMatches(data.listings[rescue.listingId], volunteers, DANSAL_POINTS, at).find((m) => m.eligible);
@@ -280,7 +318,7 @@ export function offerToVolunteer(
   }
   if (rescue.offer) return refuse(data, "offerToVolunteer", at, "an offer is already pending", rescue);
   const escalated = rescue.status === "escalated";
-  const volunteer = effectiveVolunteers(data, { relaxCaps: escalated }).find((v) => v.id === volunteerId);
+  const volunteer = effectiveVolunteers(data, { relaxCaps: escalated, at }).find((v) => v.id === volunteerId);
   const point = findPoint(pointId);
   if (!volunteer || !point) return refuse(data, "offerToVolunteer", at, "unknown volunteer or Point", rescue);
 
@@ -297,6 +335,7 @@ export function offerToVolunteer(
     arrivesAt,
     reasons: match.reasons,
     factors: match.factors,
+    detourMinutes: match.detourMinutes,
   };
   rescue.updatedAt = at;
   bumpActivity(data, volunteer);
@@ -334,6 +373,7 @@ function assign(
     matchScore: match.score,
     matchReasons: match.reasons,
     matchFactors: match.factors,
+    detourMinutes: match.detourMinutes,
     matchedAt: at,
   });
   notify(data, "donor", rescue.donorId, "matched", rescue, at, {
@@ -642,4 +682,58 @@ export function holdVolunteer(data: RescueData, donorId: string, expectedPortion
   data.holds.push({ id, donorId, date, expectedPortions, readyAround: donor.hours.end, createdAt: at });
   logEvent(data, { at, action: "holdVolunteer", ok: true, note: `${donorId} ~${expectedPortions} portions` });
   return id;
+}
+
+/* ───────────────────────── Volunteer setup & Adopt-a-Rescue ───────────────────────── */
+
+/** Saves Hashini's setup (validated by the form's Zod schema before it gets here). */
+export function saveVolunteerProfile(
+  data: RescueData,
+  profile: Omit<VolunteerProfile, "savedAt">,
+  now: Now,
+): boolean {
+  const at = iso(now);
+  data.volunteerProfile = { ...profile, days: [...profile.days].sort((a, b) => a - b), savedAt: at };
+  data.volunteerSetupSkipped = false;
+  logEvent(data, { at, action: "saveVolunteerProfile", ok: true });
+  return true;
+}
+
+export function skipVolunteerSetup(data: RescueData, now: Now): boolean {
+  data.volunteerSetupSkipped = true;
+  logEvent(data, { at: iso(now), action: "skipVolunteerSetup", ok: true });
+  return true;
+}
+
+/** Adopt a weekly slot (e.g. Fridays 20:30 at Sunrise Bakery). One per donor and weekday. */
+export function adoptSlot(
+  data: RescueData,
+  volunteerId: string,
+  donorId: string,
+  weekday: Weekday,
+  time: ClockTime,
+  now: Now,
+): string | null {
+  const at = iso(now);
+  if (!findDonor(donorId)) {
+    refuse(data, "adoptSlot", at, "unknown donor");
+    return null;
+  }
+  if (data.adoptions.some((a) => a.volunteerId === volunteerId && a.donorId === donorId && a.weekday === weekday)) {
+    refuse(data, "adoptSlot", at, "already adopted");
+    return null;
+  }
+  const id = nextId(data, "a");
+  data.adoptions.push({ id, volunteerId, donorId, weekday, time, createdAt: at });
+  logEvent(data, { at, action: "adoptSlot", ok: true, note: `${volunteerId} → ${donorId} day ${weekday} ${time}` });
+  return id;
+}
+
+export function releaseSlot(data: RescueData, slotId: string, now: Now): boolean {
+  const at = iso(now);
+  const before = data.adoptions.length;
+  data.adoptions = data.adoptions.filter((a) => a.id !== slotId);
+  if (data.adoptions.length === before) return refuse(data, "releaseSlot", at, "unknown slot");
+  logEvent(data, { at, action: "releaseSlot", ok: true, note: slotId });
+  return true;
 }

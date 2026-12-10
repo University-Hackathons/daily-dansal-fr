@@ -515,11 +515,75 @@ export const si: PartialDictionary = {
       expired: "කල් ඉකුත්", // TODO verify
     },
   },
+  volunteer: {
+    setup: {
+      title: "ඔබ සිටින වේලාවන්", // TODO verify
+      welcomeTitle: "ආයුබෝවන් හෂිනි — ඔබේ මාර්ගය සකසන්න", // TODO verify
+      vehicle: "ඔබ ගමන් කරන්නේ කෙසේද?", // TODO verify
+      capacity: "ඔබට ගෙන යා හැකි කොටස් කීයද?", // TODO verify
+      route: "සාමාන්‍ය මාර්ගය", // TODO verify
+      routeStart: "ආරම්භය", // TODO verify
+      routeEnd: "අවසානය", // TODO verify
+      free: "නිදහස් වේලාවන්", // TODO verify
+      days: "දින", // TODO verify
+      from: "සිට", // TODO verify
+      to: "දක්වා", // TODO verify
+      cap: "සතියකට ලැබෙන ඉල්ලීම් සීමාව", // TODO verify
+      capValue: "සතියකට {count}", // TODO verify
+      quiet: "නිහඬ වේලාවන්", // TODO verify
+      save: "සුරකින්න", // TODO verify
+      cancel: "අවලංගු කරන්න", // TODO verify
+      skip: "දැනට මඟ හරින්න", // TODO verify
+      saved: "සුරැකිණි. දැන් ඉල්ලීම් ඔබේ මාර්ගය හා වේලාවන් අනුව එයි.", // TODO verify
+      errors: {
+        days: "අවම වශයෙන් එක් දිනයක් තෝරන්න.", // TODO verify
+        sameArea: "ආරම්භය හා අවසානය වෙනස් විය යුතුය.", // TODO verify
+      },
+    },
+    missions: {
+      title: "ඔබේ මඟේ ඇති මෙහෙයුම්", // TODO verify
+      detour: "+මිනි. {minutes} අමතර ගමන", // TODO verify
+      portions: "කොටස් {count}", // TODO verify
+      deliverBy: "{time} ට පෙර භාර දෙන්න", // TODO verify
+      accept: "පිළිගන්න", // TODO verify
+      decline: "අද රෑ නොවේ", // TODO verify
+      declined: "කමක් නැහැ — ප්‍රතික්ෂේප කිරීම ඔබේ අඛණ්ඩතාවයට කිසිසේත් බල නොපායි", // TODO verify
+      offersUsed: "සතියේ ඉල්ලීම් {cap} න් {used} ක් භාවිතා විය", // TODO verify
+      quiet: "නිහඬ වේලාවන් {start}–{end}", // TODO verify
+      changeAvailability: "වේලාවන් වෙනස් කරන්න", // TODO verify
+      empty: {
+        title: "දැනට ඔබේ මඟේ මෙහෙයුම් නැත", // TODO verify
+      },
+      panel: {
+        title: "ඔබේ මාර්ගය", // TODO verify
+        offers: "මෙම සතියේ ඉල්ලීම්", // TODO verify
+      },
+    },
+    adopt: {
+      question: "{donor} හි {days} {time} භාර ගන්නවාද?", // TODO verify
+      accept: "මෙම වේලාව භාර ගන්න", // TODO verify
+      notNow: "දැන් නොවේ", // TODO verify
+    },
+    adopted: {
+      title: "භාර ගත් බේරාගැනීම්", // TODO verify
+      when: "{days} {time} ට", // TODO verify
+      release: "භාර ගැනීම නවත්වන්න", // TODO verify
+    },
+    active: {
+      title: "සක්‍රිය මෙහෙයුම්", // TODO verify
+      back: "මෙහෙයුම් වෙත ආපසු", // TODO verify
+    },
+    profile: {
+      edit: "සැකසුම් වෙනස් කරන්න", // TODO verify
+    },
+  },
   map: {
     title: "මාර්ගය", // TODO verify
     summary: "{from} සිට {to} දක්වා, කි.මී. {km} පමණ.", // TODO verify
     trip: "ගමන, කි.මී. {km} පමණ", // TODO verify
     route: "ස්වේච්ඡා සේවකයාගේ සාමාන්‍ය මාර්ගය", // TODO verify
+    routeSummary: "{from} සිට {to} දක්වා සාමාන්‍ය මාර්ගය, කි.මී. {km} පමණ.", // TODO verify
+    routeLength: "ඔබේ මාර්ගය, කි.මී. {km} පමණ", // TODO verify
   },
   offline: {
     message: "ඔබ නොබැඳි ය. මූලාකෘතිය මෙම උපාංගයේ දිගටම ක්‍රියා කරයි.", // TODO verify
@@ -616,6 +680,24 @@ export const si: PartialDictionary = {
     },
   },
   data: {
+    weekdayShort: {
+      "0": "ඉරි", // TODO verify
+      "1": "සඳු", // TODO verify
+      "2": "අඟ", // TODO verify
+      "3": "බදා", // TODO verify
+      "4": "බ්‍රහ", // TODO verify
+      "5": "සිකු", // TODO verify
+      "6": "සෙන", // TODO verify
+    },
+    weekdayPlural: {
+      "0": "ඉරිදා දිනවල", // TODO verify
+      "1": "සඳුදා දිනවල", // TODO verify
+      "2": "අඟහරුවාදා දිනවල", // TODO verify
+      "3": "බදාදා දිනවල", // TODO verify
+      "4": "බ්‍රහස්පතින්දා දිනවල", // TODO verify
+      "5": "සිකුරාදා දිනවල", // TODO verify
+      "6": "සෙනසුරාදා දිනවල", // TODO verify
+    },
     foodItems: {
       rice_curry: "බත් සහ ව්‍යංජන", // TODO verify
       buns: "බනිස්", // TODO verify
