@@ -1,5 +1,6 @@
-import { WorkspacePlaceholder } from "@/components/shared/workspace-placeholder";
+import { BroadcastView } from "@/components/host/broadcast-view";
 
-export default function Page() {
-  return <WorkspacePlaceholder />;
+/** SMS composer for the Point's subscribers. */
+export default function HostBroadcastPage() {
+  return <BroadcastView />;
 }

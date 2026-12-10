@@ -56,6 +56,7 @@ export function makePoint(overrides: Partial<DansalPoint> = {}): DansalPoint {
     pledgedTonight: 0,
     dietaryNeeds: [],
     smsDemandTonight: 50,
+    smsSubscribers: 50,
     ...overrides,
   };
 }

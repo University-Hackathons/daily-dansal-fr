@@ -206,6 +206,7 @@ export const si: PartialDictionary = {
     sms: {
       mealsReady: "Daily Dansal: {point} හි දැන් ආහාර වේල් {meals}ක් සූදානම්. {until} දක්වා සැමට විවෘතයි.", // TODO verify
       openTonight: "Daily Dansal: {point} අද රාත්‍රී {until} දක්වා විවෘතයි. ඕනෑම අයෙකුට නොමිලේ ආහාර.", // TODO verify
+      broadcast: "Daily Dansal: {from}-{until} {point}, {address} හි නොමිලේ ආහාර. {food}. සැමට සාදරයෙන් පිළිගනිමු. BATH <සංඛ්‍යාව>, SI හෝ TA ලෙස පිළිතුරු දෙන්න.", // TODO verify
     },
   },
   donor: {
@@ -513,6 +514,27 @@ export const si: PartialDictionary = {
       safe: "ආරක්ෂිතයි", // TODO verify
       hurry: "ඉක්මන් කරන්න", // TODO verify
       expired: "කල් ඉකුත්", // TODO verify
+    },
+  },
+  host: {
+    privacy: "අපි ලබන්නන්ගේ නම්, ඡායාරූප හෝ හැඳුනුම්පත් කිසිදා එකතු නොකරමු.", // TODO verify
+    tonight: {
+      title: "අද රෑ {point}", // TODO verify
+      incoming: "එන ආහාර", // TODO verify
+      checkOnArrival: "⚠ පැමිණි විට පරීක්ෂා කරන්න", // TODO verify
+    },
+    check: {
+      open: "පැමිණීම පරීක්ෂා කරන්න", // TODO verify
+      accept: "පිළිගෙන බෙදන්න", // TODO verify
+      cantAccept: "පිළිගත නොහැක", // TODO verify
+      noPoints: "ප්‍රතික්ෂේප කළ ආහාර සඳහා ලකුණු නොලැබේ.", // TODO verify
+    },
+    broadcast: {
+      title: "SMS යවන්න", // TODO verify
+      send: "දායකයින්ට යවන්න", // TODO verify
+    },
+    history: {
+      title: "ඉතිහාසය", // TODO verify
     },
   },
   volunteer: {

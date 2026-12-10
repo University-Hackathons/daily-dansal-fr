@@ -1,5 +1,6 @@
-import { WorkspacePlaceholder } from "@/components/shared/workspace-placeholder";
+import { TonightView } from "@/components/host/tonight-view";
 
-export default function Page() {
-  return <WorkspacePlaceholder />;
+/** Tonight at the Point (St. Anne's Hall). */
+export default function HostTonightPage() {
+  return <TonightView />;
 }

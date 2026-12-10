@@ -108,6 +108,8 @@ export interface DansalPoint {
   dietaryNeeds: DietaryTag[];
   /** Anonymous SMS requests for tonight (counts only, never who sent them). */
   smsDemandTonight: number;
+  /** Basic phones subscribed to this Point's SMS (a count only, no numbers kept here). */
+  smsSubscribers: number;
 }
 
 export interface Team {

@@ -1,5 +1,6 @@
-import { WorkspacePlaceholder } from "@/components/shared/workspace-placeholder";
+import { HistoryView } from "@/components/host/history-view";
 
-export default function Page() {
-  return <WorkspacePlaceholder />;
+/** Servings per night (counts only). */
+export default function HostHistoryPage() {
+  return <HistoryView />;
 }

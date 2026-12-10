@@ -16,6 +16,7 @@ export const DANSAL_POINTS: DansalPoint[] = [
     pledgedTonight: 20,
     dietaryNeeds: [],
     smsDemandTonight: 45,
+    smsSubscribers: 120,
   },
   {
     id: "p-sri-bodhi",
@@ -30,6 +31,7 @@ export const DANSAL_POINTS: DansalPoint[] = [
     pledgedTonight: 10,
     dietaryNeeds: ["vegetarian"],
     smsDemandTonight: 30,
+    smsSubscribers: 85,
   },
   {
     id: "p-masjid-kitchen",
@@ -44,5 +46,6 @@ export const DANSAL_POINTS: DansalPoint[] = [
     pledgedTonight: 35,
     dietaryNeeds: ["halal"],
     smsDemandTonight: 50,
+    smsSubscribers: 140,
   },
 ];
