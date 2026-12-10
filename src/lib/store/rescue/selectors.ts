@@ -1,6 +1,7 @@
 import { DEMO_PERSONAS } from "@/lib/data";
 import type { Role } from "@/lib/navigation";
 import { slClock } from "@/lib/engine/time";
+import { effectiveVolunteers } from "./actions";
 import { isFinal } from "./machine";
 import type { DemoNotification, HandoverLog, Rescue, RescueData, RescueStatus, StoredListing } from "./types";
 
@@ -179,3 +180,25 @@ export const donorAssuranceRecords = (data: RescueData, donorId: string = DEMO_P
     .filter((r) => r.status !== "draft")
     .map((r) => assuranceRecord(data, r.id))
     .filter((r): r is AssuranceRecord => r !== undefined);
+
+/* ───────────────────────── Volunteer: setup, weekly cap, adoptions ───────────────────────── */
+
+/** Hashini as matching sees her now (seed data + saved setup + this week's offers). */
+export function personaVolunteer(data: RescueData) {
+  return effectiveVolunteers(data).find((v) => v.id === DEMO_PERSONAS.volunteer)!;
+}
+
+/** "2 of 3 weekly offers used". */
+export function weeklyOffers(data: RescueData) {
+  const v = personaVolunteer(data);
+  return { used: Math.min(v.notificationsThisWeek, v.weeklyNotificationCap), cap: v.weeklyNotificationCap };
+}
+
+export const adoptionsFor = (data: Pick<RescueData, "adoptions">, volunteerId: string = DEMO_PERSONAS.volunteer) =>
+  data.adoptions
+    .filter((a) => a.volunteerId === volunteerId)
+    .sort((a, b) => a.weekday - b.weekday || a.time.localeCompare(b.time));
+
+/** First visit: no saved setup and not skipped. */
+export const needsVolunteerSetup = (data: Pick<RescueData, "volunteerProfile" | "volunteerSetupSkipped">) =>
+  data.volunteerProfile === null && !data.volunteerSetupSkipped;

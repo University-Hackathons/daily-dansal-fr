@@ -1,5 +1,6 @@
-import { WorkspacePlaceholder } from "@/components/shared/workspace-placeholder";
+import { ActiveMissions } from "@/components/volunteer/active-mission";
 
+/** Hashini's accepted missions. */
 export default function Page() {
-  return <WorkspacePlaceholder />;
+  return <ActiveMissions />;
 }

@@ -16,7 +16,7 @@ import type { Explanation } from "@/lib/engine/explain";
 import { useT } from "@/lib/i18n/use-t";
 import type { TranslationKey } from "@/lib/i18n/types";
 import { MAX_ITEM_NAME, type QuickListValues } from "@/lib/validation/listing";
-import { ChoiceChip } from "./choice-chip";
+import { ChoiceChip } from "@/components/shared/choice-chip";
 
 export interface StepDraftProps {
   formik: FormikProps<QuickListValues>;

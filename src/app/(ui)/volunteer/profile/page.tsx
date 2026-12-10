@@ -1,5 +1,6 @@
-import { WorkspacePlaceholder } from "@/components/shared/workspace-placeholder";
+import { VolunteerProfileView } from "@/components/volunteer/profile-view";
 
+/** Hashini's profile and setup summary. */
 export default function Page() {
-  return <WorkspacePlaceholder />;
+  return <VolunteerProfileView />;
 }

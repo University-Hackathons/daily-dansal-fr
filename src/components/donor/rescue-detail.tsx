@@ -9,6 +9,7 @@ import { foodItemLabel, listingName } from "@/components/shared/notifications/no
 import { SafetyClock } from "@/components/shared/safety-clock";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { SvgMap } from "@/components/shared/svg-map";
+import { WhyThisMatch } from "@/components/shared/why-this-match";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -28,7 +29,6 @@ import { cn } from "@/lib/utils";
 import { HandoverPanel } from "./rescue/handover-panel";
 import { MessageDialog } from "./rescue/message-dialog";
 import { StatusTimeline } from "./rescue/status-timeline";
-import { WhyThisMatch } from "./rescue/why-this-match";
 
 const findVolunteer = (id?: string) => VOLUNTEERS.find((v) => v.id === id);
 const findPoint = (id?: string) => DANSAL_POINTS.find((p) => p.id === id);
