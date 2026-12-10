@@ -79,6 +79,8 @@ export interface Rescue {
   offer: RescueOffer | null;
   /** Volunteers who said no to this rescue (not offered it again). */
   declinedBy: string[];
+  /** Volunteers who accepted, then said "Can't make it" (never offered it again, even escalated). */
+  withdrawnBy?: string[];
   volunteerId?: string;
   pointId?: string;
   pickupEta?: string;
@@ -161,7 +163,14 @@ export interface HandoverChecklist {
  * - pickup: the volunteer confirmed (scanned the donor's QR);
  * - delivery, host_confirm, host_reject: at the Point.
  */
-export type HandoverKind = "checkin" | "donor_handover" | "pickup" | "delivery" | "host_confirm" | "host_reject";
+export type HandoverKind =
+  | "checkin"
+  | "donor_handover"
+  | "pickup"
+  | "point_checkin"
+  | "delivery"
+  | "host_confirm"
+  | "host_reject";
 
 export interface HandoverLog {
   id: string;
@@ -226,6 +235,12 @@ export interface VolunteerProfile {
   savedAt: string;
 }
 
+/** Where the volunteer is in an active mission (persisted, so a refresh returns to the same step). */
+export interface MissionProgress {
+  arrivedAtDonor?: string;
+  arrivedAtPoint?: string;
+}
+
 /** Adopt-a-Rescue: a volunteer's standing weekly slot at one donor. */
 export interface AdoptionSlot {
   id: string;
@@ -256,4 +271,5 @@ export interface RescueData {
   /** Hashini chose "Skip for now" on the first-visit setup. */
   volunteerSetupSkipped: boolean;
   adoptions: AdoptionSlot[];
+  missionProgress: Record<string, MissionProgress>;
 }

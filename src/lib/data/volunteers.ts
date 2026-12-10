@@ -22,6 +22,7 @@ export const VOLUNTEERS: Volunteer[] = [
     offersToday: 0,
     reliability: { completed: 18, cancelled: 1, onTimeRate: 0.94 },
     teamId: "t-rotaract-uom",
+    onTimeStreak: 4,
   },
   {
     id: "v-kasun",

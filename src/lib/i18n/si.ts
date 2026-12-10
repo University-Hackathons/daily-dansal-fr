@@ -573,6 +573,39 @@ export const si: PartialDictionary = {
       title: "සක්‍රිය මෙහෙයුම්", // TODO verify
       back: "මෙහෙයුම් වෙත ආපසු", // TODO verify
     },
+    mission: {
+      steps: {
+        label: "මෙහෙයුම් පියවර", // TODO verify
+        toDonor: "දායකයා වෙත යන්න", // TODO verify
+        handover: "පැමිණීම සහ භාරදීම", // TODO verify
+        toPoint: "දන්සල් ස්ථානයට ගෙන යන්න", // TODO verify
+        done: "අවසන්", // TODO verify
+      },
+      toDonor: {
+        arrive: "මම පැමිණියා", // TODO verify
+      },
+      handover: {
+        confirm: "ලබා ගැනීම තහවුරු කරන්න", // TODO verify
+      },
+      toPoint: {
+        arrive: "ස්ථානයට පැමිණියා", // TODO verify
+        handover: "සත්කාරකයාට භාර දෙන්න", // TODO verify
+      },
+      checkin: {
+        scan: "QR ස්කෑන් කරන්න", // TODO verify
+        simulate: "ස්කෑන් කිරීම අනුකරණය කරන්න", // TODO verify
+        submitCode: "පැමිණීම සටහන් කරන්න", // TODO verify
+      },
+      hurry: {
+        call: "සත්කාරකයා අමතන්න", // TODO verify
+        cantMakeIt: "එන්න බැහැ", // TODO verify
+      },
+      done: {
+        waiting: "භාර දුන්නා! {point} තහවුරු කරන තෙක් රැඳී සිටී.", // TODO verify
+        release: "සත්කාරකයා ආහාර ආරක්ෂිතව ලැබුණු බව තහවුරු කළ විට ලකුණු නිදහස් වේ.", // TODO verify
+        pending: "සත්කාරක පරීක්ෂාව සඳහා ලකුණු +{points} ක් රැඳී ඇත", // TODO verify
+      },
+    },
     profile: {
       edit: "සැකසුම් වෙනස් කරන්න", // TODO verify
     },

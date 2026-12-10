@@ -286,7 +286,7 @@ export function runMatching(data: RescueData, rescueId: string, now: Now): Match
 
   const escalated = rescue.status === "escalated";
   const volunteers = effectiveVolunteers(data, { relaxCaps: escalated, at }).filter(
-    (v) => escalated || !rescue.declinedBy.includes(v.id),
+    (v) => (escalated || !rescue.declinedBy.includes(v.id)) && !rescue.withdrawnBy?.includes(v.id),
   );
   const best = rankMatches(data.listings[rescue.listingId], volunteers, DANSAL_POINTS, at).find((m) => m.eligible);
 
@@ -474,10 +474,17 @@ export function volunteerCheckIn(data: RescueData, rescueId: string, now: Now): 
   notify(data, "donor", rescue.donorId, "checkedIn", rescue, at, {
     volunteer: firstName(findVolunteer(rescue.volunteerId)?.name ?? ""),
   });
+  // A simulated donor confirms as soon as the reviewer's volunteer checks in
+  // (the same rule simulateOthers applies to simulated volunteers).
+  if (rescue.volunteerId === DEMO_PERSONAS.volunteer && rescue.donorId !== DEMO_PERSONAS.donor) {
+    donorConfirmHandover(data, rescueId, SIMULATED_DONOR_CHECKLIST, at);
+  }
   return true;
 }
 
 /** Items the donor must tick before handing over (photo is optional). */
+const SIMULATED_DONOR_CHECKLIST: HandoverChecklist = { sealed: true, withinSafeTime: true, allergenLabel: true, photo: false };
+
 export const REQUIRED_CHECKLIST: (keyof HandoverChecklist)[] = ["sealed", "withinSafeTime", "allergenLabel"];
 
 /**
@@ -523,12 +530,20 @@ export function donorConfirmHandover(
 }
 
 /** Volunteer collected the food: matched → picked_up. */
-export function confirmPickup(data: RescueData, rescueId: string, now: Now): boolean {
+export function confirmPickup(data: RescueData, rescueId: string, now: Now, checklist?: HandoverChecklist): boolean {
   const at = iso(now);
   const rescue = data.rescues[rescueId];
   if (!transition(data, rescueId, "picked_up", at, "confirmPickup") || !rescue?.volunteerId) return false;
   rescue.pickedUpAt = at;
-  data.handoverLogs.push({ id: nextId(data, "h"), rescueId, kind: "pickup", at, by: "volunteer", personId: rescue.volunteerId });
+  data.handoverLogs.push({
+    id: nextId(data, "h"),
+    rescueId,
+    kind: "pickup",
+    at,
+    by: "volunteer",
+    personId: rescue.volunteerId,
+    ...(checklist ? { checklist: { ...checklist } } : {}),
+  });
   notify(data, "donor", rescue.donorId, "pickedUp", rescue, at, {
     volunteer: firstName(findVolunteer(rescue.volunteerId)?.name ?? ""),
     time: formatSlTime(at),
@@ -558,7 +573,7 @@ export function pointsEarnedOnDay(data: RescueData, personId: string, now: Now):
     .reduce((sum, e) => sum + e.points, 0);
 }
 
-const withinGrace = (actual: string | undefined, planned: string | undefined) =>
+export const withinGrace = (actual: string | undefined, planned: string | undefined) =>
   !!actual && !!planned && toDate(actual).getTime() <= addMinutes(planned, ON_TIME_GRACE_MINUTES).getTime();
 
 /**
@@ -735,5 +750,141 @@ export function releaseSlot(data: RescueData, slotId: string, now: Now): boolean
   data.adoptions = data.adoptions.filter((a) => a.id !== slotId);
   if (data.adoptions.length === before) return refuse(data, "releaseSlot", at, "unknown slot");
   logEvent(data, { at, action: "releaseSlot", ok: true, note: slotId });
+  return true;
+}
+
+/* ───────────────────────── Active mission (volunteer) ───────────────────────── */
+
+export type MissionPlace = "donor" | "point";
+
+/**
+ * The 4-digit code shown at the donor (with its QR) or the Point, for a
+ * volunteer who can't scan. Derived from the rescue id, so it's the same on
+ * both screens without a server.
+ */
+export function handoverPin(rescueId: string, place: MissionPlace): string {
+  let h = place === "donor" ? 7 : 13;
+  for (const ch of `${place}:${rescueId}`) h = (h * 31 + ch.charCodeAt(0)) % 9000;
+  return String(1000 + h);
+}
+
+const mine = (rescue: Rescue | undefined, volunteerId: string) => rescue?.volunteerId === volunteerId;
+
+/** "I've arrived" at the donor (matched) or at the Point (picked up). */
+export function volunteerArrive(
+  data: RescueData,
+  rescueId: string,
+  volunteerId: string,
+  place: MissionPlace,
+  now: Now,
+): boolean {
+  const at = iso(now);
+  const rescue = data.rescues[rescueId];
+  const needed = place === "donor" ? "matched" : "picked_up";
+  if (!mine(rescue, volunteerId) || rescue.status !== needed) {
+    return refuse(data, "volunteerArrive", at, `only ${needed} rescues of ${volunteerId}`, rescue);
+  }
+  const progress = (data.missionProgress[rescueId] ??= {});
+  const key = place === "donor" ? "arrivedAtDonor" : "arrivedAtPoint";
+  if (progress[key]) return refuse(data, "volunteerArrive", at, `already arrived at ${place}`, rescue);
+  progress[key] = at;
+  logEvent(data, { at, action: "volunteerArrive", rescueId, from: rescue.status, ok: true, note: place });
+  return true;
+}
+
+/**
+ * Check-in by QR scan or the 4-digit code. At the donor it is the volunteer
+ * check-in; at the Point it records point_checkin before the handover.
+ */
+export function volunteerScan(
+  data: RescueData,
+  rescueId: string,
+  volunteerId: string,
+  place: MissionPlace,
+  code: string,
+  now: Now,
+): boolean {
+  const at = iso(now);
+  const rescue = data.rescues[rescueId];
+  if (!mine(rescue, volunteerId)) return refuse(data, "volunteerScan", at, "not this volunteer's rescue", rescue);
+  if (code.trim() !== handoverPin(rescueId, place)) return refuse(data, "volunteerScan", at, "wrong code", rescue);
+  if (place === "donor") return volunteerCheckIn(data, rescueId, at);
+
+  if (rescue.status !== "picked_up" || !data.missionProgress[rescueId]?.arrivedAtPoint) {
+    return refuse(data, "volunteerScan", at, "arrive at the Point first", rescue);
+  }
+  if (handoverFor(data, rescueId).some((h) => h.kind === "point_checkin")) {
+    return refuse(data, "volunteerScan", at, "already checked in at the Point", rescue);
+  }
+  data.handoverLogs.push({ id: nextId(data, "h"), rescueId, kind: "point_checkin", at, by: "volunteer", personId: volunteerId });
+  logEvent(data, { at, action: "volunteerScan", rescueId, from: rescue.status, ok: true, note: "point" });
+  return true;
+}
+
+/**
+ * The volunteer's own handover checklist at the donor, after check-in and the
+ * donor's confirmation. Same rules as the donor side, including the Safety Clock.
+ */
+export function volunteerConfirmPickup(
+  data: RescueData,
+  rescueId: string,
+  volunteerId: string,
+  checklist: HandoverChecklist,
+  now: Now,
+): boolean {
+  const at = iso(now);
+  const rescue = data.rescues[rescueId];
+  if (!mine(rescue, volunteerId) || rescue.status !== "matched") {
+    return refuse(data, "volunteerConfirmPickup", at, "only matched rescues of this volunteer", rescue);
+  }
+  const logs = handoverFor(data, rescueId);
+  if (!logs.some((h) => h.kind === "checkin")) return refuse(data, "volunteerConfirmPickup", at, "not checked in", rescue);
+  if (!logs.some((h) => h.kind === "donor_handover")) {
+    return refuse(data, "volunteerConfirmPickup", at, "the donor has not confirmed", rescue);
+  }
+  if (new Date(at).getTime() >= new Date(rescue.safeUntil).getTime()) {
+    return refuse(data, "volunteerConfirmPickup", at, "past the Safety Clock", rescue);
+  }
+  if (REQUIRED_CHECKLIST.some((item) => !checklist[item])) {
+    return refuse(data, "volunteerConfirmPickup", at, "checklist incomplete", rescue);
+  }
+  return confirmPickup(data, rescueId, at, checklist);
+}
+
+/** "Hand over to host": needs the Point check-in first. */
+export function volunteerHandToHost(data: RescueData, rescueId: string, volunteerId: string, now: Now): boolean {
+  const at = iso(now);
+  const rescue = data.rescues[rescueId];
+  if (!mine(rescue, volunteerId)) return refuse(data, "volunteerHandToHost", at, "not this volunteer's rescue", rescue);
+  if (!handoverFor(data, rescueId).some((h) => h.kind === "point_checkin")) {
+    return refuse(data, "volunteerHandToHost", at, "check in at the Point first", rescue);
+  }
+  return confirmDelivery(data, rescueId, at);
+}
+
+/**
+ * "Can't make it": back to escalation so another volunteer can take it.
+ * Allowed only before the Safety Clock runs out; no streak or reliability
+ * penalty (the volunteer told us in time). They're never offered it again.
+ */
+export function volunteerWithdraw(data: RescueData, rescueId: string, volunteerId: string, now: Now): boolean {
+  const at = iso(now);
+  const rescue = data.rescues[rescueId];
+  if (!mine(rescue, volunteerId) || (rescue.status !== "matched" && rescue.status !== "picked_up")) {
+    return refuse(data, "volunteerWithdraw", at, "only active rescues of this volunteer", rescue);
+  }
+  if (new Date(at).getTime() >= new Date(rescue.safeUntil).getTime()) {
+    return refuse(data, "volunteerWithdraw", at, "past the Safety Clock", rescue);
+  }
+  if (!transition(data, rescueId, "escalated", at, "volunteerWithdraw")) return false;
+  rescue.withdrawnBy = [...(rescue.withdrawnBy ?? []), volunteerId];
+  rescue.volunteerId = undefined;
+  rescue.offer = null;
+  rescue.escalatedAt = at;
+  delete data.missionProgress[rescueId];
+  notify(data, "donor", rescue.donorId, "escalated", rescue, at, {
+    volunteer: firstName(findVolunteer(volunteerId)?.name ?? ""),
+  }, { title: "rescue.notify.volunteerWithdrew.title", body: "rescue.notify.volunteerWithdrew.body" });
+  runMatching(data, rescueId, at);
   return true;
 }

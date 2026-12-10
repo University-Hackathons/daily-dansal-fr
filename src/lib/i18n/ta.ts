@@ -573,6 +573,39 @@ export const ta: PartialDictionary = {
       title: "செயலில் உள்ள பணிகள்", // TODO verify
       back: "பணிகளுக்குத் திரும்பு", // TODO verify
     },
+    mission: {
+      steps: {
+        label: "பணி படிகள்", // TODO verify
+        toDonor: "நன்கொடையாளரிடம் செல்லவும்", // TODO verify
+        handover: "வருகை & ஒப்படைப்பு", // TODO verify
+        toPoint: "தன்சல் இடத்திற்கு வழங்கவும்", // TODO verify
+        done: "முடிந்தது", // TODO verify
+      },
+      toDonor: {
+        arrive: "நான் வந்துவிட்டேன்", // TODO verify
+      },
+      handover: {
+        confirm: "பெறுதலை உறுதிசெய்", // TODO verify
+      },
+      toPoint: {
+        arrive: "இடத்தை அடைந்தேன்", // TODO verify
+        handover: "விருந்தோம்புநரிடம் ஒப்படை", // TODO verify
+      },
+      checkin: {
+        scan: "QR ஸ்கேன் செய்", // TODO verify
+        simulate: "ஸ்கேனை உருவகப்படுத்து", // TODO verify
+        submitCode: "வருகையைப் பதிவு செய்", // TODO verify
+      },
+      hurry: {
+        call: "விருந்தோம்புநரை அழை", // TODO verify
+        cantMakeIt: "வர முடியாது", // TODO verify
+      },
+      done: {
+        waiting: "வழங்கப்பட்டது! {point} உறுதிசெய்யக் காத்திருக்கிறது.", // TODO verify
+        release: "உணவு பாதுகாப்பாக வந்ததை விருந்தோம்புநர் உறுதிசெய்ததும் புள்ளிகள் வழங்கப்படும்.", // TODO verify
+        pending: "விருந்தோம்புநர் சரிபார்ப்புக்காக +{points} புள்ளிகள் நிலுவையில்", // TODO verify
+      },
+    },
     profile: {
       edit: "அமைப்பை மாற்றவும்", // TODO verify
     },

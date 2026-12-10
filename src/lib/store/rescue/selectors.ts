@@ -1,7 +1,8 @@
-import { DEMO_PERSONAS } from "@/lib/data";
+import { DEMO_PERSONAS, VOLUNTEERS } from "@/lib/data";
+import { pointsFor } from "@/lib/engine/points";
 import type { Role } from "@/lib/navigation";
 import { slClock } from "@/lib/engine/time";
-import { effectiveVolunteers } from "./actions";
+import { effectiveVolunteers, pointsEarnedOnDay, withinGrace } from "./actions";
 import { isFinal } from "./machine";
 import type { DemoNotification, HandoverLog, Rescue, RescueData, RescueStatus, StoredListing } from "./types";
 
@@ -202,3 +203,92 @@ export const adoptionsFor = (data: Pick<RescueData, "adoptions">, volunteerId: s
 /** First visit: no saved setup and not skipped. */
 export const needsVolunteerSetup = (data: Pick<RescueData, "volunteerProfile" | "volunteerSetupSkipped">) =>
   data.volunteerProfile === null && !data.volunteerSetupSkipped;
+
+/* ───────────────────────── Volunteer: active mission ───────────────────────── */
+
+/** The four steps of an active mission. */
+export const MISSION_STEPS = ["toDonor", "handover", "toPoint", "done"] as const;
+export type MissionStepId = (typeof MISSION_STEPS)[number];
+/** Inside "toPoint": travelling, checking in at the Point, handing over. */
+export type PointPhase = "travel" | "checkin" | "handover";
+
+export interface MissionState {
+  step: MissionStepId;
+  index: number;
+  pointPhase: PointPhase;
+  checkedIn: boolean;
+  donorConfirmed: boolean;
+}
+
+/**
+ * Where the volunteer is in a mission, derived from the persisted store
+ * (status, handover logs, arrivals), so a refresh lands on the same step.
+ * Null when the rescue isn't an active or finished mission of this volunteer.
+ */
+export function missionState(
+  data: Pick<RescueData, "rescues" | "handoverLogs" | "missionProgress">,
+  rescueId: string,
+  volunteerId: string = DEMO_PERSONAS.volunteer,
+): MissionState | null {
+  const rescue = data.rescues[rescueId];
+  if (!rescue || rescue.volunteerId !== volunteerId) return null;
+  const logs = data.handoverLogs.filter((h) => h.rescueId === rescueId);
+  const progress = data.missionProgress[rescueId] ?? {};
+  const checkedIn = logs.some((h) => h.kind === "checkin");
+  const donorConfirmed = logs.some((h) => h.kind === "donor_handover");
+  const pointCheckedIn = logs.some((h) => h.kind === "point_checkin");
+  const pointPhase: PointPhase = pointCheckedIn ? "handover" : progress.arrivedAtPoint ? "checkin" : "travel";
+  const at = (step: MissionStepId): MissionState => ({
+    step,
+    index: MISSION_STEPS.indexOf(step),
+    pointPhase,
+    checkedIn,
+    donorConfirmed,
+  });
+  switch (rescue.status) {
+    case "matched":
+      return at(progress.arrivedAtDonor || checkedIn ? "handover" : "toDonor");
+    case "picked_up":
+      return at("toPoint");
+    case "delivered":
+    case "confirmed":
+    case "rejected_at_hub":
+      return at("done");
+    default:
+      return null;
+  }
+}
+
+/** Points the volunteer will get when the host confirms (shown as pending; 0 until then). */
+export function pendingVolunteerPoints(data: RescueData, rescueId: string): number {
+  const rescue = data.rescues[rescueId];
+  if (!rescue?.volunteerId || rescue.status !== "delivered") return 0;
+  return pointsFor({
+    role: "volunteer",
+    outcome: "confirmed_safe",
+    onTime: withinGrace(rescue.deliveredAt, rescue.arrivesAt),
+    earnedToday: pointsEarnedOnDay(data, rescue.volunteerId, rescue.deliveredAt ?? rescue.updatedAt),
+  }).points;
+}
+
+/**
+ * On-time streak: seed streak plus this session's rescues confirmed safe and
+ * delivered on time, in order; a rejected or late one resets it.
+ * Withdrawing before the deadline ("Can't make it") never touches it.
+ */
+export function volunteerStreak(data: RescueData, volunteerId: string = DEMO_PERSONAS.volunteer): number {
+  let streak = VOLUNTEERS.find((v) => v.id === volunteerId)?.onTimeStreak ?? 0;
+  const finished = rescues(data)
+    .filter((r) => r.volunteerId === volunteerId && (r.status === "confirmed" || r.status === "rejected_at_hub"))
+    .sort((a, b) => (a.updatedAt < b.updatedAt ? -1 : 1));
+  for (const r of finished) {
+    streak = r.status === "confirmed" && withinGrace(r.deliveredAt, r.arrivesAt) ? streak + 1 : 0;
+  }
+  return streak;
+}
+
+/** Delivered by this volunteer, waiting for the host to check. */
+export const volunteerAwaitingHost = (data: RescueData, volunteerId: string = DEMO_PERSONAS.volunteer) =>
+  rescues(data)
+    .filter((r) => r.volunteerId === volunteerId && r.status === "delivered")
+    .sort(byNewest);

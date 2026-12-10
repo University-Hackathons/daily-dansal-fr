@@ -6,6 +6,7 @@ export const DONORS: Donor[] = [
   {
     id: "d-sunrise",
     name: "Sunrise Bakery",
+    address: "12 Station Lane, Moratuwa",
     owner: "Ruwan Fernando",
     type: "bakery",
     area: "Moratuwa",
@@ -17,6 +18,7 @@ export const DONORS: Donor[] = [
   {
     id: "d-lagoon",
     name: "Lagoon View Rice & Curry",
+    address: "48 Lagoon Road, Moratuwa",
     owner: "Nirmala Jayasuriya",
     type: "restaurant",
     area: "Katubedda",
@@ -28,6 +30,7 @@ export const DONORS: Donor[] = [
   {
     id: "d-galle-road",
     name: "Galle Road Kottu Corner",
+    address: "301 Galle Road, Ratmalana",
     owner: "Mohamed Rizwan",
     type: "restaurant",
     area: "Ratmalana",
@@ -39,6 +42,7 @@ export const DONORS: Donor[] = [
   {
     id: "d-seabreeze",
     name: "Seabreeze Hotel Kitchen",
+    address: "7 Beach Walk, Mount Lavinia",
     owner: "Dilani Wickramasinghe",
     type: "hotel",
     area: "Mount Lavinia",
@@ -50,6 +54,7 @@ export const DONORS: Donor[] = [
   {
     id: "d-campus",
     name: "Campus Canteen Katubedda",
+    address: "Campus Road, Katubedda",
     owner: "Sunil Rathnayake",
     type: "canteen",
     area: "Katubedda",
@@ -61,6 +66,7 @@ export const DONORS: Donor[] = [
   {
     id: "d-dehiwala-catering",
     name: "Dehiwala Home Catering",
+    address: "22 Temple Lane, Dehiwala",
     owner: "Fathima Nazeer",
     type: "caterer",
     area: "Dehiwala",

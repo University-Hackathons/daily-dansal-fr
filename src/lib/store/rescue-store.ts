@@ -7,6 +7,7 @@ import type { TranslateVars } from "@/lib/i18n/translate";
 import type { Role } from "@/lib/navigation";
 import { getDemoNow } from "./clock-store";
 import * as ops from "./rescue/actions";
+import type { MissionPlace } from "./rescue/actions";
 import { buildScenario } from "./rescue/scenarios";
 import { tick } from "./rescue/simulation";
 import type { ClockTime, Weekday } from "@/lib/data/types";
@@ -29,9 +30,14 @@ export {
   applyProfile,
   effectiveVolunteers,
   handoverFor,
+  handoverPin,
   inQuietHours,
   quietHours,
-  listingInput, type CreateListingInput, type ListingFix } from "./rescue/actions";
+  listingInput,
+  type CreateListingInput,
+  type ListingFix,
+  type MissionPlace,
+} from "./rescue/actions";
 export { SCENARIO_NAMES } from "./rescue/scenarios";
 export { SIM_ACCEPT_MINUTES, SIM_HOST_CONFIRM_MINUTES, SIM_SCAN_MINUTES } from "./rescue/simulation";
 
@@ -58,6 +64,11 @@ export interface RescueActions {
   skipVolunteerSetup: (now?: Now) => boolean;
   adoptSlot: (volunteerId: string, donorId: string, weekday: Weekday, time: ClockTime, now?: Now) => string | null;
   releaseSlot: (slotId: string, now?: Now) => boolean;
+  volunteerArrive: (rescueId: string, volunteerId: string, place: MissionPlace, now?: Now) => boolean;
+  volunteerScan: (rescueId: string, volunteerId: string, place: MissionPlace, code: string, now?: Now) => boolean;
+  volunteerConfirmPickup: (rescueId: string, volunteerId: string, checklist: HandoverChecklist, now?: Now) => boolean;
+  volunteerHandToHost: (rescueId: string, volunteerId: string, now?: Now) => boolean;
+  volunteerWithdraw: (rescueId: string, volunteerId: string, now?: Now) => boolean;
   confirmDelivery: (rescueId: string, now?: Now) => boolean;
   hostConfirm: (rescueId: string, servings: number, now?: Now) => boolean;
   hostReject: (rescueId: string, reason: RejectReason, now?: Now) => boolean;
@@ -96,6 +107,7 @@ const DATA_KEYS = [
   "volunteerProfile",
   "volunteerSetupSkipped",
   "adoptions",
+  "missionProgress",
 ] as const satisfies readonly (keyof RescueData)[];
 
 export function pickData(state: RescueData): RescueData {
@@ -134,6 +146,12 @@ export const useRescueStore = create<RescueState>()(
         adoptSlot: (volunteerId, donorId, weekday, at, now) =>
           run((d) => ops.adoptSlot(d, volunteerId, donorId, weekday, at, time(now))),
         releaseSlot: (slotId, now) => run((d) => ops.releaseSlot(d, slotId, time(now))),
+        volunteerArrive: (id, v, place, now) => run((d) => ops.volunteerArrive(d, id, v, place, time(now))),
+        volunteerScan: (id, v, place, code, now) => run((d) => ops.volunteerScan(d, id, v, place, code, time(now))),
+        volunteerConfirmPickup: (id, v, checklist, now) =>
+          run((d) => ops.volunteerConfirmPickup(d, id, v, checklist, time(now))),
+        volunteerHandToHost: (id, v, now) => run((d) => ops.volunteerHandToHost(d, id, v, time(now))),
+        volunteerWithdraw: (id, v, now) => run((d) => ops.volunteerWithdraw(d, id, v, time(now))),
         confirmDelivery: (id, now) => run((d) => ops.confirmDelivery(d, id, time(now))),
         hostConfirm: (id, servings, now) => run((d) => ops.hostConfirm(d, id, servings, time(now))),
         hostReject: (id, reason, now) => run((d) => ops.hostReject(d, id, reason, time(now))),
