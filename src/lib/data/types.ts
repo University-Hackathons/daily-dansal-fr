@@ -41,6 +41,8 @@ export type DonorType = "bakery" | "restaurant" | "hotel" | "caterer" | "canteen
 export interface Donor {
   id: string;
   name: string;
+  /** Fictional street address. */
+  address: string;
   owner: string;
   type: DonorType;
   area: Area;
@@ -82,6 +84,8 @@ export interface Volunteer {
     onTimeRate: number;
   };
   teamId: string;
+  /** Rescues in a row delivered on time and confirmed safe (before this session). */
+  onTimeStreak?: number;
 }
 
 export type PointKind = "church" | "temple" | "mosque";
@@ -89,6 +93,10 @@ export type PointKind = "church" | "temple" | "mosque";
 export interface DansalPoint {
   id: string;
   name: string;
+  /** Fictional street address. */
+  address: string;
+  /** Fictional number (calls are simulated in the prototype). */
+  phone: string;
   kind: PointKind;
   area: Area;
   location: GridPoint;

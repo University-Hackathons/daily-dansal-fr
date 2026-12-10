@@ -6,6 +6,8 @@ export const DANSAL_POINTS: DansalPoint[] = [
   {
     id: "p-st-annes",
     name: "St. Anne's Hall",
+    address: "5 Church Street, Moratuwa",
+    phone: "070 000 0101",
     kind: "church",
     area: "Moratuwa",
     location: { x: 26, y: 78 },
@@ -18,6 +20,8 @@ export const DANSAL_POINTS: DansalPoint[] = [
   {
     id: "p-sri-bodhi",
     name: "Sri Bodhi Vihara",
+    address: "19 Vihara Mawatha, Ratmalana",
+    phone: "070 000 0102",
     kind: "temple",
     area: "Ratmalana",
     location: { x: 40, y: 48 },
@@ -30,6 +34,8 @@ export const DANSAL_POINTS: DansalPoint[] = [
   {
     id: "p-masjid-kitchen",
     name: "Masjid Al-Noor Community Kitchen",
+    address: "88 Mosque Lane, Dehiwala",
+    phone: "070 000 0103",
     kind: "mosque",
     area: "Dehiwala",
     location: { x: 40, y: 18 },

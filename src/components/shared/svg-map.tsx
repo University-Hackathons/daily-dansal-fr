@@ -154,7 +154,7 @@ export function SvgMap({ donor, point, route = [], routeEnds, className }: SvgMa
               key={place.label}
               aria-hidden
               className={cn(
-                "absolute -translate-y-1/2 rounded bg-background/85 px-1.5 py-0.5 text-xs font-medium whitespace-nowrap",
+                "absolute max-w-[45%] -translate-y-1/2 truncate rounded bg-background/85 px-1.5 py-0.5 text-xs font-medium whitespace-nowrap",
                 flip ? "-translate-x-[calc(100%+0.875rem)]" : "translate-x-3.5",
               )}
               style={{ left: `${left}%`, top: `${top}%` }}

@@ -34,9 +34,20 @@ export function PageContainer({
   return (
     <div
       data-slot="page-container"
-      className={cn("mx-auto flex w-full flex-col gap-6 px-4 sm:px-6 lg:px-8", WIDTHS[width], className)}
+      className={cn(
+        // md:pb-16 lets the last row scroll clear of the floating demo clock (bottom-right).
+        "mx-auto flex w-full flex-col gap-6 px-4 sm:px-6 md:pb-16 lg:px-8",
+        WIDTHS[width],
+        className,
+      )}
     >
-      {title ? <SectionHeader title={title} description={description} action={actions} /> : null}
+      {title ? (
+        <SectionHeader
+          title={title}
+          description={description}
+          action={actions}
+        />
+      ) : null}
       {children}
     </div>
   );

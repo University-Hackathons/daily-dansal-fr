@@ -46,6 +46,8 @@ export function makePoint(overrides: Partial<DansalPoint> = {}): DansalPoint {
   return {
     id: "p-test",
     name: "Test Hall",
+    address: "1 Test Street, Moratuwa",
+    phone: "070 000 0000",
     kind: "church",
     area: "Moratuwa",
     location: { x: 10, y: 40 },

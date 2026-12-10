@@ -17,8 +17,9 @@ export const ALLOWED_TRANSITIONS: Record<RescueStatus, readonly RescueStatus[]> 
   flagged: ["listed", "cancelled", "expired"],
   no_volunteer: ["escalated", "expired"],
   escalated: ["matched", "expired"],
-  matched: ["picked_up", "expired"],
-  picked_up: ["delivered", "expired"],
+  // → escalated: the volunteer said "Can't make it" before the deadline.
+  matched: ["picked_up", "escalated", "expired"],
+  picked_up: ["delivered", "escalated", "expired"],
   delivered: ["confirmed", "rejected_at_hub"],
   confirmed: [],
   rejected_at_hub: [],
