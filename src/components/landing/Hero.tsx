@@ -1,6 +1,8 @@
 "use client";
 
+import type { ReactNode } from "react";
 import Link from "next/link";
+import { FlaskConicalIcon, MousePointerClickIcon, SmartphoneIcon, type LucideIcon } from "lucide-react";
 import { GUIDED_DEMO_HREF, POINTS_HREF, landingSectionIds } from "@/components/landing/sections";
 import { StatusBadge, type RescueStatus } from "@/components/shared/status-badge";
 import { buttonVariants } from "@/components/ui/button";
@@ -15,6 +17,43 @@ const PREVIEW_STEPS: { label: TranslationKey; status: RescueStatus }[] = [
   { label: "landing.hero.previewPicked", status: "picked_up" },
   { label: "landing.hero.previewConfirmed", status: "confirmed" },
 ];
+
+/** One donation end to end, no login, synthetic data: what reviewers need first. */
+function ReviewerNote() {
+  const t = useT();
+  const line = (Icon: LucideIcon, children: ReactNode) => (
+    <li className="flex gap-2.5">
+      <Icon aria-hidden className="mt-0.5 size-4 shrink-0 text-primary" />
+      <span>{children}</span>
+    </li>
+  );
+  return (
+    <section
+      aria-labelledby="reviewer-note-title"
+      className="max-w-prose rounded-xl border border-border bg-muted/50 p-4"
+    >
+      <h2 id="reviewer-note-title" className="mb-2 text-sm font-semibold text-foreground">
+        {t("landing.hero.reviewerTitle")}
+      </h2>
+      <ul className="flex flex-col gap-2 text-sm text-muted-foreground">
+        {line(
+          MousePointerClickIcon,
+          <>
+            {t("landing.hero.reviewerStart")}{" "}
+            <Link
+              href={`#${landingSectionIds.roles}`}
+              className="font-medium text-primary underline underline-offset-4"
+            >
+              {t("landing.hero.reviewerRole")}
+            </Link>
+          </>,
+        )}
+        {line(SmartphoneIcon, t("landing.hero.reviewerNoLogin"))}
+        {line(FlaskConicalIcon, t("landing.hero.reviewerSynthetic"))}
+      </ul>
+    </section>
+  );
+}
 
 export const Hero = () => {
   const t = useT();
@@ -63,6 +102,7 @@ export const Hero = () => {
               {t("landing.hero.pointsLink")}
             </Link>
           </p>
+          <ReviewerNote />
         </div>
 
         <div className="relative hidden w-full items-center justify-center sm:mx-auto sm:flex sm:max-w-[420px] md:mx-0 md:max-w-full">

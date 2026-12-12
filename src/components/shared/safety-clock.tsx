@@ -14,8 +14,6 @@ import { useT } from "@/lib/i18n/use-t";
 import { cn } from "@/lib/utils";
 
 /** Minutes left at which screen readers hear a warning. */
-export const ANNOUNCE_AT_MINUTES = [HURRY_THRESHOLD_MINUTES, 15] as const;
-
 const STATUS_STYLE: Record<
   SafetyStatus,
   { icon: typeof TimerIcon; pill: string; ring: string }

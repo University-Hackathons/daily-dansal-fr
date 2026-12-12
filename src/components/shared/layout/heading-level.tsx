@@ -10,3 +10,11 @@ import { createContext, useContext } from "react";
 export const PageHeadingLevel = createContext<"h1" | "h2">("h1");
 
 export const usePageHeadingLevel = () => useContext(PageHeadingLevel);
+
+/**
+ * True inside AppShell. Workspace page titles keep one visual size (text-2xl)
+ * whether they are the h1 (detail pages) or an h2; public pages use text-3xl.
+ */
+export const InAppShell = createContext(false);
+
+export const useInAppShell = () => useContext(InAppShell);

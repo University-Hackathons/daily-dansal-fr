@@ -10,5 +10,3 @@ export const MEDIA = {
   /** Desktop and up. */
   lg: `(min-width: ${BREAKPOINTS.lg}px)`,
 } as const;
-
-export type Breakpoint = "mobile" | "tablet" | "desktop";

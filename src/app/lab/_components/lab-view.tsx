@@ -6,6 +6,7 @@ import {
   AlertTriangleIcon,
   ArrowLeftIcon,
   BanIcon,
+  SearchXIcon,
   CheckCircle2Icon,
   ClockIcon,
   FlaskConicalIcon,
@@ -71,6 +72,7 @@ import {
 } from "@/lib/engine";
 import { useT } from "@/lib/i18n/use-t";
 import { cn } from "@/lib/utils";
+import { EmptyState } from "@/components/shared/empty-state";
 import { LevelBadge, type Tone } from "./level-badge";
 import { ScoreBreakdown } from "./score-breakdown";
 
@@ -381,10 +383,12 @@ export function LabView() {
                       <p className="font-semibold">{t("lab.matches.blocked")}</p>
                     </div>
                   ) : top.length === 0 ? (
-                    <div className="rounded-lg bg-muted p-4">
-                      <p className="font-semibold">{t("lab.matches.none")}</p>
-                      <p className="text-sm text-muted-foreground">{t("lab.matches.noneBody")}</p>
-                    </div>
+                    <EmptyState
+                      icon={SearchXIcon}
+                      title={t("lab.matches.none")}
+                      description={t("lab.matches.noneBody")}
+                      className="py-6"
+                    />
                   ) : (
                     <>
                       <p className="text-sm text-muted-foreground">

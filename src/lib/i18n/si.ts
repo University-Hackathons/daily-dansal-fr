@@ -571,11 +571,8 @@ export const si: PartialDictionary = {
   },
   common: {
     appName: "Daily Dansal",
-    why: "ඇයි?", // TODO verify
     close: "වසන්න", // TODO verify
     more: "තවත්", // TODO verify
-    loading: "පූරණය වෙමින්", // TODO verify
-    comingSoon: "ළඟදීම", // TODO verify
     openMenu: "මෙනුව විවෘත කරන්න", // TODO verify
     closeMenu: "මෙනුව වසන්න", // TODO verify
     skipToContent: "ප්‍රධාන අන්තර්ගතයට යන්න", // TODO verify
@@ -607,9 +604,6 @@ export const si: PartialDictionary = {
     signedOut: "නික්මුණා.", // TODO verify
     viewingAs: "ලෙස බලමින්", // TODO verify
     backToLanding: "Daily Dansal ගැන", // TODO verify
-    placeholderTitle: "මෙම තිරය ළඟදීම", // TODO verify
-    placeholderBody:
-      "පිරිසැලසුම, සංචාලනය සහ භූමිකා මාරුව ක්‍රියා කරයි. විශේෂාංගය පසු පියවරකදී ගොඩනැගේ.", // TODO verify
     nav: {
       home: "මුල් පිටුව", // TODO verify
       newListing: "නව ලැයිස්තුව", // TODO verify
@@ -623,9 +617,6 @@ export const si: PartialDictionary = {
       broadcast: "නිවේදනය", // TODO verify
       history: "ඉතිහාසය", // TODO verify
     },
-  },
-  home: {
-    placeholder: "Daily Dansal — මූලාකෘතිය ළඟදීම", // TODO verify
   },
   ribbon: {
     label: "මූලාකෘතිය · කෘත්‍රිම දත්ත · AI අනුකරණය", // TODO verify
@@ -907,7 +898,6 @@ export const si: PartialDictionary = {
         label: "ලැයිස්තුගත කිරීමේ පියවර", // TODO verify
         stepOf: "පියවර {current} / {total}", // TODO verify
         done: "නිමයි", // TODO verify
-        current: "වත්මන් පියවර", // TODO verify
       },
       back: "ආපසු", // TODO verify
       next: "ඊළඟ", // TODO verify
@@ -949,7 +939,6 @@ export const si: PartialDictionary = {
         allergens: "විය හැකි අසාත්මිකතා", // TODO verify
         allergensHint: "ආහාරයේ තිබිය හැකි සෑම අසාත්මිකතාවක්ම සලකුණු කරන්න.", // TODO verify
         confirm: "අසාත්මිකතා නිවැරදි බව මම තහවුරු කරමි", // TODO verify
-        redraft: "නැවත කෙටුම්පත් කරන්න", // TODO verify
       },
       safety: {
         title: "ආහාර ආරක්ෂාව", // TODO verify
@@ -959,9 +948,6 @@ export const si: PartialDictionary = {
         notes: "එකතු කිරීමේ සටහන් (විකල්ප)", // TODO verify
         notesPlaceholder: "උදා: පිටුපස දොරෙන් රුවන්ගෙන් අහන්න", // TODO verify
         preview: "ආරක්ෂක ඔරලෝසු පෙරදසුන", // TODO verify
-        safeUntil: "{time} දක්වා ආරක්ෂිතයි", // TODO verify
-        minutesLeft: "විනාඩි {minutes}ක් ඉතිරියි", // TODO verify
-        expired: "දැනටමත් ආරක්ෂිත වේලාව ඉක්මවා ඇත", // TODO verify
       },
       errors: {
         capture: "ඡායාරූපයක්, හඬ සටහනක් හෝ කෙටි විස්තරයක් එක් කරන්න.", // TODO verify
@@ -975,11 +961,6 @@ export const si: PartialDictionary = {
         cookedExpired: "එම ආහාරය දැනටමත් ආරක්ෂිත වේලාව ඉක්මවා ඇති නිසා ලැයිස්තුගත කළ නොහැක.", // TODO verify
         notesLong: "එකතු කිරීමේ සටහන් අකුරු 200ට අඩුවෙන් තබන්න.", // TODO verify
         summary: "කරුණාකර සලකුණු කළ ක්ෂේත්‍ර නිවැරදි කරන්න ({count}).", // TODO verify
-      },
-      screen: {
-        title: "මෙම ලැයිස්තුව තවම සජීවී කළ නොහැක", // TODO verify
-        check: "ලැයිස්තුගත කිරීමට පෙර සත්කාරකයෙකු මෙය පරීක්ෂා කළ යුතුය:", // TODO verify
-        block: "ආහාර ආරක්ෂක නීතියක් මෙම ලැයිස්තුව නැවැත්වුවා:", // TODO verify
       },
       live: "ලැයිස්තුව සජීවීයි. බේරාගන්නෙකු සොයමින්…", // TODO verify
     },
@@ -1009,8 +990,6 @@ export const si: PartialDictionary = {
       match: {
         title: "මෙම ගැළපීම ඇයි?", // TODO verify
         score: "ගැළපීමේ ලකුණු {score}/100", // TODO verify
-        volunteer: "ස්වේච්ඡා සේවකයා", // TODO verify
-        point: "දන්සල් ස්ථානය", // TODO verify
         waiting: "ලැයිස්තුව සජීවී වූ විගස ගැළපීම ආරම්භ වේ.", // TODO verify
         factors: "ලකුණු විස්තරය", // TODO verify
         panel: "ගැළපීමේ විස්තර", // TODO verify
@@ -1150,7 +1129,6 @@ export const si: PartialDictionary = {
     safeUntil: "{time} දක්වා ආරක්ෂිතයි", // TODO verify
     minutesLeft: "මිනිත්තු {minutes} ක් ඉතිරියි", // TODO verify
     expiredAgo: "මිනිත්තු {minutes} කට පෙර කල් ඉකුත් විය", // TODO verify
-    locked: "අගුළු දමා ඇත: ගැළපිය නොහැක.", // TODO verify
     status: {
       safe: "ආරක්ෂිතයි", // TODO verify
       hurry: "ඉක්මන් කරන්න", // TODO verify
@@ -1381,7 +1359,6 @@ export const si: PartialDictionary = {
       current: "වත්මන් මෙහෙයුම", // TODO verify
       backList: "සක්‍රිය මෙහෙයුම් වෙත ආපසු", // TODO verify
       title: "සක්‍රිය මෙහෙයුම්", // TODO verify
-      back: "මෙහෙයුම් වෙත ආපසු", // TODO verify
     },
     mission: {
       summary: {
@@ -2085,7 +2062,6 @@ export const si: PartialDictionary = {
       description: "සෑම ස්වේච්ඡා සේවක සහ දන්සල් ස්ථාන යුගලයක්ම 100 න් ලකුණු කර ඇත.", // TODO verify
       rank: "ශ්‍රේණිය", // TODO verify
       volunteer: "ස්වේච්ඡා සේවකයා", // TODO verify
-      point: "දන්සල් ස්ථානය", // TODO verify
       score: "ලකුණු", // TODO verify
       breakdown: "ලකුණු විස්තරය", // TODO verify
       trip: "මිනිත්තු {minutes} ගමන · {time} ට පැමිණේ", // TODO verify
@@ -2145,6 +2121,11 @@ export const si: PartialDictionary = {
       signIn: "පිවිසෙන්න", // TODO verify
     },
     hero: {
+      reviewerTitle: "සමාලෝචකයින් සඳහා", // TODO verify
+      reviewerStart: "ලැයිස්තුගත කිරීමේ සිට බලපෑම් ප්‍රතිචාරය දක්වා එක් පරිත්‍යාගයක් අනුගමනය කිරීමට “මඟ පෙන්වන ආදර්ශනය අරඹන්න” ඔබන්න.", // TODO verify
+      reviewerRole: "නැතහොත් ඔබම ගවේෂණය කිරීමට භූමිකාවක් තෝරන්න.", // TODO verify
+      reviewerNoLogin: "පිවිසීමක් හෝ ස්ථාපනයක් අවශ්‍ය නැත. දුරකථනය, ටැබ්ලටය හෝ ලැප්ටොප් එකෙහි ක්‍රියා කරයි.", // TODO verify
+      reviewerSynthetic: "සියලු පුද්ගලයින්, ස්ථාන සහ අංක කෘත්‍රිම වන අතර “AI” පැහැදිලි, පරීක්ෂා කළ හැකි නීති මගින් අනුකරණය කෙරේ.", // TODO verify
       eyebrow: "කොළඹ–මොරටුව · ආරක්ෂිත ඉතිරි ආහාර", // TODO verify
       title: "අද රාත්‍රියේ ඉතිරිය, හෙට බෙදාගන්නා ආහාර වේල.", // TODO verify
       description: "Daily Dansal ප්‍රදේශයේ ව්‍යාපාරවල ආරක්ෂිත ඉතිරි පිසූ ආහාර, දැනටමත් ඒ මඟින් ගමන් කරන ස්වේච්ඡා සේවකයන් හරහා, සැමට විවෘත දන්සල් ස්ථාන වෙත, පැය 2ක ආරක්ෂිත කාලය තුළ ලබා දෙයි.", // TODO verify
@@ -2206,11 +2187,6 @@ export const si: PartialDictionary = {
       resources: "සම්පත්", // TODO verify
       points: "අද රෑ දන්සල් ස්ථාන", // TODO verify
     },
-  },
-  demo: {
-    title: "මඟ පෙන්වන ආදර්ශනය", // TODO verify
-    description: "එක් පරිත්‍යාගයක් ලැයිස්තුගත කිරීමේ සිට ගැළපීම, රැගෙන යාම සහ බලපෑම දක්වා අනුගමනය කරන්න. මඟ පෙන්වන ගමන පසු පියවරකදී ගොඩනැගේ.", // TODO verify
-    backHome: "මුල් පිටුවට ආපසු", // TODO verify
   },
   auth: {
     backHome: "මුල් පිටුවට ආපසු", // TODO verify

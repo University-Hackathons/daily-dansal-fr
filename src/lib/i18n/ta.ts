@@ -571,11 +571,8 @@ export const ta: PartialDictionary = {
   },
   common: {
     appName: "Daily Dansal",
-    why: "ஏன்?", // TODO verify
     close: "மூடு", // TODO verify
     more: "மேலும்", // TODO verify
-    loading: "ஏற்றுகிறது", // TODO verify
-    comingSoon: "விரைவில்", // TODO verify
     openMenu: "மெனுவைத் திற", // TODO verify
     closeMenu: "மெனுவை மூடு", // TODO verify
     skipToContent: "முதன்மை உள்ளடக்கத்திற்குச் செல்", // TODO verify
@@ -607,9 +604,6 @@ export const ta: PartialDictionary = {
     signedOut: "வெளியேறினீர்கள்.", // TODO verify
     viewingAs: "இவராகப் பார்க்கிறீர்கள்", // TODO verify
     backToLanding: "Daily Dansal பற்றி", // TODO verify
-    placeholderTitle: "இந்தத் திரை விரைவில் வரும்", // TODO verify
-    placeholderBody:
-      "தளவமைப்பு, வழிசெலுத்தல் மற்றும் பங்கு மாற்றம் செயல்படுகின்றன. இந்த அம்சம் பிந்தைய கட்டத்தில் உருவாக்கப்படும்.", // TODO verify
     nav: {
       home: "முகப்பு", // TODO verify
       newListing: "புதிய பட்டியல்", // TODO verify
@@ -623,9 +617,6 @@ export const ta: PartialDictionary = {
       broadcast: "அறிவிப்பு", // TODO verify
       history: "வரலாறு", // TODO verify
     },
-  },
-  home: {
-    placeholder: "Daily Dansal — முன்மாதிரி விரைவில்", // TODO verify
   },
   ribbon: {
     label: "முன்மாதிரி · செயற்கை தரவு · AI உருவகப்படுத்தப்பட்டது", // TODO verify
@@ -907,7 +898,6 @@ export const ta: PartialDictionary = {
         label: "பட்டியலிடும் படிகள்", // TODO verify
         stepOf: "படி {current} / {total}", // TODO verify
         done: "முடிந்தது", // TODO verify
-        current: "தற்போதைய படி", // TODO verify
       },
       back: "பின்", // TODO verify
       next: "அடுத்து", // TODO verify
@@ -949,7 +939,6 @@ export const ta: PartialDictionary = {
         allergens: "சாத்தியமான ஒவ்வாமைகள்", // TODO verify
         allergensHint: "உணவில் இருக்கக்கூடிய ஒவ்வொரு ஒவ்வாமையையும் குறியிடுங்கள்.", // TODO verify
         confirm: "ஒவ்வாமைகள் சரியானவை என உறுதிசெய்கிறேன்", // TODO verify
-        redraft: "மீண்டும் வரை", // TODO verify
       },
       safety: {
         title: "உணவுப் பாதுகாப்பு", // TODO verify
@@ -959,9 +948,6 @@ export const ta: PartialDictionary = {
         notes: "சேகரிப்புக் குறிப்புகள் (விருப்பம்)", // TODO verify
         notesPlaceholder: "எ.கா. பின்கதவில் ருவனைக் கேளுங்கள்", // TODO verify
         preview: "பாதுகாப்புக் கடிகார முன்னோட்டம்", // TODO verify
-        safeUntil: "{time} வரை பாதுகாப்பானது", // TODO verify
-        minutesLeft: "{minutes} நிமி மீதம்", // TODO verify
-        expired: "ஏற்கனவே பாதுகாப்பான நேரம் கடந்துவிட்டது", // TODO verify
       },
       errors: {
         capture: "ஒரு புகைப்படம், குரல் குறிப்பு அல்லது சிறு விவரத்தைச் சேர்க்கவும்.", // TODO verify
@@ -975,11 +961,6 @@ export const ta: PartialDictionary = {
         cookedExpired: "அந்த உணவின் பாதுகாப்பான நேரம் ஏற்கனவே கடந்துவிட்டதால் பட்டியலிட முடியாது.", // TODO verify
         notesLong: "சேகரிப்புக் குறிப்புகளை 200 எழுத்துகளுக்குள் வையுங்கள்.", // TODO verify
         summary: "குறியிடப்பட்ட புலங்களைத் திருத்துங்கள் ({count}).", // TODO verify
-      },
-      screen: {
-        title: "இந்தப் பட்டியலை இன்னும் வெளியிட முடியாது", // TODO verify
-        check: "பட்டியலிடும் முன் ஒரு விருந்தோம்புநர் இதைச் சரிபார்க்க வேண்டும்:", // TODO verify
-        block: "ஒரு உணவுப் பாதுகாப்பு விதி இந்தப் பட்டியலை நிறுத்தியது:", // TODO verify
       },
       live: "பட்டியல் வெளியானது. மீட்பவரைத் தேடுகிறது…", // TODO verify
     },
@@ -1009,8 +990,6 @@ export const ta: PartialDictionary = {
       match: {
         title: "ஏன் இந்தப் பொருத்தம்?", // TODO verify
         score: "பொருத்த மதிப்பெண் {score}/100", // TODO verify
-        volunteer: "தன்னார்வலர்", // TODO verify
-        point: "தன்சல் இடம்", // TODO verify
         waiting: "பட்டியல் வெளியானதும் பொருத்தம் தொடங்கும்.", // TODO verify
         factors: "மதிப்பெண் விவரம்", // TODO verify
         panel: "பொருத்த விவரங்கள்", // TODO verify
@@ -1150,7 +1129,6 @@ export const ta: PartialDictionary = {
     safeUntil: "{time} வரை பாதுகாப்பானது", // TODO verify
     minutesLeft: "{minutes} நிமிடங்கள் மீதம்", // TODO verify
     expiredAgo: "{minutes} நிமிடங்களுக்கு முன் காலாவதியானது", // TODO verify
-    locked: "பூட்டப்பட்டது: பொருத்த முடியாது.", // TODO verify
     status: {
       safe: "பாதுகாப்பானது", // TODO verify
       hurry: "விரைவு", // TODO verify
@@ -1381,7 +1359,6 @@ export const ta: PartialDictionary = {
       current: "தற்போதைய பணி", // TODO verify
       backList: "செயலில் உள்ள பணிகளுக்குத் திரும்பு", // TODO verify
       title: "செயலில் உள்ள பணிகள்", // TODO verify
-      back: "பணிகளுக்குத் திரும்பு", // TODO verify
     },
     mission: {
       summary: {
@@ -2085,7 +2062,6 @@ export const ta: PartialDictionary = {
       description: "ஒவ்வொரு தன்னார்வலர் மற்றும் தன்சல் மைய இணையும் 100 க்கு மதிப்பெண் பெற்றுள்ளது.", // TODO verify
       rank: "தரம்", // TODO verify
       volunteer: "தன்னார்வலர்", // TODO verify
-      point: "தன்சல் மையம்", // TODO verify
       score: "மதிப்பெண்", // TODO verify
       breakdown: "மதிப்பெண் விவரம்", // TODO verify
       trip: "{minutes} நிமிடப் பயணம் · {time} மணிக்கு வருகை", // TODO verify
@@ -2145,6 +2121,11 @@ export const ta: PartialDictionary = {
       signIn: "உள்நுழை", // TODO verify
     },
     hero: {
+      reviewerTitle: "மதிப்பாய்வாளர்களுக்கு", // TODO verify
+      reviewerStart: "பட்டியலிடுதல் முதல் தாக்க பின்னூட்டம் வரை ஒரு நன்கொடையைப் பின்தொடர “வழிகாட்டப்பட்ட காட்சியைத் தொடங்கு” என்பதை அழுத்தவும்.", // TODO verify
+      reviewerRole: "அல்லது நீங்களே ஆராய ஒரு பங்கைத் தேர்ந்தெடுக்கவும்.", // TODO verify
+      reviewerNoLogin: "உள்நுழைவு அல்லது நிறுவல் தேவையில்லை. தொலைபேசி, டேப்லெட் அல்லது மடிக்கணினியில் வேலை செய்யும்.", // TODO verify
+      reviewerSynthetic: "அனைத்து நபர்கள், இடங்கள் மற்றும் எண்கள் செயற்கையானவை; “AI” தெளிவான, சோதிக்கக்கூடிய விதிகளால் உருவகப்படுத்தப்படுகிறது.", // TODO verify
       eyebrow: "கொழும்பு–மொரட்டுவை · பாதுகாப்பான மீதி உணவு", // TODO verify
       title: "இன்றிரவின் மீதி, நாளைய பகிர்ந்த உணவு.", // TODO verify
       description: "Daily Dansal உள்ளூர் வணிகங்களின் பாதுகாப்பான மீதி சமைத்த உணவை, ஏற்கனவே அவ்வழியே பயணிக்கும் தன்னார்வலர்கள் மூலம், அனைவருக்கும் திறந்த தன்சல் மையங்களுக்கு, 2 மணி நேர பாதுகாப்புக் காலத்திற்குள் சேர்க்கிறது.", // TODO verify
@@ -2206,11 +2187,6 @@ export const ta: PartialDictionary = {
       resources: "வளங்கள்", // TODO verify
       points: "இன்றிரவு தன்சல் மையங்கள்", // TODO verify
     },
-  },
-  demo: {
-    title: "வழிகாட்டப்பட்ட காட்சி", // TODO verify
-    description: "ஒரு நன்கொடையைப் பட்டியலிடுவதிலிருந்து பொருத்தம், சேகரிப்பு மற்றும் தாக்கம் வரை பின்தொடருங்கள். வழிகாட்டப்பட்ட பயணம் பிந்தைய கட்டத்தில் உருவாக்கப்படும்.", // TODO verify
-    backHome: "முகப்புப் பக்கத்திற்குத் திரும்பு", // TODO verify
   },
   auth: {
     backHome: "முகப்புக்குத் திரும்பு", // TODO verify

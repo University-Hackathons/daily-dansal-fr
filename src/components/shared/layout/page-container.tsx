@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { SectionHeader } from "@/components/shared/section-header";
-import { usePageHeadingLevel } from "./heading-level";
+import { useInAppShell, usePageHeadingLevel } from "./heading-level";
 import { cn } from "@/lib/utils";
 
 const WIDTHS = {
@@ -38,6 +38,7 @@ export function PageContainer({
   children,
 }: PageContainerProps) {
   const level = usePageHeadingLevel();
+  const inAppShell = useInAppShell();
   return (
     <div
       data-slot="page-container"
@@ -52,6 +53,7 @@ export function PageContainer({
         <SectionHeader
           title={title}
           as={titleAs ?? level}
+          titleClassName={inAppShell ? "text-2xl" : undefined}
           description={description}
           action={actions}
         />

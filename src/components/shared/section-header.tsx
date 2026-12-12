@@ -10,6 +10,8 @@ export interface SectionHeaderProps {
   as?: "h1" | "h2" | "h3";
   id?: string;
   className?: string;
+  /** Extra classes for the heading itself, e.g. to keep a fixed visual size. */
+  titleClassName?: string;
 }
 
 export function SectionHeader({
@@ -19,6 +21,7 @@ export function SectionHeader({
   as: Heading = "h2",
   id,
   className,
+  titleClassName,
 }: SectionHeaderProps) {
   return (
     <div
@@ -33,6 +36,7 @@ export function SectionHeader({
             Heading === "h1" && "text-3xl",
             Heading === "h2" && "text-2xl",
             Heading === "h3" && "text-lg",
+            titleClassName,
           )}
         >
           {title}

@@ -90,8 +90,6 @@ export const volunteerSetupSchema = z
     }
   });
 
-export type VolunteerSetup = z.infer<typeof volunteerSetupSchema>;
-
 /** Order of fields for "focus the first error". */
 export const VOLUNTEER_SETUP_FIELDS: (keyof VolunteerSetupValues)[] = [
   "vehicle",
