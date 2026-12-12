@@ -72,7 +72,7 @@ export function AppShell({
         />
         <div
           id="main"
-          className="flex w-full min-w-0 flex-1 flex-col gap-4 bg-background py-4 text-foreground max-md:pb-[calc(var(--bottom-nav-offset)+1rem)] lg:gap-6 lg:py-6"
+          className="flex w-full min-w-0 flex-1 flex-col gap-4 bg-background py-4 text-foreground max-md:pb-[calc(var(--bottom-nav-offset)+var(--task-panel-h,0px)+1rem)] md:pb-[calc(var(--task-panel-h,0px)+1rem)] lg:gap-6 lg:pt-6 lg:pb-[calc(var(--task-panel-h,0px)+1.5rem)]"
         >
           {children}
         </div>

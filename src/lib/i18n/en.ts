@@ -3,6 +3,272 @@
  * `si.ts` and `ta.ts` may omit keys; missing keys fall back to English.
  */
 export const en = {
+  guidedDemo: {
+    steps: {
+      end: {
+        body: "Listing → match → collection → impact, in about 30 minutes of demo time. Press Finish to end.",
+        title: "One donation, end to end",
+      },
+      sms: {
+        body: "Kamala's shared basic phone gets a simple SMS when the Point is open. No app, no account, no questions asked.",
+        title: "Anyone can receive food",
+      },
+      impact: {
+        body: "Meals served at the Point and waste avoided, with a thank-you, ready to share. Never who ate them.",
+        title: "Ruwan sees the impact",
+      },
+      hostCheck: {
+        body: "The buns have arrived. The host checks time, packaging and look. Points are released only after this check.",
+        title: "St. Anne's checks on arrival",
+      },
+      mission: {
+        body: "She accepted. A code check-in and a short checklist at each end keep the handover safe and on record.",
+        title: "Collect and deliver",
+      },
+      offer: {
+        body: "A short detour on her commute, with a pickup time and how hard the pickup will be.",
+        title: "Hashini gets the offer",
+      },
+      whyMatch: {
+        body: "The offer goes to Hashini, already riding this way. Every simulated score shows its reasons.",
+        title: "Why this match?",
+      },
+      safetyClock: {
+        body: "Cooked food at room temperature is safe for 2 hours (WHO Five Keys). When the clock runs out, the listing locks.",
+        title: "The Safety Clock",
+      },
+      quickList: {
+        body: "A voice note or photo becomes a draft (AI simulated). Safety is decided by rules, never by AI.",
+        title: "Speak, snap or type",
+      },
+      donorHome: {
+        body: "Ruwan has buns left over. Listing them takes under a minute, from his phone.",
+        title: "Closing time at Sunrise Bakery",
+      },
+    },
+    end: "End demo",
+    finish: "Finish",
+    next: "Next",
+    back: "Back",
+    progress: "Step {n} of {total}",
+  },
+  usability: {
+    demo: {
+      play: "Play guided demo",
+      hint: "Steps through one donation across all four sides, for the video. Resets the demo data.",
+      title: "Guided demo",
+    },
+    results: {
+      phase: {
+        done: "Complete",
+        feedback: "Waiting for feedback",
+        intro2: "In progress",
+        running: "In progress",
+        intro1: "Not started",
+      },
+      outcome: {
+        not_reached: "– not reached",
+        skipped: "✗ skipped",
+        self: "✓ (said done)",
+        auto: "✓",
+      },
+      cols: {
+        status: "Status",
+        ease: "Ease",
+        stuck: "Stuck",
+        errors: "Errors",
+        time: "Time (min)",
+        tasks: "Tasks",
+        scenario: "Scenario 2",
+        device: "Device",
+        role: "Role",
+        date: "Date",
+        participant: "Code",
+      },
+      summary: "{done}/{total} tasks · {time} min · {errors} errors · {stuck} stuck",
+      emptyBody: "Sessions appear here as soon as one starts.",
+      empty: "No sessions yet",
+      cleared: "Results cleared",
+      clearConfirm: "Delete for good",
+      clearBody: "This deletes every session on this device (total: {count}) for good. Export the CSV first if you need it.",
+      clearTitle: "Clear all results?",
+      clear: "Clear results",
+      exported: "Exported {count} sessions",
+      export: "Export CSV",
+      label: "Real test data — collected with consent, no names.",
+      hint: "Every session run on this device. The CSV has one row per task.",
+      title: "Test results",
+      link: "View results",
+    },
+    sus: {
+      items: {
+        q10: "I needed to learn a lot of things before I could get going with this app.",
+        q9: "I felt very confident using the app.",
+        q8: "I found the app very cumbersome to use.",
+        q7: "I would imagine that most people would learn to use this app very quickly.",
+        q6: "I thought there was too much inconsistency in this app.",
+        q5: "I found the various functions in this app were well integrated.",
+        q4: "I think that I would need the support of a technical person to be able to use this app.",
+        q3: "I thought the app was easy to use.",
+        q2: "I found the app unnecessarily complex.",
+        q1: "I think that I would like to use this app frequently.",
+      },
+      agree: "strongly agree",
+      disagree: "strongly disagree",
+      toggleHint: "Optional, about 2 minutes.",
+      toggle: "Add the System Usability Scale (10 questions)",
+    },
+    feedback: {
+      errors: {
+        susItem: "Please answer this one.",
+        sus: "Please answer all 10 questions, or untick the questionnaire.",
+        long: "Please keep it under 1000 characters.",
+        ease: "Choose a number from 1 to 5.",
+      },
+      backToTest: "Back to the test page",
+      notYetBody: "Start a session on the test page and finish its tasks first.",
+      notYet: "No session waiting for feedback",
+      thanksBody: "Your answers are saved on this device with your code only.",
+      thanks: "Thank you for your time",
+      submit: "Send feedback",
+      noNames: "Please don't write names or phone numbers.",
+      liked: "What did you like?",
+      confusing: "What was confusing?",
+      easeHigh: "very easy",
+      easeLow: "very hard",
+      ease: "Overall, how easy was it?",
+      hint: "There are no wrong answers: we're testing the app, not you.",
+      title: "Your feedback",
+    },
+    panel: {
+      expand: "Show task",
+      collapse: "Hide task",
+      toFeedback: "Give feedback",
+      allDoneBody: "Thank you! Last step: a few quick questions.",
+      allDone: "All tasks done",
+      autoDone: "{task} done",
+      skip: "Skip task",
+      stuck: "I'm stuck",
+      done: "Done",
+      start: "Start task",
+      notStarted: "ready",
+      progress: "Scenario {n} · task {i} of {total}",
+      startScenario: "Start scenario {n}",
+      scenario: "Scenario {n}",
+      label: "Usability test {code}",
+    },
+    tasks: {
+      offline_volunteer: {
+        E2: {
+          hint: "Settings (gear icon) → switch off \"Simulate offline\".",
+          title: "Get back online and check the acceptance went through.",
+        },
+        E1: {
+          hint: "The offer is on the Missions page. The app saves it on the phone.",
+          title: "As Hashini, with no data, accept the kottu offer.",
+        },
+      },
+      no_volunteer: {
+        E3: {
+          hint: "Look for \"Can you collect?\" on the host's Tonight page.",
+          title: "As St. Anne's Hall, agree to collect the buns yourselves.",
+        },
+        E2: {
+          hint: "The \"Still looking…\" card has the options.",
+          title: "Ask for more help now, without waiting.",
+        },
+        E1: {
+          hint: "Open the 90-bun listing from the donor home page.",
+          title: "Find out what's happening with Sunrise's 90 buns.",
+        },
+      },
+      unsafe_listing: {
+        E2: {
+          hint: "Open the flagged buns and confirm each item the safety check asks about.",
+          title: "Get the custard buns published.",
+        },
+        E1: {
+          hint: "Open the flagged raw fish listing from the donor home page.",
+          title: "Find out why the raw fish can't be shared, and where it could go instead.",
+        },
+      },
+      normal: {
+        T5: {
+          hint: "Try the notification, or Impact in the donor menu.",
+          title: "As Sunrise Bakery, find the impact card for this donation.",
+        },
+        T4: {
+          hint: "Look for the arrival check on the host's Tonight page.",
+          title: "As St. Anne's Hall, check the food on arrival and confirm it.",
+        },
+        T3: {
+          hint: "Open the mission under \"Active\". The demo code for each check-in is shown on the screen.",
+          title: "Pick the buns up at Sunrise and deliver them to St. Anne's Hall.",
+        },
+        T2: {
+          hint: "Offers are on the volunteer's Missions page.",
+          title: "As Hashini, accept the offer to collect those buns.",
+        },
+        T1: {
+          hint: "Start from \"List surplus food\" on the donor home page.",
+          title: "As Sunrise Bakery, list tonight's leftover buns.",
+        },
+      },
+    },
+    scenarios: {
+      offline_volunteer: {
+        description: "Hashini has no data. Take the kottu offer anyway and make sure it goes through.",
+        title: "Volunteer offline",
+      },
+      no_volunteer: {
+        description: "Nobody can take Sunrise's 90 buns. Get them to a Dansal Point before the clock runs out.",
+        title: "No volunteer accepts",
+      },
+      unsafe_listing: {
+        description: "Two of Sunrise's listings were stopped by the safety rules. Find out why and sort them out.",
+        title: "Unsafe listing",
+      },
+      normal: {
+        description: "List tonight's surplus, get it collected and see the impact.",
+        title: "Scenario 1 · Normal",
+      },
+    },
+    devices: {
+      laptop: "Laptop",
+      tablet: "Tablet",
+      phone: "Phone",
+    },
+    roles: {
+      public: "General public",
+      host: "Dansal Point host",
+      volunteer: "Volunteer",
+      donor: "Donor",
+    },
+    setup: {
+      errors: {
+        consent: "Confirm the participant agreed.",
+        scenario: "Choose scenario 2.",
+        device: "Choose the device.",
+        role: "Choose the tester's role.",
+        code: "Use a code like P01 (P and up to 3 digits).",
+      },
+      startedHint: "Press \"Start scenario 1\" on the task card.",
+      started: "Session {code} started",
+      submit: "Start session",
+      consent: "The participant agreed to take part. Only the code, role, device, timings and their answers are saved.",
+      scenario: "Scenario 2 (exception)",
+      device: "Device",
+      role: "Tester's role",
+      codeHint: "For example P01. Never a name.",
+      code: "Participant code",
+      hint: "Fill this in with the participant, then hand over the device.",
+      title: "New session",
+    },
+    end: "End session",
+    active: "Session {code} is in progress. The task card is at the bottom of the screen.",
+    description: "Run a moderated session or play the guided demo. Results stay on this device.",
+    title: "Usability testing",
+  },
   network: {
     settings: {
       offlineHint: "Volunteer actions wait in an outbox until you switch this off.",

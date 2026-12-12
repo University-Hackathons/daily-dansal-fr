@@ -132,7 +132,7 @@ export function TonightView() {
 
       <CollectRequests />
 
-      <section aria-labelledby="host-incoming" className="flex flex-col gap-3">
+      <section aria-labelledby="host-incoming" className="flex flex-col gap-3" data-tour="host-incoming">
         <h3 id="host-incoming" className="text-lg font-semibold">
           {t("host.tonight.incoming")}
         </h3>

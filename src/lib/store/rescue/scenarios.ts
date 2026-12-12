@@ -1,6 +1,6 @@
 // Synthetic data for prototype — not real people
 import { addMinutes } from "@/lib/engine/time";
-import { DEMO_PERSONAS, SAMPLE_LISTINGS } from "@/lib/data";
+import { DEMO_PERSONAS, SAMPLE_LISTINGS, VOLUNTEERS } from "@/lib/data";
 import {
   adoptRescue,
   confirmDelivery,
@@ -87,8 +87,29 @@ const TONIGHT: Step[] = [
 const SCENARIOS: Record<ScenarioName, { start: string; steps: Step[]; unread?: boolean }> = {
   tonight: { start: at("18:30"), steps: TONIGHT },
   empty: { start: at("20:00"), steps: [] },
-  /** Scenario 1: the seeded evening; follow one donation end to end. */
-  happy_path: { start: at("18:30"), steps: TONIGHT },
+  /**
+   * Scenario 1 (usability test, guided demo): the seeded evening without the
+   * kottu offer, and Tharindu has used his 6 notifications this week (his own
+   * cap). So the listing the participant makes as Sunrise is offered to
+   * Hashini, and "Why this match?" says why Tharindu wasn't asked.
+   */
+  happy_path: {
+    start: at("18:30"),
+    steps: [
+      ...TONIGHT.filter((s) => s.at !== at("19:58")),
+      {
+        at: at("20:00"),
+        run: (data) => {
+          const tharindu = VOLUNTEERS.find((v) => v.id === "v-tharindu")!;
+          const now = data.volunteerActivity[tharindu.id] ?? {
+            offersToday: tharindu.offersToday,
+            notificationsThisWeek: tharindu.notificationsThisWeek,
+          };
+          data.volunteerActivity[tharindu.id] = { ...now, notificationsThisWeek: tharindu.weeklyNotificationCap };
+        },
+      },
+    ],
+  },
   /**
    * Scenario 2a: two listings Sunrise can't publish as they are:
    * - 19:50 raw fish at room temperature → blocked (only fix or withdraw; compost suggested);

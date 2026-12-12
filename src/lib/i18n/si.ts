@@ -7,6 +7,272 @@ import type { PartialDictionary } from "./types";
  * match across languages (they are fictional proper nouns).
  */
 export const si: PartialDictionary = {
+  guidedDemo: {
+    steps: {
+      end: {
+        body: "ලැයිස්තුව → ගැළපීම → එකතු කිරීම → බලපෑම, ආදර්ශන කාලයෙන් මිනිත්තු 30 ක් පමණ තුළ. අවසන් කිරීමට අවසන් කරන්න ඔබන්න.", // TODO verify
+        title: "එක් පරිත්‍යාගයක්, මුල සිට අග දක්වා", // TODO verify
+      },
+      sms: {
+        body: "ස්ථානය විවෘත වූ විට Kamala ගේ බෙදාගත් සරල දුරකථනයට සරල SMS එකක් ලැබේ. යෙදුමක්, ගිණුමක් හෝ ප්‍රශ්න නැහැ.", // TODO verify
+        title: "ඕනෑම කෙනෙකුට ආහාර ලැබිය හැකියි", // TODO verify
+      },
+      impact: {
+        body: "ස්ථානයේ සේවය කළ ආහාර වේල් සහ වළක්වාගත් අපතේ යාම, ස්තූතියක් සමඟ, බෙදාගැනීමට සූදානම්. කවුරු කෑවාදැයි කිසිවිටෙක නොවේ.", // TODO verify
+        title: "Ruwan බලපෑම දකී", // TODO verify
+      },
+      hostCheck: {
+        body: "බනිස් පැමිණ ඇත. සත්කාරකයා කාලය, ඇසුරුම සහ පෙනුම පරීක්ෂා කරයි. ලකුණු නිකුත් වන්නේ මෙම පරීක්ෂාවෙන් පසුව පමණි.", // TODO verify
+        title: "St. Anne's පැමිණි විට පරීක්ෂා කරයි", // TODO verify
+      },
+      mission: {
+        body: "ඇය පිළිගත්තා. එක් එක් කෙළවරේ කේත පිවිසුමක් සහ කෙටි පිරික්සුම් ලැයිස්තුවක් භාරදීම ආරක්ෂිතව වාර්තාගත කරයි.", // TODO verify
+        title: "එකතු කර භාර දෙන්න", // TODO verify
+      },
+      offer: {
+        body: "ඇගේ ගමනේ කෙටි අතුරු මාර්ගයක්, රැගෙන යාමේ වේලාව සහ එය කොතරම් අපහසුද යන්න සමඟ.", // TODO verify
+        title: "Hashini ට ඉල්ලීම ලැබේ", // TODO verify
+      },
+      whyMatch: {
+        body: "ඉල්ලීම දැනටමත් මෙම මාර්ගයේ යන Hashini වෙත යයි. සෑම අනුකරණ ලකුණක්ම එහි හේතු පෙන්වයි.", // TODO verify
+        title: "මෙම ගැළපීම ඇයි?", // TODO verify
+      },
+      safetyClock: {
+        body: "කාමර උෂ්ණත්වයේ පිසූ ආහාර පැය 2 ක් ආරක්ෂිතයි (WHO Five Keys). ඔරලෝසුව අවසන් වූ විට ලැයිස්තුව අගුළු වැටේ.", // TODO verify
+        title: "ආරක්ෂිත ඔරලෝසුව", // TODO verify
+      },
+      quickList: {
+        body: "හඬ සටහනක් හෝ ඡායාරූපයක් කෙටුම්පතක් බවට පත්වේ (AI අනුකරණය). ආරක්ෂාව තීරණය කරන්නේ නීති මඟින් මිස AI මඟින් නොවේ.", // TODO verify
+        title: "කතා කරන්න, ඡායාරූපයක් ගන්න හෝ ටයිප් කරන්න", // TODO verify
+      },
+      donorHome: {
+        body: "Ruwan ළඟ බනිස් ඉතිරි වී ඇත. ඒවා ලැයිස්තු කිරීමට ඔහුගේ දුරකථනයෙන් මිනිත්තුවකට අඩු කාලයක් ගතවේ.", // TODO verify
+        title: "Sunrise Bakery හි වසන වේලාව", // TODO verify
+      },
+    },
+    end: "ආදර්ශනය අවසන් කරන්න", // TODO verify
+    finish: "අවසන් කරන්න", // TODO verify
+    next: "ඊළඟ", // TODO verify
+    back: "ආපසු", // TODO verify
+    progress: "පියවර {total} න් {n}", // TODO verify
+  },
+  usability: {
+    demo: {
+      play: "මඟපෙන්වන ආදර්ශනය වාදනය කරන්න", // TODO verify
+      hint: "වීඩියෝව සඳහා, පැති හතරම හරහා එක් පරිත්‍යාගයක් පියවරෙන් පියවර පෙන්වයි. ආදර්ශන දත්ත යළි සකසයි.", // TODO verify
+      title: "මඟපෙන්වන ආදර්ශනය", // TODO verify
+    },
+    results: {
+      phase: {
+        done: "සම්පූර්ණයි", // TODO verify
+        feedback: "ප්‍රතිචාර බලාපොරොත්තුවෙන්", // TODO verify
+        intro2: "ක්‍රියාත්මකයි", // TODO verify
+        running: "ක්‍රියාත්මකයි", // TODO verify
+        intro1: "ආරම්භ කර නැත", // TODO verify
+      },
+      outcome: {
+        not_reached: "– ළඟා නොවුණා", // TODO verify
+        skipped: "✗ මඟහැරියා", // TODO verify
+        self: "✓ (අවසන් යැයි කීවා)", // TODO verify
+        auto: "✓", // TODO verify
+      },
+      cols: {
+        status: "තත්ත්වය", // TODO verify
+        ease: "පහසුව", // TODO verify
+        stuck: "හිරවීම්", // TODO verify
+        errors: "දෝෂ", // TODO verify
+        time: "කාලය (මිනි.)", // TODO verify
+        tasks: "කාර්ය", // TODO verify
+        scenario: "අවස්ථාව 2", // TODO verify
+        device: "උපාංගය", // TODO verify
+        role: "භූමිකාව", // TODO verify
+        date: "දිනය", // TODO verify
+        participant: "කේතය", // TODO verify
+      },
+      summary: "කාර්ය {done}/{total} · මිනිත්තු {time} · දෝෂ {errors} · හිරවීම් {stuck}", // TODO verify
+      emptyBody: "සැසියක් ආරම්භ වූ විගස මෙහි පෙනේ.", // TODO verify
+      empty: "තවම සැසි නැහැ", // TODO verify
+      cleared: "ප්‍රතිඵල මැකිණි", // TODO verify
+      clearConfirm: "ස්ථිරවම මකන්න", // TODO verify
+      clearBody: "මෙය මෙම උපාංගයෙන් සැසි {count} ක් ස්ථිරවම මකයි. අවශ්‍ය නම් පළමුව CSV අපනයනය කරන්න.", // TODO verify
+      clearTitle: "සියලු ප්‍රතිඵල මකන්නද?", // TODO verify
+      clear: "ප්‍රතිඵල මකන්න", // TODO verify
+      exported: "සැසි {count} ක් අපනයනය කළා", // TODO verify
+      export: "CSV අපනයනය", // TODO verify
+      label: "සැබෑ පරීක්ෂණ දත්ත — කැමැත්ත සහිතව එකතු කළ, නම් නැත.", // TODO verify
+      hint: "මෙම උපාංගයේ ධාවනය කළ සෑම සැසියක්ම. CSV හි කාර්යයකට එක් පේළියක් ඇත.", // TODO verify
+      title: "පරීක්ෂණ ප්‍රතිඵල", // TODO verify
+      link: "ප්‍රතිඵල බලන්න", // TODO verify
+    },
+    sus: {
+      items: {
+        q10: "මෙම යෙදුම සමඟ ඉදිරියට යාමට පෙර මට බොහෝ දේ ඉගෙන ගැනීමට සිදු විය.", // TODO verify
+        q9: "යෙදුම භාවිතයේදී මට ඉතා විශ්වාසයක් දැනුණි.", // TODO verify
+        q8: "මට යෙදුම භාවිතය ඉතා අපහසු බව පෙනුණි.", // TODO verify
+        q7: "බොහෝ දෙනා මෙම යෙදුම ඉතා ඉක්මනින් භාවිතයට ඉගෙන ගනු ඇතැයි මම සිතමි.", // TODO verify
+        q6: "මෙම යෙදුමේ නොගැළපීම් වැඩිපුර ඇතැයි මම සිතුවෙමි.", // TODO verify
+        q5: "මෙම යෙදුමේ විවිධ කාර්යයන් හොඳින් ඒකාබද්ධ වී ඇති බව මට පෙනුණි.", // TODO verify
+        q4: "මෙම යෙදුම භාවිතයට මට තාක්ෂණික පුද්ගලයෙකුගේ සහාය අවශ්‍ය වනු ඇතැයි සිතමි.", // TODO verify
+        q3: "යෙදුම භාවිතයට පහසු යැයි මම සිතුවෙමි.", // TODO verify
+        q2: "මට යෙදුම අනවශ්‍ය ලෙස සංකීර්ණ බව පෙනුණි.", // TODO verify
+        q1: "මම මෙම යෙදුම නිතර භාවිත කිරීමට කැමති යැයි සිතමි.", // TODO verify
+      },
+      agree: "දැඩි ලෙස එකඟයි", // TODO verify
+      disagree: "දැඩි ලෙස එකඟ නොවේ", // TODO verify
+      toggleHint: "විකල්ප, මිනිත්තු 2 ක් පමණ.", // TODO verify
+      toggle: "පද්ධති භාවිත පහසුව පරිමාණය එක් කරන්න (ප්‍රශ්න 10)", // TODO verify
+    },
+    feedback: {
+      errors: {
+        susItem: "කරුණාකර මෙයට පිළිතුරු දෙන්න.", // TODO verify
+        sus: "කරුණාකර ප්‍රශ්න 10 ටම පිළිතුරු දෙන්න, නැතහොත් ප්‍රශ්නාවලියේ සලකුණ ඉවත් කරන්න.", // TODO verify
+        long: "කරුණාකර අකුරු 1000 ට අඩුවෙන් තබන්න.", // TODO verify
+        ease: "1 සිට 5 දක්වා අංකයක් තෝරන්න.", // TODO verify
+      },
+      backToTest: "පරීක්ෂණ පිටුවට ආපසු", // TODO verify
+      notYetBody: "පරීක්ෂණ පිටුවේ සැසියක් අරඹා පළමුව එහි කාර්ය අවසන් කරන්න.", // TODO verify
+      notYet: "ප්‍රතිචාර බලාපොරොත්තු වන සැසියක් නැහැ", // TODO verify
+      thanksBody: "ඔබේ පිළිතුරු ඔබේ කේතය සමඟ පමණක් මෙම උපාංගයේ සුරැකිණි.", // TODO verify
+      thanks: "ඔබේ කාලයට ස්තූතියි", // TODO verify
+      submit: "ප්‍රතිචාර යවන්න", // TODO verify
+      noNames: "කරුණාකර නම් හෝ දුරකථන අංක ලියන්න එපා.", // TODO verify
+      liked: "ඔබ කැමති වූයේ කුමකටද?", // TODO verify
+      confusing: "ව්‍යාකූල වූයේ කුමක්ද?", // TODO verify
+      easeHigh: "ඉතා පහසු", // TODO verify
+      easeLow: "ඉතා අපහසු", // TODO verify
+      ease: "සමස්තයක් ලෙස, එය කොතරම් පහසු වුණාද?", // TODO verify
+      hint: "වැරදි පිළිතුරු නැහැ: අපි පරීක්ෂා කරන්නේ යෙදුම මිස ඔබ නොවේ.", // TODO verify
+      title: "ඔබේ ප්‍රතිචාර", // TODO verify
+    },
+    panel: {
+      expand: "කාර්යය පෙන්වන්න", // TODO verify
+      collapse: "කාර්යය සඟවන්න", // TODO verify
+      toFeedback: "ප්‍රතිචාර දෙන්න", // TODO verify
+      allDoneBody: "ස්තූතියි! අවසාන පියවර: ඉක්මන් ප්‍රශ්න කිහිපයක්.", // TODO verify
+      allDone: "සියලු කාර්ය අවසන්", // TODO verify
+      autoDone: "{task} අවසන්", // TODO verify
+      skip: "කාර්යය මඟහරින්න", // TODO verify
+      stuck: "මට හිරවුණා", // TODO verify
+      done: "අවසන්", // TODO verify
+      start: "කාර්යය අරඹන්න", // TODO verify
+      notStarted: "සූදානම්", // TODO verify
+      progress: "අවස්ථාව {n} · කාර්යය {total} න් {i}", // TODO verify
+      startScenario: "අවස්ථාව {n} අරඹන්න", // TODO verify
+      scenario: "අවස්ථාව {n}", // TODO verify
+      label: "භාවිත පරීක්ෂාව {code}", // TODO verify
+    },
+    tasks: {
+      offline_volunteer: {
+        E2: {
+          hint: "සැකසුම් (ගියර් අයිකනය) → \"නොබැඳි බව අනුකරණය\" අක්‍රිය කරන්න.", // TODO verify
+          title: "නැවත සබැඳි වී පිළිගැනීම සාර්ථක වූ බව පරීක්ෂා කරන්න.", // TODO verify
+        },
+        E1: {
+          hint: "ඉල්ලීම මෙහෙයුම් පිටුවේ ඇත. යෙදුම එය දුරකථනයේ සුරකියි.", // TODO verify
+          title: "දත්ත නොමැතිව Hashini ලෙස, කොත්තු ඉල්ලීම පිළිගන්න.", // TODO verify
+        },
+      },
+      no_volunteer: {
+        E3: {
+          hint: "සත්කාරකයාගේ අද රෑ පිටුවේ \"ඔබට එකතු කළ හැකිද?\" සොයන්න.", // TODO verify
+          title: "St. Anne's Hall ලෙස, බනිස් ඔබම එකතු කිරීමට එකඟ වන්න.", // TODO verify
+        },
+        E2: {
+          hint: "\"තවමත් සොයමින්…\" කාඩ්පතේ විකල්ප ඇත.", // TODO verify
+          title: "බලා නොසිට දැන්ම තවත් උදව් ඉල්ලන්න.", // TODO verify
+        },
+        E1: {
+          hint: "පරිත්‍යාගශීලී මුල් පිටුවෙන් බනිස් 90 ලැයිස්තුව විවෘත කරන්න.", // TODO verify
+          title: "Sunrise හි බනිස් 90 ට සිදුවන්නේ කුමක්දැයි සොයන්න.", // TODO verify
+        },
+      },
+      unsafe_listing: {
+        E2: {
+          hint: "සලකුණු කළ බනිස් විවෘත කර ආරක්ෂණ පරීක්ෂාව අසන එක් එක් කරුණ තහවුරු කරන්න.", // TODO verify
+          title: "කස්ටඩ් බනිස් ප්‍රකාශ කරන්න.", // TODO verify
+        },
+        E1: {
+          hint: "පරිත්‍යාගශීලී මුල් පිටුවෙන් සලකුණු කළ අමු මාළු ලැයිස්තුව විවෘත කරන්න.", // TODO verify
+          title: "අමු මාළු බෙදාගත නොහැක්කේ ඇයිදැයි සහ ඒ වෙනුවට කොහෙට යා හැකිදැයි සොයන්න.", // TODO verify
+        },
+      },
+      normal: {
+        T5: {
+          hint: "දැනුම්දීම, හෝ පරිත්‍යාගශීලී මෙනුවේ බලපෑම උත්සාහ කරන්න.", // TODO verify
+          title: "Sunrise Bakery ලෙස, මෙම පරිත්‍යාගයේ බලපෑම් කාඩ්පත සොයන්න.", // TODO verify
+        },
+        T4: {
+          hint: "සත්කාරකයාගේ අද රෑ පිටුවේ පැමිණීමේ පරීක්ෂාව සොයන්න.", // TODO verify
+          title: "St. Anne's Hall ලෙස, පැමිණි ආහාර පරීක්ෂා කර තහවුරු කරන්න.", // TODO verify
+        },
+        T3: {
+          hint: "\"සක්‍රිය\" යටතේ මෙහෙයුම විවෘත කරන්න. එක් එක් පිවිසුම සඳහා ආදර්ශන කේතය තිරයේ පෙන්වයි.", // TODO verify
+          title: "Sunrise වෙතින් බනිස් රැගෙන St. Anne's Hall වෙත භාර දෙන්න.", // TODO verify
+        },
+        T2: {
+          hint: "ඉල්ලීම් ස්වේච්ඡා සේවකයාගේ මෙහෙයුම් පිටුවේ ඇත.", // TODO verify
+          title: "Hashini ලෙස, එම බනිස් එකතු කිරීමේ ඉල්ලීම පිළිගන්න.", // TODO verify
+        },
+        T1: {
+          hint: "පරිත්‍යාගශීලී මුල් පිටුවේ \"ඉතිරි ආහාර ලැයිස්තු කරන්න\" වෙතින් අරඹන්න.", // TODO verify
+          title: "Sunrise Bakery ලෙස, අද රෑ ඉතිරි බනිස් ලැයිස්තු කරන්න.", // TODO verify
+        },
+      },
+    },
+    scenarios: {
+      offline_volunteer: {
+        description: "Hashini ට දත්ත නැහැ. කෙසේ හෝ කොත්තු ඉල්ලීම පිළිගෙන එය යැවෙන බව තහවුරු කරන්න.", // TODO verify
+        title: "ස්වේච්ඡා සේවකයා නොබැඳිව", // TODO verify
+      },
+      no_volunteer: {
+        description: "Sunrise හි බනිස් 90 කිසිවෙකුට ගත නොහැකියි. කාලය අවසන් වීමට පෙර දන්සල් ස්ථානයකට යවන්න.", // TODO verify
+        title: "ස්වේච්ඡා සේවකයෙකු එකඟ නොවේ", // TODO verify
+      },
+      unsafe_listing: {
+        description: "Sunrise හි ලැයිස්තු දෙකක් ආරක්ෂණ නීති මඟින් නතර කළා. ඇයිදැයි සොයා ඒවා විසඳන්න.", // TODO verify
+        title: "අනාරක්ෂිත ලැයිස්තුව", // TODO verify
+      },
+      normal: {
+        description: "අද රෑ ඉතිරි ආහාර ලැයිස්තු කර, එකතු කරවා, බලපෑම බලන්න.", // TODO verify
+        title: "අවස්ථාව 1 · සාමාන්‍ය", // TODO verify
+      },
+    },
+    devices: {
+      laptop: "ලැප්ටොප්", // TODO verify
+      tablet: "ටැබ්ලටය", // TODO verify
+      phone: "දුරකථනය", // TODO verify
+    },
+    roles: {
+      public: "සාමාන්‍ය ජනතාව", // TODO verify
+      host: "දන්සල් ස්ථාන සත්කාරක", // TODO verify
+      volunteer: "ස්වේච්ඡා සේවක", // TODO verify
+      donor: "පරිත්‍යාගශීලී", // TODO verify
+    },
+    setup: {
+      errors: {
+        consent: "සහභාගිවන්නා එකඟ වූ බව තහවුරු කරන්න.", // TODO verify
+        scenario: "අවස්ථාව 2 තෝරන්න.", // TODO verify
+        device: "උපාංගය තෝරන්න.", // TODO verify
+        role: "පරීක්ෂකයාගේ භූමිකාව තෝරන්න.", // TODO verify
+        code: "P01 වැනි කේතයක් භාවිත කරන්න (P සහ ඉලක්කම් 3ක් දක්වා).", // TODO verify
+      },
+      startedHint: "කාර්ය කාඩ්පතේ \"අවස්ථාව 1 අරඹන්න\" ඔබන්න.", // TODO verify
+      started: "{code} සැසිය ආරම්භ විය", // TODO verify
+      submit: "සැසිය අරඹන්න", // TODO verify
+      consent: "සහභාගිවන්නා සහභාගී වීමට එකඟ විය. කේතය, භූමිකාව, උපාංගය, කාල සහ ඔවුන්ගේ පිළිතුරු පමණක් සුරැකේ.", // TODO verify
+      scenario: "අවස්ථාව 2 (ව්‍යතිරේකය)", // TODO verify
+      device: "උපාංගය", // TODO verify
+      role: "පරීක්ෂකයාගේ භූමිකාව", // TODO verify
+      codeHint: "උදා: P01. කිසිවිටෙක නමක් නොවේ.", // TODO verify
+      code: "සහභාගිවන්නාගේ කේතය", // TODO verify
+      hint: "සහභාගිවන්නා සමඟ මෙය පුරවා, පසුව උපාංගය භාර දෙන්න.", // TODO verify
+      title: "නව සැසියක්", // TODO verify
+    },
+    end: "සැසිය අවසන් කරන්න", // TODO verify
+    active: "{code} සැසිය ක්‍රියාත්මකයි. කාර්ය කාඩ්පත තිරයේ පහළින් ඇත.", // TODO verify
+    description: "මෙහෙයවන ලද සැසියක් ධාවනය කරන්න හෝ මඟපෙන්වන ආදර්ශනය වාදනය කරන්න. ප්‍රතිඵල මෙම උපාංගයේ පමණක් රැඳේ.", // TODO verify
+    title: "භාවිතයේ පහසුව පරීක්ෂාව", // TODO verify
+  },
   network: {
     settings: {
       offlineHint: "මෙය අක්‍රිය කරන තුරු ස්වේච්ඡා ක්‍රියා පිටතට යන පෙට්ටියේ රැඳේ.", // TODO verify

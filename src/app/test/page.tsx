@@ -1,6 +1,12 @@
-import { DemoPlaceholder } from "./_components/demo-placeholder";
+import type { Metadata } from "next";
+import { TestLanding } from "@/components/usability/test-landing";
+import { translate } from "@/lib/i18n/translate";
 
-/** Guided demo entry point (linked from the landing page). Built in a later step. */
-export default function GuidedDemoPage() {
-  return <DemoPlaceholder />;
+export const metadata: Metadata = {
+  title: `${translate("en", "usability.title")} · ${translate("en", "common.appName")}`,
+};
+
+/** Usability testing (moderated sessions) and the guided demo for the video. */
+export default function TestPage() {
+  return <TestLanding />;
 }
