@@ -187,11 +187,11 @@ describe("test scenarios", () => {
     ]);
   });
 
-  it("happy_path matches the seeded evening", () => {
+  it("happy_path: a new Sunrise listing is offered to Hashini, not Tharindu (at his weekly cap)", () => {
     store().loadScenario("happy_path");
-    const statuses = Object.values(store().rescues).map((r) => r.status);
-    store().loadScenario("tonight");
-    expect(Object.values(store().rescues).map((r) => r.status)).toEqual(statuses);
+    expect(volunteerOffers(store())).toHaveLength(0);
+    const id = list(sample("l-buns", { cookedAt: at("19:50") }), at("20:01"));
+    expect(rescue(id).offer).toMatchObject({ volunteerId: "v-hashini", pointId: "p-st-annes" });
   });
 });
 

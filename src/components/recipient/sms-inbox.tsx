@@ -102,7 +102,7 @@ export function SmsInbox() {
           </p>
 
           <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-            <Card className="gap-0 py-0">
+            <Card className="gap-0 py-0" data-tour="sms-thread">
               <CardHeader className="flex flex-wrap items-center justify-between gap-2 border-b py-4">
                 <CardTitle className="text-base">{t("sms.thread.title", { point: point?.name ?? "" })}</CardTitle>
                 <p className="text-sm text-muted-foreground">

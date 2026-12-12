@@ -349,3 +349,16 @@
     break-inside: avoid;
   }
 }
+
+/* Usability-test task panel (components/usability/task-panel.tsx).
+   --shell-nav-h: the phone bottom navigation, when a role workspace shows one.
+   --task-panel-h: the panel's height, set while it is on screen, so the demo
+   clock and the page's bottom padding move above it. */
+:root {
+  --shell-nav-h: 0px;
+}
+@media (width < 48rem) {
+  :root:has([data-slot="bottom-nav"]) {
+    --shell-nav-h: calc(4rem + 1px + env(safe-area-inset-bottom));
+  }
+}

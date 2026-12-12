@@ -255,6 +255,7 @@ export function QuickListForm() {
 
   return (
     <form
+      data-tour="quick-list"
       noValidate
       onSubmit={(event) => {
         event.preventDefault();

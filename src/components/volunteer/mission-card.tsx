@@ -67,7 +67,7 @@ export function MissionCard({
   const titleId = `mission-${rescue.id}`;
 
   return (
-    <Card aria-labelledby={titleId} className="@container">
+    <Card aria-labelledby={titleId} className="@container" data-tour="mission-offer">
       <CardHeader className="gap-2">
         <CardTitle
           id={titleId}

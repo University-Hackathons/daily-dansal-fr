@@ -142,7 +142,9 @@ export function ImpactCardView({ id }: { id: string }) {
     <PageContainer>
       <BackLink label={t("impact.card.back")} />
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <ShareCard ref={cardRef} impact={impact} donorName={donorName} />
+        <div data-tour="impact-card" className="min-w-0">
+          <ShareCard ref={cardRef} impact={impact} donorName={donorName} />
+        </div>
         <Card>
           <CardContent className="flex flex-col gap-4">
             <h2 className="font-semibold">{t("impact.card.shareTitle")}</h2>

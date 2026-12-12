@@ -3,6 +3,9 @@
 import { Suspense, type ReactNode } from "react";
 import { MotionConfig } from "motion/react";
 import { DemoRuntime, RoleNotificationToasts } from "@/components/shared/demo-runtime";
+import { CoachMarks } from "@/components/usability/coach-marks";
+import { TaskPanel } from "@/components/usability/task-panel";
+import { TestRuntime } from "@/components/usability/test-runtime";
 import { NetworkRuntime } from "@/components/shared/network-runtime";
 import { OfflineBanner } from "@/components/shared/offline-banner";
 import { SettingsPanel } from "@/components/shared/settings-panel";
@@ -25,6 +28,9 @@ export function Providers({ children }: { children: ReactNode }) {
           <Suspense>
             <RoleNotificationToasts />
             <NetworkRuntime />
+            <TestRuntime />
+            <TaskPanel />
+            <CoachMarks />
           </Suspense>
           <OfflineBanner />
           {children}

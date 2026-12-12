@@ -50,7 +50,7 @@ export function DonorDashboard() {
                 <h3 className="text-xl font-semibold">{t("donor.dashboard.cta.title")}</h3>
                 <p className="max-w-prose text-muted-foreground">{t("donor.dashboard.cta.body")}</p>
               </div>
-              <Link href="/donor/new" className={cn(buttonVariants({ size: "lg" }), "h-12 self-start px-6 text-base @lg:self-auto")}>
+              <Link href="/donor/new" data-tour="donor-new" className={cn(buttonVariants({ size: "lg" }), "h-12 self-start px-6 text-base @lg:self-auto")}>
                 {t("donor.dashboard.cta.button")}
               </Link>
             </CardContent>

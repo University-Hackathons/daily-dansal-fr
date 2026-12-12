@@ -606,7 +606,7 @@ export function ActiveMission({ id }: { id: string }) {
   return (
     <PageContainer>
       <BackLink label={t("volunteer.active.backList")} />
-      <header className="flex flex-col gap-2">
+      <header className="flex flex-col gap-2" data-tour="mission-header">
         <h2 className="text-2xl font-semibold tracking-tight">
           <Route rescue={rescue} t={t} />
         </h2>

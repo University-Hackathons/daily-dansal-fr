@@ -192,11 +192,13 @@ export function DonorRescueDetail({ id }: { id: string }) {
       ) : null}
 
       {volunteer ? (
-        <WhyThisMatch
-          score={rescue.matchScore ?? offer?.score}
-          factors={rescue.matchFactors ?? offer?.factors}
-          reasons={rescue.matchReasons ?? offer?.reasons ?? []}
-        />
+        <div data-tour="why-match">
+          <WhyThisMatch
+            score={rescue.matchScore ?? offer?.score}
+            factors={rescue.matchFactors ?? offer?.factors}
+            reasons={rescue.matchReasons ?? offer?.reasons ?? []}
+          />
+        </div>
       ) : null}
     </div>
   );
@@ -208,7 +210,7 @@ export function DonorRescueDetail({ id }: { id: string }) {
     >
       <BackLink label={t("donor.rescue.back")} />
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_22rem] lg:grid-rows-[repeat(7,auto)_1fr] lg:gap-6">
-        <div className="min-w-0 lg:col-start-1">
+        <div className="min-w-0 lg:col-start-1" data-tour="safety-clock">
           <SafetyClock cookedAt={listing.cookedAt} storage={listing.storage} size="lg" />
         </div>
 
