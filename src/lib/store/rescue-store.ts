@@ -3,6 +3,7 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { useShallow } from "zustand/react/shallow";
 import type { QuizAnswers } from "@/lib/engine/gamification";
+import type { ThanksNote } from "@/lib/engine/impact";
 import type { MatchResult } from "@/lib/engine/matching";
 import type { TranslateVars } from "@/lib/i18n/translate";
 import type { Role } from "@/lib/navigation";
@@ -75,7 +76,9 @@ export interface RescueActions {
   volunteerHandToHost: (rescueId: string, volunteerId: string, now?: Now) => boolean;
   volunteerWithdraw: (rescueId: string, volunteerId: string, now?: Now) => boolean;
   confirmDelivery: (rescueId: string, now?: Now) => boolean;
-  hostConfirm: (rescueId: string, servings: number, now?: Now, checks?: HostChecks) => boolean;
+  hostConfirm: (rescueId: string, servings: number, now?: Now, checks?: HostChecks, thanks?: ThanksNote) => boolean;
+  /** Show (or hide) a donor's business on the Zero-Waste Wall. */
+  setWallOptIn: (donorId: string, show: boolean) => void;
   hostReject: (rescueId: string, reason: RejectReason, now?: Now, checks?: HostChecks) => boolean;
   broadcastSms: (pointId: string, input: ops.BroadcastInput, now?: Now) => string | null;
   /** A reply typed on the shared basic phone; returns the automatic answer's id. */
@@ -122,6 +125,7 @@ const DATA_KEYS = [
   "streakPublic",
   "quizPassed",
   "badgesSeen",
+  "wallOptIn",
   "eventLog",
   "volunteerActivity",
   "holds",
@@ -174,7 +178,8 @@ export const useRescueStore = create<RescueState>()(
         volunteerHandToHost: (id, v, now) => run((d) => ops.volunteerHandToHost(d, id, v, time(now))),
         volunteerWithdraw: (id, v, now) => run((d) => ops.volunteerWithdraw(d, id, v, time(now))),
         confirmDelivery: (id, now) => run((d) => ops.confirmDelivery(d, id, time(now))),
-        hostConfirm: (id, servings, now, checks) => run((d) => ops.hostConfirm(d, id, servings, time(now), checks)),
+        hostConfirm: (id, servings, now, checks, thanks) => run((d) => ops.hostConfirm(d, id, servings, time(now), checks, thanks)),
+        setWallOptIn: (donorId, show) => run((d) => ops.setWallOptIn(d, donorId, show)),
         hostReject: (id, reason, now, checks) => run((d) => ops.hostReject(d, id, reason, time(now), checks)),
         broadcastSms: (pointId, input, now) => run((d) => ops.broadcastSms(d, pointId, input, time(now))),
         phoneReply: (text, now) => run((d) => ops.phoneReply(d, text, time(now))),

@@ -1,3 +1,4 @@
+import type { ThanksNote } from "@/lib/engine/impact";
 import type { Area, ClockTime, Listing, Vehicle, Weekday } from "@/lib/data/types";
 import type { Allergen, DietTag, FoodItem } from "@/lib/engine/draft";
 import type { Explanation } from "@/lib/engine/explain";
@@ -104,6 +105,8 @@ export interface Rescue {
   rejectReason?: RejectReason;
   /** Rejected at the hub: the team reviews what happened (no blame, no points). */
   needsReview?: boolean;
+  /** The host's preset, anonymous thank-you line (set on confirm). */
+  thanks?: ThanksNote;
 }
 
 /** "time" = expired (past the Safety Clock). */
@@ -322,6 +325,8 @@ export interface RescueData {
   quizPassed: Record<string, string>;
   /** Badges a person has already been told about (for the unlock toast). */
   badgesSeen: Record<string, string[]>;
+  /** Donors who chose to appear on the Zero-Waste Wall (off by default). */
+  wallOptIn: Record<string, boolean>;
   eventLog: EventLogEntry[];
   volunteerActivity: Record<string, VolunteerActivity>;
   holds: StandingHold[];

@@ -12,8 +12,7 @@ import { useT } from "@/lib/i18n/use-t";
 import { getDemoNow } from "@/lib/store/clock-store";
 import { freezesLeft, useRescueHydrated, useRescueStore, volunteerStreakInfo } from "@/lib/store/rescue-store";
 import { cn } from "@/lib/utils";
-
-const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"] as const;
+import { MONTH_KEYS as MONTHS } from "@/hooks/use-date-labels";
 
 /**
  * Hashini's kept-promise streak: +1 per on-time mission the host confirmed;

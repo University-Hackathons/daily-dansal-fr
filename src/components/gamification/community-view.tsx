@@ -14,9 +14,9 @@ import { LEAGUE_MIN_MISSIONS } from "@/lib/engine/gamification";
 import { useT } from "@/lib/i18n/use-t";
 import { leagueTable, neighbourhoodProgress, useRescueStore, volunteerStreak } from "@/lib/store/rescue-store";
 import { areaKey } from "@/components/volunteer/labels";
+import { ThisMonthHere } from "@/components/impact/this-month-here";
+import { MONTH_KEYS as MONTHS } from "@/hooks/use-date-labels";
 import { ProgressRing } from "./progress-ring";
-
-const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"] as const;
 const num = (n: number) => n.toLocaleString("en");
 
 function QualifyTip() {
@@ -143,6 +143,7 @@ export function CommunityView() {
               </CardContent>
             </Card>
           </div>
+          <ThisMonthHere />
           <p className="max-w-prose text-sm text-muted-foreground">
             {t("community.recipientsNote")}{" "}
             <Link href="/community/rules" className="font-medium text-primary underline underline-offset-4">

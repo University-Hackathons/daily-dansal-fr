@@ -30,6 +30,7 @@ export function emptyData(scenario: ScenarioName = "empty", generation = 0): Res
     streakPublic: false,
     quizPassed: {},
     badgesSeen: {},
+    wallOptIn: {},
     eventLog: [],
     volunteerActivity: {},
     holds: [],

@@ -1,6 +1,9 @@
 import {
   BADGES,
   BADGE_SEED,
+  COMMUNITY_MONTH_SEED,
+  DONOR_PAST_RESCUES,
+  ZERO_WASTE_WALL_SEED,
   DANSAL_POINTS,
   DEMO_PERSONAS,
   NEIGHBOURHOOD_GOALS,
@@ -23,6 +26,7 @@ import {
   type BadgeProgress,
   type StreakEvent,
 } from "@/lib/engine/gamification";
+import { DEFAULT_THANKS, estimateImpact, mealsPerWeek, monthOf, totalImpact, type DatedMeals } from "@/lib/engine/impact";
 import { POINTS_RULES, pointsFor } from "@/lib/engine/points";
 import type { Role } from "@/lib/navigation";
 import { smsSegments, smsText, type SmsSegments } from "@/lib/engine/sms";
@@ -537,4 +541,85 @@ export function leagueTable(data: RescueData) {
     if (withinGrace(r.deliveredAt, r.arrivesAt)) rec.onTime += 1;
   }
   return teamLeague(TEAMS, records);
+}
+
+/* ───────────────────────── Impact feedback ───────────────────────── */
+
+/** Sri Lanka date a rescue was host-confirmed. */
+const confirmedDate = (r: Rescue) => slClock(r.confirmedAt ?? r.updatedAt).date;
+
+/** The donor's Impact card for one rescue: only once the host has confirmed it. */
+export function rescueImpact(data: Pick<RescueData, "rescues" | "listings">, rescueId: string) {
+  const rescue = data.rescues[rescueId];
+  if (!rescue || rescue.status !== "confirmed") return null;
+  return {
+    rescue,
+    listing: data.listings[rescue.listingId],
+    point: DANSAL_POINTS.find((p) => p.id === rescue.pointId),
+    thanks: rescue.thanks ?? DEFAULT_THANKS,
+    ...estimateImpact(rescue.servings ?? 0),
+  };
+}
+
+/** Host-confirmed rescues of one donor: seed history plus this session. */
+function donorRescueMeals(data: RescueData, donorId: string): (DatedMeals & { rescueId?: string })[] {
+  const past = (DONOR_PAST_RESCUES[donorId] ?? []).map((p) => ({ date: p.date, meals: p.meals }));
+  const session = rescues(data)
+    .filter((r) => r.donorId === donorId && r.status === "confirmed")
+    .map((r) => ({ date: confirmedDate(r), meals: r.servings ?? 0, rescueId: r.id }));
+  return [...past, ...session];
+}
+
+/** WEEKS shown in the donor's "meals per week" chart. */
+export const IMPACT_CHART_WEEKS = 6;
+
+/** /donor/impact: this month's totals, meals per week and recent Impact cards. */
+export function donorMonthImpact(data: RescueData, donorId: string, now: Date | string) {
+  const month = monthOf(slClock(now).date);
+  const all = donorRescueMeals(data, donorId);
+  const thisMonth = all.filter((e) => monthOf(e.date) === month);
+  return {
+    month,
+    rescues: thisMonth.length,
+    ...totalImpact(thisMonth.map((e) => e.meals)),
+    weeks: mealsPerWeek(all, now, IMPACT_CHART_WEEKS),
+    cards: rescues(data)
+      .filter((r) => r.donorId === donorId && r.status === "confirmed")
+      .sort((a, b) => (b.confirmedAt ?? "").localeCompare(a.confirmedAt ?? "")),
+    onWall: data.wallOptIn[donorId] === true,
+  };
+}
+
+/** The Zero-Waste Wall: only donors who opted in, with meals this month. */
+export function zeroWasteWall(data: RescueData, now: Date | string) {
+  const month = monthOf(slClock(now).date);
+  const sessionMeals = (donorId: string) =>
+    rescues(data)
+      .filter((r) => r.donorId === donorId && r.status === "confirmed" && monthOf(confirmedDate(r)) === month)
+      .reduce((s, r) => s + (r.servings ?? 0), 0);
+  const seeded = ZERO_WASTE_WALL_SEED.map((w) => ({ donorId: w.donorId, meals: w.mealsThisMonth + sessionMeals(w.donorId) }));
+  const optedIn = Object.entries(data.wallOptIn)
+    .filter(([id, on]) => on && !seeded.some((s) => s.donorId === id))
+    .map(([id]) => ({
+      donorId: id,
+      meals: donorRescueMeals(data, id).filter((e) => monthOf(e.date) === month).reduce((s, e) => s + e.meals, 0),
+    }));
+  return [...seeded.filter((s) => data.wallOptIn[s.donorId] !== false), ...optedIn]
+    .map((w) => ({ ...w, donor: getDonor(w.donorId) }))
+    .filter((w) => w.donor)
+    .sort((a, b) => a.donor!.name.localeCompare(b.donor!.name));
+}
+
+/** /community "This month here": the whole corridor, seed plus this session. */
+export function communityMonth(data: RescueData, now: Date | string) {
+  const month = monthOf(slClock(now).date);
+  const session = rescues(data).filter((r) => r.status === "confirmed" && monthOf(confirmedDate(r)) === month);
+  const points = new Set<string>(COMMUNITY_MONTH_SEED.activePointIds);
+  for (const r of session) if (r.pointId) points.add(r.pointId);
+  return {
+    month,
+    pointsActive: points.size,
+    rescues: COMMUNITY_MONTH_SEED.rescues + session.length,
+    ...totalImpact([COMMUNITY_MONTH_SEED.meals, ...session.map((r) => r.servings ?? 0)]),
+  };
 }

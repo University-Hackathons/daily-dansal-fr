@@ -15,3 +15,4 @@ export {
 export { DEMO_PERSONAS } from "./personas";
 export { servingsHistory, type ServingsNight } from "./point-history";
 export * from "./gamification";
+export * from "./impact";
