@@ -10,6 +10,7 @@ import {
   PlusIcon,
   RepeatIcon,
   ScooterIcon,
+  SparklesIcon,
   StoreIcon,
   UserRoundIcon,
   type LucideIcon,
@@ -59,6 +60,8 @@ export interface NavItem {
   icon: LucideIcon;
   /** Only active on an exact path match (the role's home page). */
   exact?: boolean;
+  /** false: sidebar only. On phones it sits behind "More" (the bottom nav holds four tabs). */
+  mobileTab?: false;
 }
 
 export interface NavGroup {
@@ -67,13 +70,14 @@ export interface NavGroup {
   items: NavItem[];
 }
 
-/** Every workspace page. Each role's list is also its mobile bottom nav. */
+/** Every workspace page. Each role's list is also its mobile bottom nav (minus `mobileTab: false`). */
 export const NAV_ITEMS: NavItem[] = [
   // Donor
   { id: "donorHome", label: "workspace.nav.home", href: "/donor", role: "donor", icon: HouseIcon, exact: true },
   { id: "newListing", label: "workspace.nav.newListing", href: "/donor/new", role: "donor", icon: PlusIcon },
   { id: "records", label: "workspace.nav.records", href: "/donor/records", role: "donor", icon: ClipboardListIcon },
-  { id: "donorProfile", label: "workspace.nav.profile", href: "/donor/profile", role: "donor", icon: UserRoundIcon },
+  { id: "donorImpact", label: "workspace.nav.impact", href: "/donor/impact", role: "donor", icon: SparklesIcon },
+  { id: "donorProfile", label: "workspace.nav.profile", href: "/donor/profile", role: "donor", icon: UserRoundIcon, mobileTab: false },
   // Volunteer
   { id: "missions", label: "workspace.nav.missions", href: "/volunteer", role: "volunteer", icon: MapIcon, exact: true },
   { id: "active", label: "workspace.nav.active", href: "/volunteer/active", role: "volunteer", icon: BikeIcon },
@@ -125,5 +129,5 @@ export function findNavItem(pathname: string): NavItem | undefined {
  * that opens the menu sheet (role switcher, settings, about).
  */
 export function getMobileTabs(role: Role | null): NavItem[] {
-  return getNavItemsForRole(role);
+  return getNavItemsForRole(role).filter((item) => item.mobileTab !== false);
 }

@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import Link from "next/link";
-import { ArrowLeftIcon, BikeIcon, ClockIcon, HeartHandshakeIcon, MapPinnedIcon, SearchXIcon } from "lucide-react";
+import { ArrowLeftIcon, BikeIcon, ClockIcon, HeartHandshakeIcon, MapPinnedIcon, SearchXIcon, SparklesIcon } from "lucide-react";
 import { EmptyState } from "@/components/shared/empty-state";
 import { PageContainer } from "@/components/shared/layout";
 import { foodItemLabel, listingName } from "@/components/shared/notifications/notification-text";
@@ -217,6 +217,15 @@ export function DonorRescueDetail({ id }: { id: string }) {
             <p role="status" className="text-lg font-medium">
               {headline(rescue, t)}
             </p>
+            {rescue.status === "confirmed" ? (
+              <Link
+                href={`/donor/impact/${rescue.id}`}
+                className={cn(buttonVariants({ size: "lg" }), "mt-2 h-11 self-start")}
+              >
+                <SparklesIcon aria-hidden data-icon="inline-start" />
+                {t("impact.seeImpactCard")}
+              </Link>
+            ) : null}
           </CardContent>
         </Card>
 

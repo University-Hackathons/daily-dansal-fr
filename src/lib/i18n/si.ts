@@ -49,6 +49,7 @@ export const si: PartialDictionary = {
       newListing: "නව ලැයිස්තුව", // TODO verify
       records: "වාර්තා", // TODO verify
       profile: "පැතිකඩ", // TODO verify
+      impact: "බලපෑම", // TODO verify
       missions: "මෙහෙයුම්", // TODO verify
       active: "ක්‍රියාත්මක", // TODO verify
       adopted: "භාරගත්", // TODO verify
@@ -874,6 +875,94 @@ export const si: PartialDictionary = {
       },
       recipients: "ලබන්නන්ට කිසිදා ගිණුමක් අවශ්‍ය නැති අතර ලකුණු, ලාංඡන හෝ ලීගවල කොටසක් නොවේ.", // TODO verify
       back: "ප්‍රජා පිටුවට ආපසු", // TODO verify
+    },
+  },
+  impact: {
+    prototypeData: "මූලාකෘති දත්ත", // TODO verify
+    seeImpact: "බලපෑම බලන්න", // TODO verify
+    seeImpactCard: "ඔබේ බලපෑම් කාඩ්පත බලන්න", // TODO verify
+    kgTile: "කුණු බඳුනට නොගිය ආහාර (kg)", // TODO verify
+    co2Tile: "වැළැක්වූ CO₂e (kg)", // TODO verify
+    how: {
+      button: "මෙය ඇස්තමේන්තු කරන්නේ කෙසේද?", // TODO verify
+      title: "අපි බලපෑම ඇස්තමේන්තු කරන ආකාරය", // TODO verify
+      meals: "ආහාර වේල් ගණන් කරනු ලැබේ, ඇස්තමේන්තු නොකෙරේ: දන්සල් ස්ථානයේ සත්කාරකයා බෙදූ වේල් ගණන ඇතුළත් කරයි.", // TODO verify
+      kg: "කුණු බඳුනට නොගිය ආහාර ≈ වේල් × {kg} kg, සාමාන්‍ය පිසූ කොටසක්.", // TODO verify
+      co2: "වැළැක්වූ CO₂e ≈ ආහාර kg × {co2}. මෙය නාස්ති නොවී අනුභව කළ ආහාර සඳහා දළ ගෝලීය සාමාන්‍යයකි (FAO, 2013), ඔබේ කුස්සියේ මිනුමක් නොවේ.", // TODO verify
+      note: "ඇස්තමේන්තු වටයා ඇති අතර කිසිදා ලකුණු නොලැබේ. සත්කාරකයා ආරක්ෂිත යැයි තහවුරු කළ වේල් පමණක් ගණන් වේ.", // TODO verify
+    },
+    card: {
+      title: "බලපෑම් කාඩ්පත", // TODO verify
+      loading: "බලපෑම් කාඩ්පත පූරණය වෙමින්", // TODO verify
+      back: "බලපෑම වෙත ආපසු", // TODO verify
+      notFound: "මෙම බේරාගැනීමට තවම බලපෑම් කාඩ්පතක් නැත", // TODO verify
+      notFoundBody: "ආහාර ආරක්ෂිතව බෙදූ බව දන්සල් ස්ථානය තහවුරු කළ පසු බලපෑම් කාඩ්පත් දිස්වේ.", // TODO verify
+      eyebrow: "බලපෑම් කාඩ්පත · {date}", // TODO verify
+      headline: "{point} හි වේල් {meals}ක් බෙදන ලදී", // TODO verify
+      dish: "{donor} වෙතින් {dish}", // TODO verify
+      kg: "කුණු බඳුනට නොගිය ආහාර", // TODO verify
+      kgValue: "{kg} kg", // TODO verify
+      co2: "වැළැක්වූ CO₂e", // TODO verify
+      co2Value: "{kg} kg CO₂e", // TODO verify
+      thanksFrom: "— {point} කණ්ඩායම", // TODO verify
+      footer: "වේල් ගණන් කළේ සත්කාරකයා විසිනි. කිලෝග්‍රෑම් සහ CO₂e දළ ඇස්තමේන්තු වේ. මූලාකෘතිය · කෘත්‍රිම දත්ත.", // TODO verify
+      shareTitle: "ඔබේ බලපෑම බෙදාගන්න", // TODO verify
+      shareHint: "කාඩ්පත රූපයක් ලෙස සුරකින්න, නැතහොත් ඔබේ දුරකථනයෙන් බෙදාගන්න.", // TODO verify
+      shareText: "Daily Dansal සමඟ {donor} වෙතින් වේල් {meals}ක් {point} හි බෙදන ලදී.", // TODO verify
+      download: "රූපය බාගන්න", // TODO verify
+      share: "බෙදාගන්න", // TODO verify
+      making: "රූපය සාදමින්…", // TODO verify
+      downloaded: "රූපය සුරකින ලදී.", // TODO verify
+      downloadFailed: "රූපය සෑදිය නොහැකි විය. නැවත උත්සාහ කරන්න.", // TODO verify
+      shareFailed: "බෙදාගත නොහැකි විය. ඒ වෙනුවට රූපය බාගන්න.", // TODO verify
+      anonymous: "ස්තුති සටහන් නිර්නාමිකයි. අනුභව කළේ කවුදැයි අපි කිසිදා බෙදා නොගනිමු.", // TODO verify
+      viewRescue: "බේරාගැනීම බලන්න", // TODO verify
+    },
+    thanks: {
+      warm: "ඔබේ ආහාර උණුසුම්ව හොඳින් ඇසුරුම් කර ලැබුණා. ස්තුතියි!", // TODO verify
+      everyone: "අද රාත්‍රී පැමිණි සැමට නැවුම් පිඟානක් ලැබුණා. අප ගැන සිතුවාට ස්තුතියි.", // TODO verify
+      inTime: "කලට වේලාවට ලැබුණු නිසා කිසිවක් නාස්ති වුණේ නැහැ. ස්තුතියි!", // TODO verify
+      again: "නැවතත් බෙදාගත්තාට ස්තුතියි. ඔබේ කරුණාව අපේ ස්ථානය පවත්වාගෙන යයි.", // TODO verify
+    },
+    thanksPick: {
+      label: "පරිත්‍යාගශීලියාට ස්තුති සටහන", // TODO verify
+      hint: "නිර්නාමිකයි. අනුභව කළ කිසිවෙකුගේ නම සඳහන් නොකරයි.", // TODO verify
+    },
+    month: {
+      title: "ඔබේ බලපෑම", // TODO verify
+      description: "{month} තුළ {donor} බෙදාගත් ආරක්ෂිත වේල්. සත්කාරකයා තහවුරු කළ වේල් පමණක් ගණන් වේ.", // TODO verify
+      summary: "මෙම මාසය", // TODO verify
+      meals: "බෙදූ වේල්", // TODO verify
+      rescues: "සම්පූර්ණ කළ බේරාගැනීම්", // TODO verify
+      chartTitle: "සතියකට වේල්", // TODO verify
+      chartHint: "සත්කාරකයා තහවුරු කළ වේල්, පසුගිය සති {weeks}.", // TODO verify
+      weekCol: "සතිය", // TODO verify
+      mealsCol: "වේල්", // TODO verify
+      weekOf: "{date} සතිය", // TODO verify
+      lowData: "අඩු දත්ත ප්‍රකාරය: ප්‍රස්ථාරය වෙනුවට වගුවක් පෙන්වයි.", // TODO verify
+      earned: "මෙම සතියේ ලැබුණා", // TODO verify
+      badgeProgress: "මෙම සතියේ දින {count}/{target}", // TODO verify
+      cardsTitle: "බලපෑම් කාඩ්පත්", // TODO verify
+      cardsEmpty: "තවම බලපෑම් කාඩ්පත් නැත", // TODO verify
+      cardsEmptyBody: "ඔබේ ආහාර ආරක්ෂිතව බෙදූ බව සත්කාරකයා තහවුරු කළ පසු කාඩ්පතක් මෙහි දිස්වේ.", // TODO verify
+      cardLine: "වේල් {meals} · {dish}", // TODO verify
+      open: "බලපෑම් කාඩ්පත විවෘත කරන්න", // TODO verify
+    },
+    wall: {
+      title: "ශුන්‍ය නාස්ති බිත්තිය", // TODO verify
+      label: "මගේ ව්‍යාපාරය ශුන්‍ය නාස්ති බිත්තියේ පෙන්වන්න", // TODO verify
+      hint: "ඔබේ ව්‍යාපාරයේ නම, ප්‍රදේශය සහ මෙම මාසයේ වේල් ප්‍රජා පිටුවේ දිස්වේ. පෙරනිමියෙන් අක්‍රියයි.", // TODO verify
+      nowOn: "{donor} දැන් ශුන්‍ය නාස්ති බිත්තියේ ඇත.", // TODO verify
+      nowOff: "ශුන්‍ය නාස්ති බිත්තියෙන් ඉවත් කරන ලදී.", // TODO verify
+      see: "බිත්තිය බලන්න", // TODO verify
+      publicHint: "ලැයිස්තුගත වීමට තෝරාගත් ව්‍යාපාර, මෙම මාසයේ සත්කාරකයා තහවුරු කළ වේල් සමඟ.", // TODO verify
+      empty: "තවම කිසිදු ව්‍යාපාරයක් බිත්තියට එක් වී නැත.", // TODO verify
+      meals: "වේල් {meals}", // TODO verify
+    },
+    community: {
+      title: "මෙම මාසයේ මෙහි", // TODO verify
+      hint: "කොළඹ–මොරටුව මාර්ගය, {month}. සත්කාරකයා තහවුරු කළ බේරාගැනීම් පමණි.", // TODO verify
+      pointsActive: "ක්‍රියාත්මක දන්සල් ස්ථාන", // TODO verify
     },
   },
   sms: {

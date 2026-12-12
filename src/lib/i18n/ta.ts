@@ -49,6 +49,7 @@ export const ta: PartialDictionary = {
       newListing: "புதிய பட்டியல்", // TODO verify
       records: "பதிவுகள்", // TODO verify
       profile: "சுயவிவரம்", // TODO verify
+      impact: "தாக்கம்", // TODO verify
       missions: "பணிகள்", // TODO verify
       active: "செயலில்", // TODO verify
       adopted: "ஏற்றவை", // TODO verify
@@ -874,6 +875,94 @@ export const ta: PartialDictionary = {
       },
       recipients: "பெறுநர்களுக்கு ஒருபோதும் கணக்கு தேவையில்லை, அவர்கள் புள்ளிகள், பதக்கங்கள் அல்லது லீக்குகளின் பகுதியல்ல.", // TODO verify
       back: "சமூகப் பக்கத்துக்குத் திரும்பு", // TODO verify
+    },
+  },
+  impact: {
+    prototypeData: "முன்மாதிரி தரவு", // TODO verify
+    seeImpact: "தாக்கத்தைப் பார்க்க", // TODO verify
+    seeImpactCard: "உங்கள் தாக்க அட்டையைப் பார்க்க", // TODO verify
+    kgTile: "குப்பைக்குச் செல்லாத உணவு (kg)", // TODO verify
+    co2Tile: "தவிர்க்கப்பட்ட CO₂e (kg)", // TODO verify
+    how: {
+      button: "இது எப்படி மதிப்பிடப்படுகிறது?", // TODO verify
+      title: "தாக்கத்தை நாம் எப்படி மதிப்பிடுகிறோம்", // TODO verify
+      meals: "உணவுகள் எண்ணப்படுகின்றன, மதிப்பிடப்படுவதில்லை: தன்சல் மையத்தின் பொறுப்பாளர் பரிமாறிய எண்ணிக்கையை உள்ளிடுகிறார்.", // TODO verify
+      kg: "குப்பைக்குச் செல்லாத உணவு ≈ உணவுகள் × {kg} kg, ஒரு வழக்கமான சமைத்த பங்கு.", // TODO verify
+      co2: "தவிர்க்கப்பட்ட CO₂e ≈ உணவு kg × {co2}. வீணாகாமல் உண்ணப்பட்ட உணவுக்கான தோராயமான உலகச் சராசரி இது (FAO, 2013), உங்கள் சமையலறையின் அளவீடு அல்ல.", // TODO verify
+      note: "மதிப்பீடுகள் முழுமையாக்கப்பட்டவை, ஒருபோதும் புள்ளிகள் தருவதில்லை. பொறுப்பாளர் பாதுகாப்பானது என உறுதிசெய்த உணவுகள் மட்டுமே கணக்கில் வரும்.", // TODO verify
+    },
+    card: {
+      title: "தாக்க அட்டை", // TODO verify
+      loading: "தாக்க அட்டை ஏற்றப்படுகிறது", // TODO verify
+      back: "தாக்கத்திற்குத் திரும்ப", // TODO verify
+      notFound: "இந்த மீட்புக்கு இன்னும் தாக்க அட்டை இல்லை", // TODO verify
+      notFoundBody: "உணவு பாதுகாப்பாகப் பரிமாறப்பட்டதை தன்சல் மையம் உறுதிசெய்த பிறகு தாக்க அட்டைகள் தோன்றும்.", // TODO verify
+      eyebrow: "தாக்க அட்டை · {date}", // TODO verify
+      headline: "{point} இல் {meals} உணவுகள் பரிமாறப்பட்டன", // TODO verify
+      dish: "{donor} இடமிருந்து {dish}", // TODO verify
+      kg: "குப்பைக்குச் செல்லாத உணவு", // TODO verify
+      kgValue: "{kg} kg", // TODO verify
+      co2: "தவிர்க்கப்பட்ட CO₂e", // TODO verify
+      co2Value: "{kg} kg CO₂e", // TODO verify
+      thanksFrom: "— {point} குழு", // TODO verify
+      footer: "உணவுகளை எண்ணியது பொறுப்பாளர். கிலோகிராம் மற்றும் CO₂e தோராயமான மதிப்பீடுகள். முன்மாதிரி · செயற்கைத் தரவு.", // TODO verify
+      shareTitle: "உங்கள் தாக்கத்தைப் பகிருங்கள்", // TODO verify
+      shareHint: "அட்டையைப் படமாகச் சேமிக்கவும், அல்லது உங்கள் தொலைபேசியிலிருந்து பகிரவும்.", // TODO verify
+      shareText: "Daily Dansal மூலம் {donor} இடமிருந்து {meals} உணவுகள் {point} இல் பரிமாறப்பட்டன.", // TODO verify
+      download: "படத்தைப் பதிவிறக்கு", // TODO verify
+      share: "பகிர்", // TODO verify
+      making: "படம் உருவாக்கப்படுகிறது…", // TODO verify
+      downloaded: "படம் சேமிக்கப்பட்டது.", // TODO verify
+      downloadFailed: "படத்தை உருவாக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.", // TODO verify
+      shareFailed: "பகிர முடியவில்லை. பதிலாகப் படத்தைப் பதிவிறக்கவும்.", // TODO verify
+      anonymous: "நன்றிக் குறிப்புகள் பெயரற்றவை. யார் உண்டார்கள் என்பதை நாம் ஒருபோதும் பகிர்வதில்லை.", // TODO verify
+      viewRescue: "மீட்பைப் பார்க்க", // TODO verify
+    },
+    thanks: {
+      warm: "உங்கள் உணவு சூடாகவும் நன்றாகப் பொதியிடப்பட்டும் வந்தது. நன்றி!", // TODO verify
+      everyone: "இன்றிரவு வந்த அனைவருக்கும் புதிய தட்டு கிடைத்தது. எங்களை நினைத்ததற்கு நன்றி.", // TODO verify
+      inTime: "சரியான நேரத்தில் வந்ததால் எதுவும் வீணாகவில்லை. நன்றி!", // TODO verify
+      again: "மீண்டும் பகிர்ந்ததற்கு நன்றி. உங்கள் கருணை எங்கள் மையத்தை நடத்துகிறது.", // TODO verify
+    },
+    thanksPick: {
+      label: "நன்கொடையாளருக்கு நன்றிக் குறிப்பு", // TODO verify
+      hint: "பெயரற்றது. உண்ட எவரின் பெயரையும் குறிப்பிடாது.", // TODO verify
+    },
+    month: {
+      title: "உங்கள் தாக்கம்", // TODO verify
+      description: "{month} இல் {donor} பகிர்ந்த பாதுகாப்பான உணவுகள். பொறுப்பாளர் உறுதிசெய்த உணவுகள் மட்டுமே கணக்கில்.", // TODO verify
+      summary: "இந்த மாதம்", // TODO verify
+      meals: "பரிமாறிய உணவுகள்", // TODO verify
+      rescues: "முடிந்த மீட்புகள்", // TODO verify
+      chartTitle: "வாரத்திற்கு உணவுகள்", // TODO verify
+      chartHint: "பொறுப்பாளர் உறுதிசெய்த உணவுகள், கடந்த {weeks} வாரங்கள்.", // TODO verify
+      weekCol: "வாரம்", // TODO verify
+      mealsCol: "உணவுகள்", // TODO verify
+      weekOf: "{date} வாரம்", // TODO verify
+      lowData: "குறைந்த தரவு முறை: வரைபடத்திற்குப் பதிலாக அட்டவணை.", // TODO verify
+      earned: "இந்த வாரம் பெற்றது", // TODO verify
+      badgeProgress: "இந்த வாரம் {count}/{target} நாட்கள்", // TODO verify
+      cardsTitle: "தாக்க அட்டைகள்", // TODO verify
+      cardsEmpty: "இன்னும் தாக்க அட்டைகள் இல்லை", // TODO verify
+      cardsEmptyBody: "உங்கள் உணவு பாதுகாப்பாகப் பரிமாறப்பட்டதை பொறுப்பாளர் உறுதிசெய்த பிறகு ஒரு அட்டை இங்கே தோன்றும்.", // TODO verify
+      cardLine: "{meals} உணவுகள் · {dish}", // TODO verify
+      open: "தாக்க அட்டையைத் திற", // TODO verify
+    },
+    wall: {
+      title: "பூஜ்ய-வீண் சுவர்", // TODO verify
+      label: "என் வணிகத்தை பூஜ்ய-வீண் சுவரில் காட்டு", // TODO verify
+      hint: "உங்கள் வணிகப் பெயர், பகுதி மற்றும் இந்த மாத உணவுகள் சமூகப் பக்கத்தில் தோன்றும். இயல்பாக முடக்கப்பட்டுள்ளது.", // TODO verify
+      nowOn: "{donor} இப்போது பூஜ்ய-வீண் சுவரில் உள்ளது.", // TODO verify
+      nowOff: "பூஜ்ய-வீண் சுவரிலிருந்து நீக்கப்பட்டது.", // TODO verify
+      see: "சுவரைப் பார்க்க", // TODO verify
+      publicHint: "பட்டியலிடத் தேர்ந்த வணிகங்கள், இந்த மாதம் பொறுப்பாளர் உறுதிசெய்த உணவுகளுடன்.", // TODO verify
+      empty: "இன்னும் எந்த வணிகமும் சுவரில் சேரவில்லை.", // TODO verify
+      meals: "{meals} உணவுகள்", // TODO verify
+    },
+    community: {
+      title: "இந்த மாதம் இங்கே", // TODO verify
+      hint: "கொழும்பு–மொரட்டுவை வழித்தடம், {month}. பொறுப்பாளர் உறுதிசெய்த மீட்புகள் மட்டும்.", // TODO verify
+      pointsActive: "செயலில் உள்ள தன்சல் மையங்கள்", // TODO verify
     },
   },
   sms: {

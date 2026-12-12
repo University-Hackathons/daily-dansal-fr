@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { notificationText } from "@/components/shared/notifications/notification-text";
 import { useDemoNow } from "@/hooks/use-demo-now";
@@ -66,12 +66,13 @@ export function DemoRuntime() {
 export function RoleNotificationToasts() {
   const t = useT();
   const pathname = usePathname();
+  const router = useRouter();
 
-  // Latest role and t() for the store subscription below.
-  const live = useRef({ role: roleFromPath(pathname), t });
+  // Latest role, t() and router for the store subscription below.
+  const live = useRef({ role: roleFromPath(pathname), t, router });
   useEffect(() => {
-    live.current = { role: roleFromPath(pathname), t };
-  }, [pathname, t]);
+    live.current = { role: roleFromPath(pathname), t, router };
+  }, [pathname, t, router]);
 
   useEffect(
     () =>
@@ -79,13 +80,18 @@ export function RoleNotificationToasts() {
         // Loading from storage, a reset or a new scenario isn't news.
         if (!useRescueStore.persist.hasHydrated()) return;
         if (state.generation !== prev.generation || state.notifications === prev.notifications) return;
-        const { role, t: translate } = live.current;
+        const { role, t: translate, router: nav } = live.current;
         if (!role) return;
         const seen = new Set(prev.notifications.map((n) => n.id));
         for (const n of state.notifications) {
           if (seen.has(n.id) || n.role !== role || n.recipientId !== DEMO_PERSONAS[role]) continue;
           const { title, body } = notificationText(n, state.listings, translate);
-          toastFor(n.kind)(title, { description: body });
+          // A donor's confirmation links straight to the Impact card.
+          const action =
+            n.kind === "confirmed" && n.role === "donor" && n.rescueId
+              ? { label: translate("impact.seeImpact"), onClick: () => nav.push(`/donor/impact/${n.rescueId}`) }
+              : undefined;
+          toastFor(n.kind)(title, { description: body, action });
         }
       }),
     [],

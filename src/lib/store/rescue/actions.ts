@@ -8,6 +8,7 @@ import {
   type MatchResult,
 } from "@/lib/engine/matching";
 import { pointsFor } from "@/lib/engine/points";
+import { DEFAULT_THANKS, isThanksNote, type ThanksNote } from "@/lib/engine/impact";
 import { getSafeUntil, getSafetyStatus } from "@/lib/engine/safety";
 import { screenListing } from "@/lib/engine/screening";
 import { DEFAULT_QUIET_HOURS, buildRoute, inDailyWindow } from "@/lib/engine/volunteer";
@@ -604,6 +605,7 @@ export function hostConfirm(
   servings: number,
   now: Now,
   checks?: HostChecks,
+  thanks: ThanksNote = DEFAULT_THANKS,
 ): boolean {
   const at = iso(now);
   const rescue = data.rescues[rescueId];
@@ -621,6 +623,7 @@ export function hostConfirm(
   if (!transition(data, rescueId, "confirmed", at, "hostConfirm")) return false;
   rescue.confirmedAt = at;
   rescue.servings = servings;
+  rescue.thanks = isThanksNote(thanks) ? thanks : DEFAULT_THANKS;
   const point = findPoint(rescue.pointId ?? "");
   data.handoverLogs.push({
     id: nextId(data, "h"),
@@ -1123,4 +1126,10 @@ export function broadcastSms(data: RescueData, pointId: string, input: Broadcast
   });
   logEvent(data, { at, action: "broadcastSms", ok: true, note: `${pointId}: ${point.smsSubscribers} subscribers` });
   return id;
+}
+
+/** Opt in to (or out of) the public Zero-Waste Wall. Off by default. */
+export function setWallOptIn(data: RescueData, donorId: string, show: boolean): boolean {
+  data.wallOptIn[donorId] = show;
+  return true;
 }

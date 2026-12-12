@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { DEFAULT_THANKS, THANKS_NOTES, type ThanksNote } from "@/lib/engine/impact";
 import { getSafetyClock } from "@/lib/engine/safety";
 import { useDemoNow } from "@/hooks/use-demo-now";
 import { useT } from "@/lib/i18n/use-t";
@@ -58,6 +59,7 @@ export function ArrivalCheck({ rescue, listing, donorName, volunteerName, onAcce
   const [mode, setMode] = useState<"check" | "reject">("check");
   const [checks, setChecks] = useState<ManualChecks>(NONE);
   const [reason, setReason] = useState<RejectReason | "">("");
+  const [thanks, setThanks] = useState<ThanksNote>(DEFAULT_THANKS);
 
   const clock = getSafetyClock(listing, now);
   const withinSafeTime = !clock.locked;
@@ -70,7 +72,7 @@ export function ArrivalCheck({ rescue, listing, donorName, volunteerName, onAcce
     validate: toFormikValidate(servingsSchema(listing.portions)),
     onSubmit: ({ servings }) => {
       if (!checksPass || servings === "") return;
-      if (confirm(rescue.id, servings, getDemoNow(), allChecks)) {
+      if (confirm(rescue.id, servings, getDemoNow(), allChecks, thanks)) {
         setOpen(false);
         toast.success(t("host.check.accepted", { meals: servings }), {
           description: t("host.check.acceptedBody", { donor: donorName, volunteer: volunteerName }),
@@ -206,6 +208,18 @@ export function ArrivalCheck({ rescue, listing, donorName, volunteerName, onAcce
               />
             )}
           </FormField>
+          <fieldset className="flex flex-col gap-1">
+            <legend className="mb-1 font-medium">{t("impact.thanksPick.label")}</legend>
+            <p className="mb-1 text-sm text-muted-foreground">{t("impact.thanksPick.hint")}</p>
+            <RadioGroup value={thanks} onValueChange={(v) => setThanks(v as ThanksNote)} className="flex flex-col gap-0">
+              {THANKS_NOTES.map((note) => (
+                <label key={note} className="flex min-h-11 cursor-pointer items-center gap-3 py-1 text-sm">
+                  <RadioGroupItem value={note} />
+                  {t(`impact.thanks.${note}`)}
+                </label>
+              ))}
+            </RadioGroup>
+          </fieldset>
         </form>
       ) : (
         <fieldset className="flex flex-col gap-2">

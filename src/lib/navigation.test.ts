@@ -33,7 +33,7 @@ describe("navigation per role", () => {
   it("gives each role the pages from the brief", () => {
     const labels = (role: "donor" | "volunteer" | "host") =>
       getMobileTabs(role).map((item) => item.href);
-    expect(labels("donor")).toEqual(["/donor", "/donor/new", "/donor/records", "/donor/profile"]);
+    expect(labels("donor")).toEqual(["/donor", "/donor/new", "/donor/records", "/donor/impact"]);
     expect(labels("volunteer")).toEqual([
       "/volunteer",
       "/volunteer/active",
