@@ -19,6 +19,7 @@ import {
   UserCheckIcon,
   UserXIcon,
   type LucideIcon,
+  TruckIcon,
 } from "lucide-react";
 import { notificationText } from "@/components/shared/notifications/notification-text";
 import { Badge } from "@/components/ui/badge";
@@ -61,6 +62,7 @@ const KIND_ICONS: Record<NotificationKind, LucideIcon> = {
   rejected: CircleXIcon,
   expired: TimerOffIcon,
   flagged: TriangleAlertIcon,
+  collectRequest: TruckIcon,
 };
 
 function NotificationList({ items, fresh }: { items: DemoNotification[]; fresh: Set<string> }) {

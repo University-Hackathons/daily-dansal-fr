@@ -212,7 +212,7 @@
    sticky and fixed UI offsets by it, so nothing is ever covered. */
 :root {
   --ribbon-base: 1.375rem;
-  --offline-h: 1.5rem;
+  --offline-h: 2.5rem;
   --ribbon-h: var(--ribbon-base);
 }
 @media (min-width: 768px) {

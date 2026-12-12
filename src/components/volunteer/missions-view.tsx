@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { CalendarClockIcon, MoonIcon } from "lucide-react";
 import { toast } from "sonner";
+import { useNetworkAction } from "@/hooks/use-network";
+import { useConnectionStore } from "@/lib/store/connection";
 import { EmptyState } from "@/components/shared/empty-state";
 import { PageContainer } from "@/components/shared/layout";
 import { buttonVariants } from "@/components/ui/button";
@@ -44,7 +46,9 @@ export function MissionsView() {
   const now = useDemoNow();
   const hydrated = useRescueHydrated();
   const state = useRescueStore();
-  const acceptOffer = useRescueStore((s) => s.acceptOffer);
+  const network = useNetworkAction();
+  const [sending, setSending] = useState<string | null>(null);
+  const outbox = useConnectionStore((s) => s.outbox);
   const declineOffer = useRescueStore((s) => s.declineOffer);
   const adoptSlot = useRescueStore((s) => s.adoptSlot);
   const [dismissed, setDismissed] = useState(false);
@@ -91,8 +95,12 @@ export function MissionsView() {
     end: formatClock12(quiet.end),
   });
 
-  const accept = (id: string) => {
-    if (acceptOffer(id, ME, getDemoNow())) {
+  const accept = async (id: string) => {
+    setSending(id);
+    const result = await network.perform({ kind: "accept", rescueId: id, at: getDemoNow().toISOString() });
+    setSending(null);
+    if (result === "queued") return;
+    if (result === "done") {
       toast.success(t("volunteer.missions.accepted"));
       router.push(`/volunteer/active/${id}`);
     } else {
@@ -143,7 +151,14 @@ export function MissionsView() {
                   rescue={rescue}
                   listing={state.listings[rescue.listingId]}
                   now={now}
-                  onAccept={() => accept(rescue.id)}
+                  onAccept={() => void accept(rescue.id)}
+                  pending={
+                    sending === rescue.id
+                      ? "sending"
+                      : outbox.some((o) => o.kind === "accept" && o.rescueId === rescue.id)
+                        ? "queued"
+                        : undefined
+                  }
                   onDecline={() => decline(rescue.id)}
                 />
               ))}

@@ -13,3 +13,4 @@ export * from "./sms";
 export * from "./sms-reply";
 export * from "./gamification";
 export * from "./impact";
+export * from "./escalation";

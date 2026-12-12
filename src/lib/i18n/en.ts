@@ -3,6 +3,107 @@
  * `si.ts` and `ta.ts` may omit keys; missing keys fall back to English.
  */
 export const en = {
+  network: {
+    settings: {
+      offlineHint: "Volunteer actions wait in an outbox until you switch this off.",
+      offline: "Simulate offline",
+      poorHint: "Actions take 3 seconds and pages load slowly.",
+      poor: "Simulate poor connection",
+      title: "Connection",
+    },
+    smsHint: "No data? Reply YES to the SMS offer to accept.",
+    simulatedOffline: "You're offline (simulated). Actions are saved and sent later.",
+    waiting: {
+      other: "{count} updates waiting",
+      one: "1 update waiting",
+    },
+    syncFailed: {
+      other: "{count} updates couldn't be sent: they were too late (the offer or safe time had passed).",
+      one: "1 update couldn't be sent: it was too late (the offer or safe time had passed).",
+    },
+    synced: {
+      other: "Synced {count} updates",
+      one: "Synced 1 update",
+    },
+    sending: "Sending…",
+    queued: {
+      later: "It will be sent when you're back online.",
+      body: "Saved on this phone. It will be sent when you're back online.",
+      title: "Saved on this phone",
+    },
+  },
+  exceptions: {
+    collect: {
+      backDone: "Marked as arrived. Please do the arrival check.",
+      back: "We have it here",
+      noDone: "No problem. The volunteers asked can still say yes.",
+      yesDone: "Thank you. {donor} knows you're on your way.",
+      no: "Not tonight",
+      yes: "Yes, we'll collect",
+      hint: "If your team can fetch it, say yes. You'll check it on arrival as usual.",
+      ask: "{portions} portions of {dish} at {donor}: no volunteer can take it in time.",
+      title: "Can you collect?",
+    },
+    zeroPoints: "No points are given for this rescue.",
+    rejected: {
+      title: "Not accepted at the Point",
+    },
+    expired: {
+      body: "Nobody could reach it before {time}, so it's locked and won't go to people. That's not on you: thank you for trying. It can still go to compost or animal feed.",
+      title: "The safety window has closed",
+    },
+    widened: {
+      left: "{minutes} minutes left on the Safety Clock.",
+      volunteersOnly: "We asked {count} volunteers at once. The first yes takes it.",
+      body: "We asked {point} (\"Can you collect?\") and {count} volunteers at once. The first yes takes it.",
+      title: "We've widened the search",
+    },
+    looking: {
+      waiting: "OK. We'll keep looking and let you know.",
+      keepWaiting: "Keep waiting",
+      askedNow: "Asked the nearest Point and more volunteers.",
+      askNow: "Ask the Point and more volunteers now",
+      auto: "After {time} (under {minutes} minutes left) we'll also ask the nearest Dansal Point and 3 volunteers at once.",
+      noYes: "Nobody has said yes yet. We're asking the next volunteers on the way.",
+      noneFit: "Nobody travelling your way right now can carry this much.",
+      title: "Still looking…",
+    },
+    failed: "That didn't work. Please try again.",
+    withdrawn: "Listing withdrawn. Nobody will be asked to collect it.",
+    withdraw: "Withdraw listing",
+    check: {
+      publish: "Confirm and publish",
+      onHold: "Saved but on hold: confirm or fix each item on the rescue page.",
+      liveHost: "The host will check the items you confirmed on arrival.",
+      hostIntro: "{donor} confirmed these. Please look at them first:",
+      host: "The host will see \"⚠ check on arrival\" with these items.",
+      confirm: {
+        allergens: "I've checked the allergens and listed them on the label",
+        large: "I confirm the portion count is right and it's packed to carry",
+        dairyEgg: "I confirm it was kept covered and cool, and is still fine to eat",
+      },
+      legend: "Items to confirm",
+      intro: "Fix these in the form, or tick each one to confirm it. Nobody is asked to collect until every item is done.",
+      title: "Please check a few things first",
+    },
+    block: {
+      notYou: "Thank you for thinking of others. This is a food-safety rule, not a judgement on your kitchen.",
+      why: {
+        expired: "Its 2-hour safety window has already passed, so it isn't safe to eat now.",
+        rawAtRoomTemp: "Raw fish, meat or eggs can't be shared at room temperature: they can make people ill within hours.",
+      },
+      title: "This food can't be shared with people",
+    },
+    alternatives: {
+      fictional: "Fictional partners for the prototype.",
+      kinds: {
+        animalFeed: "Animal feed",
+        compost: "Compost",
+      },
+      body: "Food that can't go to people can go to compost or animal feed instead of the bin. These partners collect in the area.",
+      title: "It can still do good",
+    },
+  },
   common: {
     appName: "Daily Dansal",
     why: "Why?",
@@ -87,6 +188,25 @@ export const en = {
     estimate: "Estimate",
   },
   settings: {
+    scenario: {
+      hints: {
+        rejected_at_hub: "St. Anne's couldn't accept Sunrise's buns. See the notes for the donor and Hashini, and the Assurance Record.",
+        offline_volunteer: "Hashini's phone is offline. Accept the kottu offer, then switch \"Simulate offline\" off.",
+        no_volunteer: "90 buns nobody can carry. Move the clock past 20:08 to see the escalation.",
+        unsafe_listing: "Sunrise has a blocked raw-fish listing and buns waiting for checks. Open Donor → Home.",
+        happy_path: "Friday 20:00. Follow one donation from listing to impact.",
+      },
+      names: {
+        rejected_at_hub: "2d · Rejected at the Point",
+        offline_volunteer: "2c · Volunteer offline",
+        no_volunteer: "2b · No volunteer accepts",
+        unsafe_listing: "2a · Unsafe listing",
+        happy_path: "1 · Happy path",
+      },
+      loaded: "Loaded: {name}",
+      load: "Load scenario",
+      label: "Test scenario",
+    },
     demo: {
       title: "Demo data",
       hint: "Puts every listing, rescue, notification and the demo clock back to Friday 8:00 pm.",
@@ -148,12 +268,33 @@ export const en = {
       defaultTitle: "Surplus food",
     },
     notify: {
+      flaggedCheck: {
+        body: "{dish} is waiting for your check before anyone is asked to collect it.",
+        title: "Please confirm a few things",
+      },
+      expiredDonor: {
+        body: "Nobody could reach {dish} before its safe time ({time}), so it's locked and won't go to people. It can still go to compost or animal feed.",
+        title: "Thank you for trying tonight",
+      },
+      hostCollecting: {
+        body: "The team at {point} will pick up {dish} at about {eta}.",
+        title: "{point} is collecting it",
+      },
+      collectRequest: {
+        body: "{portions} portions of {dish} from {donor} have no volunteer. Safe until {safeUntil}.",
+        title: "Can you collect?",
+      },
+      widened: {
+        hostOnly: "Less than 45 minutes left for {dish}. No volunteer nearby fits, so we asked {point} if they can collect it.",
+        body: "Less than 45 minutes left for {dish}, so we asked {point} and {count} volunteers at once.",
+        title: "Widening the search",
+      },
       rejectedDonor: {
-        time: "{dish} was past its safe time when it reached {point}, so it wasn't served. Thank you for sharing: please don't give it to people now. It can go to compost or animal feed instead.",
-        packaging: "{dish} arrived at {point} with damaged packaging, so it wasn't served. Thank you for sharing. The food can go to compost or animal feed. Sealed containers help next time.",
-        not_as_listed: "{dish} didn't match the listing at {point}, so it wasn't served. Thank you for sharing. The food can go to compost or animal feed. Our team will check in kindly.",
-        other: "{point} had a safety concern about {dish}, so it wasn't served. Thank you for sharing. The food can go to compost or animal feed. Our team will check in kindly.",
-        temperature: "{dish} wasn't at a safe temperature at {point}, so it wasn't served. Thank you for sharing. The food can go to compost or animal feed.",
+        time: "{dish} was past its safe time when it reached {point}, so it wasn't served. Thank you for sharing: please don't give it to people now. It can go to compost or animal feed instead. No points are given for this rescue.",
+        packaging: "{dish} arrived at {point} with damaged packaging, so it wasn't served. Thank you for sharing. The food can go to compost or animal feed. Sealed containers help next time. No points are given for this rescue.",
+        not_as_listed: "{dish} didn't match the listing at {point}, so it wasn't served. Thank you for sharing. The food can go to compost or animal feed. Our team will check in kindly. No points are given for this rescue.",
+        other: "{point} had a safety concern about {dish}, so it wasn't served. Thank you for sharing. The food can go to compost or animal feed. Our team will check in kindly. No points are given for this rescue.",
+        temperature: "{dish} wasn't at a safe temperature at {point}, so it wasn't served. Thank you for sharing. The food can go to compost or animal feed. No points are given for this rescue.",
       },
       volunteerWithdrew: {
         title: "Finding another volunteer",

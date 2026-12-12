@@ -107,6 +107,18 @@ export interface Rescue {
   needsReview?: boolean;
   /** The host's preset, anonymous thank-you line (set on confirm). */
   thanks?: ThanksNote;
+  /** When it last went live (draft → listed, or listed again after a fix). */
+  listedAt?: string;
+  /** Volunteers whose offer lapsed unanswered (not asked again until it escalates). */
+  timedOutBy?: string[];
+  /** Escalation: offered to several volunteers at once; the first yes wins. */
+  groupOffers?: RescueOffer[];
+  /** Escalation: the nearest Dansal Point is asked "Can you collect?". */
+  hostAsk?: { pointId: string; at: string; declined?: boolean };
+  /** "host": the Point's own team is collecting it (no volunteer). */
+  collector?: "host";
+  /** Items the donor confirmed on a "check" listing: the host checks them on arrival. */
+  checkOnArrival?: Explanation[];
 }
 
 /** "time" = expired (past the Safety Clock). */
@@ -137,7 +149,8 @@ export type NotificationKind =
   | "pointsEarned"
   | "rejected"
   | "expired"
-  | "flagged";
+  | "flagged"
+  | "collectRequest";
 
 export interface DemoNotification {
   id: string;
@@ -266,7 +279,18 @@ export interface VolunteerActivity {
   notificationsThisWeek: number;
 }
 
-export type ScenarioName = "tonight" | "empty" | "nearExpiry" | "noVolunteer";
+/**
+ * "tonight" is the default seeded evening. The five usability-test scenarios
+ * start from it (except where noted) and add one exception path each.
+ */
+export type ScenarioName =
+  | "tonight"
+  | "empty"
+  | "happy_path"
+  | "unsafe_listing"
+  | "no_volunteer"
+  | "offline_volunteer"
+  | "rejected_at_hub";
 
 /**
  * Hashini's own setup (/volunteer/setup). When saved it replaces her seed

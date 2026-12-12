@@ -4,8 +4,10 @@ import type { EventLogEntry, RescueData, RescueStatus } from "./types";
  * The rescue state machine. Only these moves are allowed:
  *
  *   draft → listed → matched → picked_up → delivered → confirmed
- *   listed → flagged → listed (after the donor fixes it) | cancelled
+ *   listed → flagged → listed (after the donor fixes or confirms it) | cancelled
  *   listed → no_volunteer → escalated → matched | expired
+ *   listed → escalated (under 45 minutes on the Safety Clock with no taker)
+ *   listed | no_volunteer | escalated → cancelled (the donor withdraws it)
  *   any pre-delivery state → expired (the Safety Clock ran out)
  *   delivered → rejected_at_hub
  *
@@ -13,10 +15,10 @@ import type { EventLogEntry, RescueData, RescueStatus } from "./types";
  */
 export const ALLOWED_TRANSITIONS: Record<RescueStatus, readonly RescueStatus[]> = {
   draft: ["listed", "expired"],
-  listed: ["matched", "flagged", "no_volunteer", "expired"],
+  listed: ["matched", "flagged", "no_volunteer", "escalated", "cancelled", "expired"],
   flagged: ["listed", "cancelled", "expired"],
-  no_volunteer: ["escalated", "expired"],
-  escalated: ["matched", "expired"],
+  no_volunteer: ["escalated", "cancelled", "expired"],
+  escalated: ["matched", "cancelled", "expired"],
   // → escalated: the volunteer said "Can't make it" before the deadline.
   matched: ["picked_up", "escalated", "expired"],
   picked_up: ["delivered", "escalated", "expired"],

@@ -2,14 +2,13 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeftIcon, ArrowRightIcon, SendIcon, ShieldAlertIcon } from "lucide-react";
+import { ArrowLeftIcon, ArrowRightIcon, SendIcon } from "lucide-react";
 import { useFormik, type FormikErrors } from "formik";
 import { toast } from "sonner";
 import type { ZodType } from "zod";
 import { toFormikValidate } from "zod-formik-adapter";
 import { StepIndicator } from "@/components/shared/step-indicator";
 import { StickyActionBar } from "@/components/shared/sticky-action-bar";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { DEMO_PERSONAS, POYA_DATES, RAINY_DATES, getDonor } from "@/lib/data";
 import type { DietaryTag } from "@/lib/data/types";
@@ -32,6 +31,7 @@ import { cn } from "@/lib/utils";
 import { StepCapture } from "./step-capture";
 import { StepDraft } from "./step-draft";
 import { StepSafety } from "./step-safety";
+import { ScreeningPanel, allChecksConfirmed } from "../screening-panel";
 
 /** How long the simulated "analysing…" skeleton shows. */
 export const DRAFT_DELAY_MS = 1200;
@@ -100,10 +100,12 @@ export function QuickListForm() {
   const [draftedKey, setDraftedKey] = useState<string | null>(null);
   const [reasons, setReasons] = useState<Explanation[]>([]);
   const [screening, setScreening] = useState<ScreeningResult | null>(null);
+  const [confirmed, setConfirmed] = useState<string[]>([]);
   const [submitting, setSubmitting] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const createListing = useRescueStore((s) => s.createListing);
   const confirmListing = useRescueStore((s) => s.confirmListing);
+  const resolveChecks = useRescueStore((s) => s.resolveChecks);
 
   const formik = useFormik<QuickListValues>({
     initialValues: initialValues(startNow),
@@ -217,9 +219,17 @@ export function QuickListForm() {
       { ...input, id: "preview", title: "rescue.listing.defaultTitle", pickup: donor?.location ?? { x: 0, y: 0 } },
       now,
     );
-    if (result.level !== "ok") {
+    // A block stops here: nothing is created and nobody is asked (CLAUDE.md rule 4).
+    if (result.level === "block") {
       setScreening(result);
-      toast.warning(t("donor.new.screen.title"));
+      toast.error(t("exceptions.block.title"));
+      return;
+    }
+    // A check: show what to fix or confirm first. Pressing publish again lists it
+    // on hold (flagged) until every item is confirmed.
+    if (result.level === "check" && screening?.level !== "check") {
+      setScreening(result);
+      toast.warning(t("exceptions.check.title"));
       return;
     }
     setSubmitting(true);
@@ -228,8 +238,15 @@ export function QuickListForm() {
       setSubmitting(false);
       return;
     }
-    confirmListing(id, now);
-    toast.success(t("donor.new.live"));
+    const status = confirmListing(id, now);
+    if (status === "flagged" && result.level === "check" && allChecksConfirmed(result.reasons, confirmed)) {
+      resolveChecks(id, confirmed, now);
+      toast.success(t("donor.new.live"), { description: t("exceptions.check.liveHost") });
+    } else if (status === "flagged") {
+      toast.warning(t("exceptions.check.onHold"));
+    } else {
+      toast.success(t("donor.new.live"));
+    }
     router.push(`/donor/rescue/${id}`);
   };
 
@@ -264,18 +281,11 @@ export function QuickListForm() {
       {step === 2 ? <StepSafety formik={formik} /> : null}
 
       {screening ? (
-        <Alert variant="destructive" role="alert">
-          <ShieldAlertIcon aria-hidden />
-          <AlertTitle>{t("donor.new.screen.title")}</AlertTitle>
-          <AlertDescription>
-            <p>{screening.level === "block" ? t("donor.new.screen.block") : t("donor.new.screen.check")}</p>
-            <ul className="list-disc ps-5">
-              {screening.reasons.map((reason) => (
-                <li key={reason.key}>{t(reason.key, reason.vars)}</li>
-              ))}
-            </ul>
-          </AlertDescription>
-        </Alert>
+        <ScreeningPanel
+          screening={screening}
+          confirmed={confirmed}
+          onToggle={(key, on) => setConfirmed((c) => (on ? [...c, key] : c.filter((k) => k !== key)))}
+        />
       ) : null}
 
       <StickyActionBar className="max-md:flex-row">

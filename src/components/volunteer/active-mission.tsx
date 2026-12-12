@@ -16,6 +16,8 @@ import {
   StarIcon,
 } from "lucide-react";
 import { toast } from "sonner";
+import { QueuedNote, SendingLabel } from "@/components/shared/pending-sync";
+import { useNetworkAction, useQueued } from "@/hooks/use-network";
 import { EmptyState } from "@/components/shared/empty-state";
 import { PageContainer } from "@/components/shared/layout";
 import { listingName } from "@/components/shared/notifications/notification-text";
@@ -209,7 +211,8 @@ export function ActiveMission({ id }: { id: string }) {
   const hydrated = useRescueHydrated();
   const state = useRescueStore();
   const arrive = useRescueStore((s) => s.volunteerArrive);
-  const confirmPickup = useRescueStore((s) => s.volunteerConfirmPickup);
+  const network = useNetworkAction();
+  const pickupQueued = useQueued(id, "pickup");
   const handToHost = useRescueStore((s) => s.volunteerHandToHost);
   const withdraw = useRescueStore((s) => s.volunteerWithdraw);
   const [ticks, setTicks] = useState<ManualTicks>({
@@ -414,16 +417,14 @@ export function ActiveMission({ id }: { id: string }) {
         <Button
           size="lg"
           className="h-11 max-md:flex-1"
-          disabled={!ready}
+          disabled={!ready || network.busy || pickupQueued}
           aria-describedby={hintId}
-          onClick={() =>
-            run(
-              confirmPickup(id, ME, checklist, getDemoNow()),
-              t("volunteer.mission.handover.pickedUp", { point: point.name }),
-            )
-          }
+          onClick={async () => {
+            const result = await network.perform({ kind: "pickup", rescueId: id, at: getDemoNow().toISOString(), checklist });
+            if (result !== "queued") run(result === "done", t("volunteer.mission.handover.pickedUp", { point: point.name }));
+          }}
         >
-          {t("volunteer.mission.handover.confirm")}
+          {network.busy ? <SendingLabel /> : t("volunteer.mission.handover.confirm")}
         </Button>
       );
     }
@@ -682,6 +683,7 @@ export function ActiveMission({ id }: { id: string }) {
         <div className="px-4 pb-4">{summary}</div>
       </details>
 
+      {pickupQueued && mission.step === "handover" ? <QueuedNote /> : null}
       {action ? (
         <StickyActionBar className="max-md:flex-row">{action}</StickyActionBar>
       ) : null}

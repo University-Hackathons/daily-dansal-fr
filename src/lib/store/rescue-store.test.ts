@@ -190,8 +190,9 @@ describe("flagged, no volunteer, escalation and adoption", () => {
     expect(rescue(id).status).toBe("no_volunteer");
     expect(store().escalate(id, at("20:02"))).toBe(true);
     expect(rescue(id).status).toBe("escalated");
-    const offer = rescue(id).offer!;
-    expect(offer).not.toBeNull();
+    // Offered to several volunteers at once; the first yes wins.
+    const offer = rescue(id).groupOffers![0];
+    expect(offer).toBeDefined();
     expect(store().acceptOffer(id, offer.volunteerId, at("20:03"))).toBe(true);
     expect(rescue(id).status).toBe("matched");
   });
@@ -256,8 +257,9 @@ describe("scenarios", () => {
   });
 
   it("loads the no-volunteer scenario", () => {
-    store().loadScenario("noVolunteer");
-    expect(Object.values(store().rescues)[0].status).toBe("no_volunteer");
+    store().loadScenario("no_volunteer");
+    const big = Object.values(store().rescues).find((r) => store().listings[r.listingId].portions === 90)!;
+    expect(big.status).toBe("no_volunteer");
     expect(notificationsFor(store(), "donor")[0].kind).toBe("noVolunteer");
   });
 });
@@ -343,7 +345,7 @@ describe("timeline and Assurance Record", () => {
   });
 
   it("ends the timeline where a rescue stopped", () => {
-    const id = list(sample("l-buns", { portions: 120, cookedAt: at("19:45") }), at("20:00"));
+    const id = list(sample("l-buns", { portions: 90, cookedAt: at("19:45") }), at("20:00"));
     const steps = rescueTimeline(store(), id);
     expect(steps.map((s) => [s.status, s.state])).toEqual([
       ["listed", "done"],

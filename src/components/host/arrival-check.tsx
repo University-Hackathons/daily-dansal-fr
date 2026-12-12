@@ -161,6 +161,17 @@ export function ArrivalCheck({ rescue, listing, donorName, volunteerName, onAcce
             void formik.submitForm();
           }}
         >
+          {rescue.checkOnArrival?.length ? (
+            <div role="note" className="flex flex-col gap-1 rounded-lg bg-warning/15 p-3 text-sm ring-1 ring-warning/40">
+              <p className="font-medium">{t("host.tonight.checkOnArrival")}</p>
+              <p>{t("exceptions.check.hostIntro", { donor: donorName })}</p>
+              <ul className="list-disc ps-5">
+                {rescue.checkOnArrival.map((r) => (
+                  <li key={r.key}>{t(r.key, r.vars)}</li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
           <fieldset className="flex flex-col gap-1">
             <legend className="mb-1 font-medium">{t("host.check.checks")}</legend>
             <label className="flex min-h-11 items-center gap-3">
