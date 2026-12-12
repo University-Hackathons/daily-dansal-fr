@@ -7,6 +7,107 @@ import type { PartialDictionary } from "./types";
  * match across languages (they are fictional proper nouns).
  */
 export const si: PartialDictionary = {
+  network: {
+    settings: {
+      offlineHint: "මෙය අක්‍රිය කරන තුරු ස්වේච්ඡා ක්‍රියා පිටතට යන පෙට්ටියේ රැඳේ.", // TODO verify
+      offline: "නොබැඳි බව අනුකරණය කරන්න", // TODO verify
+      poorHint: "ක්‍රියා තත්පර 3 ක් ගන්නා අතර පිටු සෙමින් පූරණය වේ.", // TODO verify
+      poor: "දුර්වල සම්බන්ධතාවයක් අනුකරණය කරන්න", // TODO verify
+      title: "සම්බන්ධතාවය", // TODO verify
+    },
+    smsHint: "දත්ත නැද්ද? පිළිගැනීමට SMS ඉල්ලීමට YES ලෙස පිළිතුරු දෙන්න.", // TODO verify
+    simulatedOffline: "ඔබ නොබැඳිව සිටී (අනුකරණය). ක්‍රියා සුරැක පසුව යවනු ලැබේ.", // TODO verify
+    waiting: {
+      other: "යාවත්කාලීන {count} ක් රැඳී ඇත", // TODO verify
+      one: "යාවත්කාලීන 1 ක් රැඳී ඇත", // TODO verify
+    },
+    syncFailed: {
+      other: "යාවත්කාලීන {count} ක් යැවිය නොහැකි විය: ප්‍රමාද වැඩියි (ඉල්ලීම හෝ ආරක්ෂිත කාලය ඉක්මවා ඇත).", // TODO verify
+      one: "යාවත්කාලීන 1 ක් යැවිය නොහැකි විය: ප්‍රමාද වැඩියි (ඉල්ලීම හෝ ආරක්ෂිත කාලය ඉක්මවා ඇත).", // TODO verify
+    },
+    synced: {
+      other: "යාවත්කාලීන {count} ක් සමමුහුර්ත කළා", // TODO verify
+      one: "යාවත්කාලීන 1 ක් සමමුහුර්ත කළා", // TODO verify
+    },
+    sending: "යවමින්…", // TODO verify
+    queued: {
+      later: "ඔබ නැවත සබැඳි වූ විට යවනු ලැබේ.", // TODO verify
+      body: "මෙම දුරකථනයේ සුරැකිණි. ඔබ නැවත සබැඳි වූ විට යවනු ලැබේ.", // TODO verify
+      title: "මෙම දුරකථනයේ සුරැකිණි", // TODO verify
+    },
+  },
+  exceptions: {
+    collect: {
+      backDone: "පැමිණි ලෙස සලකුණු කළා. කරුණාකර පැමිණීමේ පරීක්ෂාව කරන්න.", // TODO verify
+      back: "එය අප ළඟ ඇත", // TODO verify
+      noDone: "ගැටලුවක් නැහැ. ඇසූ ස්වේච්ඡා සේවකයන්ට තවමත් එකඟ විය හැකියි.", // TODO verify
+      yesDone: "ස්තූතියි. ඔබ එන බව {donor} දනී.", // TODO verify
+      no: "අද රෑ නැහැ", // TODO verify
+      yes: "ඔව්, අපි එකතු කරමු", // TODO verify
+      hint: "ඔබේ කණ්ඩායමට එය ගෙනා හැකි නම්, ඔව් කියන්න. සුපුරුදු පරිදි පැමිණි විට පරීක්ෂා කරන්න.", // TODO verify
+      ask: "{donor} හි {dish} කොටස් {portions}: කිසිදු ස්වේච්ඡා සේවකයෙකුට කලට ගත නොහැකියි.", // TODO verify
+      title: "ඔබට එකතු කළ හැකිද?", // TODO verify
+    },
+    zeroPoints: "මෙම ගලවාගැනීම සඳහා ලකුණු ලබා දෙන්නේ නැහැ.", // TODO verify
+    rejected: {
+      title: "ස්ථානයේදී පිළිගත්තේ නැහැ", // TODO verify
+    },
+    expired: {
+      body: "{time} ට පෙර කිසිවෙකුට එය වෙත ළඟා විය නොහැකි වූ නිසා එය අගුළු දමා ඇති අතර මිනිසුන්ට නොයයි. එය ඔබේ වරදක් නොවේ: උත්සාහයට ස්තූතියි. එය තවමත් කොම්පෝස්ට් හෝ සත්ව ආහාර සඳහා යා හැකියි.", // TODO verify
+      title: "ආරක්ෂිත කාලය අවසන්", // TODO verify
+    },
+    widened: {
+      left: "ආරක්ෂිත ඔරලෝසුවේ මිනිත්තු {minutes} ක් ඉතිරියි.", // TODO verify
+      volunteersOnly: "අපි ස්වේච්ඡා සේවකයන් {count} දෙනෙකුගෙන් එකවර ඇසුවා. පළමු එකඟතාවය ලැබෙන අය එය ගනී.", // TODO verify
+      body: "අපි {point} ගෙන් (\"ඔබට එකතු කළ හැකිද?\") සහ ස්වේච්ඡා සේවකයන් {count} දෙනෙකුගෙන් එකවර ඇසුවා. පළමු එකඟතාවය ලැබෙන අය එය ගනී.", // TODO verify
+      title: "අපි සෙවීම පුළුල් කළා", // TODO verify
+    },
+    looking: {
+      waiting: "හරි. අපි දිගටම සොයා ඔබට දන්වන්නෙමු.", // TODO verify
+      keepWaiting: "දිගටම රැඳී සිටින්න", // TODO verify
+      askedNow: "ළඟම ස්ථානයෙන් සහ තවත් ස්වේච්ඡා සේවකයන්ගෙන් ඇසුවා.", // TODO verify
+      askNow: "දැන්ම ස්ථානයෙන් සහ තවත් ස්වේච්ඡා සේවකයන්ගෙන් අසන්න", // TODO verify
+      auto: "{time} ට (මිනිත්තු {minutes} ට අඩු කාලයක් ඉතිරි විට) අපි ළඟම දන්සල් ස්ථානයෙන් සහ ස්වේච්ඡා සේවකයන් 3 දෙනෙකුගෙන් එකවර අසමු.", // TODO verify
+      noYes: "තවම කිසිවෙකු එකඟ වී නැහැ. අපි ඊළඟ ස්වේච්ඡා සේවකයන්ගෙන් අසමින් සිටිමු.", // TODO verify
+      noneFit: "දැන් ඔබේ පැත්තට යන කිසිවෙකුට මෙපමණ ප්‍රමාණයක් ගෙනයා නොහැකියි.", // TODO verify
+      title: "තවමත් සොයමින්…", // TODO verify
+    },
+    failed: "එය සාර්ථක වුණේ නැහැ. කරුණාකර නැවත උත්සාහ කරන්න.", // TODO verify
+    withdrawn: "ලැයිස්තුව ඉවත් කළා. එකතු කරන්නැයි කිසිවෙකුගෙන් ඉල්ලන්නේ නැහැ.", // TODO verify
+    withdraw: "ලැයිස්තුව ඉවත් කරන්න", // TODO verify
+    check: {
+      publish: "තහවුරු කර ප්‍රකාශ කරන්න", // TODO verify
+      onHold: "සුරැකිණි නමුත් රඳවා ඇත: ගලවාගැනීමේ පිටුවේ එක් එක් කරුණ තහවුරු කරන්න හෝ නිවැරදි කරන්න.", // TODO verify
+      liveHost: "ඔබ තහවුරු කළ කරුණු සත්කාරකයා පැමිණි විට පරීක්ෂා කරයි.", // TODO verify
+      hostIntro: "{donor} මේවා තහවුරු කළා. කරුණාකර පළමුව මේවා බලන්න:", // TODO verify
+      host: "සත්කාරකයාට මෙම කරුණු සමඟ \"⚠ පැමිණි විට පරීක්ෂා කරන්න\" පෙනේ.", // TODO verify
+      confirm: {
+        allergens: "මම ඇලර්ජන පරීක්ෂා කර ලේබලයේ සඳහන් කළෙමි", // TODO verify
+        large: "කොටස් ගණන නිවැරදි බවත් ගෙනයාමට ඇසුරුම් කර ඇති බවත් මම තහවුරු කරමි", // TODO verify
+        dairyEgg: "එය ආවරණය කර සිසිල්ව තබා ඇති බවත් තවමත් කෑමට සුදුසු බවත් මම තහවුරු කරමි", // TODO verify
+      },
+      legend: "තහවුරු කළ යුතු දේ", // TODO verify
+      intro: "මේවා පෝරමයේ නිවැරදි කරන්න, නැතහොත් තහවුරු කිරීමට එකින් එක සලකුණු කරන්න. සියල්ල අවසන් වන තුරු කිසිවෙකුගෙන් එකතු කරන්නැයි ඉල්ලන්නේ නැහැ.", // TODO verify
+      title: "කරුණාකර පළමුව කරුණු කිහිපයක් පරීක්ෂා කරන්න", // TODO verify
+    },
+    block: {
+      notYou: "අන් අය ගැන සිතීමට ස්තූතියි. මෙය ආහාර ආරක්ෂණ නීතියක් මිස ඔබේ කුස්සිය ගැන තීරණයක් නොවේ.", // TODO verify
+      why: {
+        expired: "එහි පැය 2 ආරක්ෂිත කාලය දැනටමත් ඉක්මවා ඇති නිසා දැන් කෑමට ආරක්ෂිත නැහැ.", // TODO verify
+        rawAtRoomTemp: "අමු මාළු, මස් හෝ බිත්තර කාමර උෂ්ණත්වයේ බෙදාගත නොහැකියි: පැය කිහිපයකින් අසනීප විය හැකියි.", // TODO verify
+      },
+      title: "මෙම ආහාර මිනිසුන් සමඟ බෙදාගත නොහැකියි", // TODO verify
+    },
+    alternatives: {
+      fictional: "මූලාකෘතිය සඳහා කල්පිත හවුල්කරුවන්.", // TODO verify
+      kinds: {
+        animalFeed: "සත්ව ආහාර", // TODO verify
+        compost: "කොම්පෝස්ට්", // TODO verify
+      },
+      body: "මිනිසුන්ට දිය නොහැකි ආහාර කුණු බඳුනට දමනවා වෙනුවට කොම්පෝස්ට් හෝ සත්ව ආහාර සඳහා යැවිය හැකියි. මෙම හවුල්කරුවන් ප්‍රදේශයෙන් එකතු කරයි.", // TODO verify
+      title: "එයට තවමත් යහපතක් කළ හැකියි", // TODO verify
+    },
+  },
   common: {
     appName: "Daily Dansal",
     why: "ඇයි?", // TODO verify
@@ -88,6 +189,25 @@ export const si: PartialDictionary = {
     estimate: "ඇස්තමේන්තුව", // TODO verify
   },
   settings: {
+    scenario: {
+      hints: {
+        rejected_at_hub: "St. Anne's හට Sunrise හි බනිස් පිළිගත නොහැකි විය. පරිත්‍යාගශීලියාට සහ Hashini ට ලැබුණු සටහන් සහ සහතික වාර්තාව බලන්න.", // TODO verify
+        offline_volunteer: "Hashini ගේ දුරකථනය නොබැඳිව ඇත. කොත්තු ඉල්ලීම පිළිගෙන \"නොබැඳි බව අනුකරණය\" අක්‍රිය කරන්න.", // TODO verify
+        no_volunteer: "කිසිවෙකුට ගෙනයා නොහැකි බනිස් 90. ඉහළ නැංවීම බැලීමට ඔරලෝසුව 20:08 පසු කරන්න.", // TODO verify
+        unsafe_listing: "Sunrise හි අවහිර කළ අමු මාළු ලැයිස්තුවක් සහ පරීක්ෂා බලාපොරොත්තු වන බනිස් ඇත. පරිත්‍යාගශීලී → මුල් පිටුව විවෘත කරන්න.", // TODO verify
+        happy_path: "සිකුරාදා 20:00. එක් පරිත්‍යාගයක් ලැයිස්තුවේ සිට බලපෑම දක්වා අනුගමනය කරන්න.", // TODO verify
+      },
+      names: {
+        rejected_at_hub: "2d · ස්ථානයේදී ප්‍රතික්ෂේප විය", // TODO verify
+        offline_volunteer: "2c · ස්වේච්ඡා සේවකයා නොබැඳිව", // TODO verify
+        no_volunteer: "2b · ස්වේච්ඡා සේවකයෙකු නැත", // TODO verify
+        unsafe_listing: "2a · අනාරක්ෂිත ලැයිස්තුව", // TODO verify
+        happy_path: "1 · සාමාන්‍ය ගමන", // TODO verify
+      },
+      loaded: "පූරණය විය: {name}", // TODO verify
+      load: "අවස්ථාව පූරණය කරන්න", // TODO verify
+      label: "පරීක්ෂණ අවස්ථාව", // TODO verify
+    },
     demo: {
       title: "ආදර්ශන දත්ත", // TODO verify
       hint: "සියලු ලැයිස්තු, බේරාගැනීම්, දැනුම්දීම් සහ ආදර්ශන ඔරලෝසුව සිකුරාදා රාත්‍රී 8:00 ට නැවත සකසයි.", // TODO verify
@@ -144,6 +264,27 @@ export const si: PartialDictionary = {
       defaultTitle: "අතිරික්ත ආහාර", // TODO verify
     },
     notify: {
+      flaggedCheck: {
+        body: "කිසිවෙකුගෙන් රැගෙන යාමට ඉල්ලීමට පෙර {dish} ඔබේ පරීක්ෂාව බලාපොරොත්තුවෙන් සිටී.", // TODO verify
+        title: "කරුණාකර කරුණු කිහිපයක් තහවුරු කරන්න", // TODO verify
+      },
+      expiredDonor: {
+        body: "ආරක්ෂිත කාලය ({time}) ට පෙර කිසිවෙකුට {dish} වෙත ළඟා විය නොහැකි විය, එබැවින් එය අගුළු දමා ඇති අතර මිනිසුන්ට නොයයි. එය තවමත් කොම්පෝස්ට් හෝ සත්ව ආහාර සඳහා යා හැක.", // TODO verify
+        title: "අද රාත්‍රියේ උත්සාහ කළාට ස්තුතියි", // TODO verify
+      },
+      hostCollecting: {
+        body: "{point} කණ්ඩායම {eta} පමණ {dish} රැගෙන යනු ඇත.", // TODO verify
+        title: "{point} එය රැගෙන යයි", // TODO verify
+      },
+      collectRequest: {
+        body: "{donor} වෙතින් {dish} කොටස් {portions}කට ස්වේච්ඡා සේවකයෙකු නැත. {safeUntil} දක්වා ආරක්ෂිතයි.", // TODO verify
+        title: "ඔබට රැගෙන යා හැකිද?", // TODO verify
+      },
+      widened: {
+        hostOnly: "{dish} සඳහා මිනිත්තු 45කට අඩු කාලයක් ඉතිරියි. ගැළපෙන ස්වේච්ඡා සේවකයෙකු නැති නිසා {point} හට එය රැගෙන යා හැකිදැයි ඇසුවෙමු.", // TODO verify
+        body: "{dish} සඳහා මිනිත්තු 45කට අඩු කාලයක් ඉතිරිව ඇති නිසා අපි {point} සහ ස්වේච්ඡා සේවකයන් {count} දෙනෙකුගෙන් එකවර ඇසුවෙමු.", // TODO verify
+        title: "සෙවීම පුළුල් කරමින්", // TODO verify
+      },
       offer: {
         title: "නව බේරාගැනීමේ යෝජනාවක්", // TODO verify
         body: "{donor} වෙතින් {dish} කොටස් {portions}ක් {point} සඳහා. එකතු කිරීම {time} පමණ.", // TODO verify

@@ -2,6 +2,7 @@
 
 import { useMemo } from "react";
 import Link from "next/link";
+import { RescueExceptions } from "./rescue-exceptions";
 import { ArrowLeftIcon, BikeIcon, ClockIcon, HeartHandshakeIcon, MapPinnedIcon, SearchXIcon, SparklesIcon } from "lucide-react";
 import { EmptyState } from "@/components/shared/empty-state";
 import { PageContainer } from "@/components/shared/layout";
@@ -206,7 +207,7 @@ export function DonorRescueDetail({ id }: { id: string }) {
       description={t("donor.rescue.listedAt", { time: formatSlTime(listing.createdAt), portions: listing.portions })}
     >
       <BackLink label={t("donor.rescue.back")} />
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_22rem] lg:grid-rows-[repeat(6,auto)_1fr] lg:gap-6">
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_22rem] lg:grid-rows-[repeat(7,auto)_1fr] lg:gap-6">
         <div className="min-w-0 lg:col-start-1">
           <SafetyClock cookedAt={listing.cookedAt} storage={listing.storage} size="lg" />
         </div>
@@ -229,6 +230,10 @@ export function DonorRescueDetail({ id }: { id: string }) {
           </CardContent>
         </Card>
 
+        <div className="min-w-0 lg:col-start-1 empty:hidden">
+          <RescueExceptions rescue={rescue} dish={listingName(listing, t)} />
+        </div>
+
         {showHandover && checkin ? (
           <div className="min-w-0 lg:col-start-1">
             <HandoverPanel
@@ -245,7 +250,7 @@ export function DonorRescueDetail({ id }: { id: string }) {
           <StatusTimeline steps={timeline} notes={notes} />
         </div>
 
-        <aside aria-label={t("donor.rescue.match.panel")} className="min-w-0 lg:col-start-2 lg:row-span-7 lg:row-start-1">
+        <aside aria-label={t("donor.rescue.match.panel")} className="min-w-0 lg:col-start-2 lg:row-span-8 lg:row-start-1">
           {aside}
         </aside>
 

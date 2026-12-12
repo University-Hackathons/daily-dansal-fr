@@ -1,5 +1,6 @@
 "use client";
 
+import { ConnectionSettings } from "@/components/shared/connection-settings";
 import { DemoDataSettings } from "@/components/shared/demo-data-settings";
 import { DisplaySettings } from "@/components/shared/display-settings";
 import { ResponsiveDialog } from "@/components/shared/responsive-dialog";
@@ -24,7 +25,8 @@ export function SettingsPanel() {
     >
       <div className="flex flex-col gap-4">
         <DisplaySettings />
-        <DemoDataSettings />
+        <ConnectionSettings />
+      <DemoDataSettings />
       </div>
     </ResponsiveDialog>
   );

@@ -38,6 +38,9 @@ describe("rescue state machine", () => {
     ["flagged", "listed"],
     ["flagged", "cancelled"],
     ["listed", "no_volunteer"],
+    ["listed", "escalated"],
+    ["listed", "cancelled"],
+    ["no_volunteer", "cancelled"],
     ["no_volunteer", "escalated"],
     ["escalated", "matched"],
     ["escalated", "expired"],
@@ -56,7 +59,7 @@ describe("rescue state machine", () => {
     ["delivered", "expired"],
     ["confirmed", "rejected_at_hub"],
     ["rejected_at_hub", "confirmed"],
-    ["listed", "cancelled"],
+    ["confirmed", "cancelled"],
   ])("refuses %s → %s", (from, to) => {
     expect(canTransition(from, to)).toBe(false);
   });

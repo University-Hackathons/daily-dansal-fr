@@ -10,6 +10,7 @@ import { SafetyClock } from "@/components/shared/safety-clock";
 import { SimulatedBadge } from "@/components/shared/simulated-badge";
 import { WhyThisMatch } from "@/components/shared/why-this-match";
 import { listingName } from "@/components/shared/notifications/notification-text";
+import { QueuedNote, SendingLabel } from "@/components/shared/pending-sync";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -19,11 +20,11 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { DANSAL_POINTS, getDonor } from "@/lib/data";
+import { DANSAL_POINTS, DEMO_PERSONAS, getDonor } from "@/lib/data";
 import { predictDifficulty, type Difficulty } from "@/lib/engine/difficulty";
 import { formatSlTime } from "@/lib/engine/time";
 import { useT } from "@/lib/i18n/use-t";
-import type { Rescue, StoredListing } from "@/lib/store/rescue-store";
+import { offerFor, type Rescue, type StoredListing } from "@/lib/store/rescue-store";
 import { cn } from "@/lib/utils";
 
 const DIFFICULTY_TONE: Record<Difficulty, string> = {
@@ -39,6 +40,8 @@ export interface MissionCardProps {
   now: Date;
   onAccept: () => void;
   onDecline: () => void;
+  /** Poor connection: "sending"; offline: "queued" in the outbox. */
+  pending?: "sending" | "queued";
 }
 
 /**
@@ -52,10 +55,12 @@ export function MissionCard({
   listing,
   now,
   onAccept,
+  pending,
   onDecline,
 }: MissionCardProps) {
   const t = useT();
-  const offer = rescue.offer!;
+  // Her own offer, or her place in an escalation's group offer (first yes wins).
+  const offer = offerFor(rescue, DEMO_PERSONAS.volunteer)!;
   const donor = getDonor(rescue.donorId);
   const point = DANSAL_POINTS.find((p) => p.id === offer.pointId);
   const difficulty = donor ? predictDifficulty(listing, donor.history) : null;
@@ -172,17 +177,19 @@ export function MissionCard({
           bare
         />
       </CardContent>
-      <CardFooter className="flex gap-2 max-[359px]:flex-col">
+      <CardFooter className="flex flex-wrap gap-2 max-[359px]:flex-col">
+        {pending === "queued" ? <QueuedNote className="w-full" /> : null}
         <Button
           variant="outline"
           size="lg"
           className="h-11 flex-1"
           onClick={onDecline}
+          disabled={!!pending}
         >
           {t("volunteer.missions.decline")}
         </Button>
-        <Button size="lg" className="h-11 flex-1" onClick={onAccept}>
-          {t("volunteer.missions.accept")}
+        <Button size="lg" className="h-11 flex-1" onClick={onAccept} disabled={!!pending}>
+          {pending === "sending" ? <SendingLabel /> : t("volunteer.missions.accept")}
         </Button>
       </CardFooter>
     </Card>

@@ -8,6 +8,7 @@ import type { MatchResult } from "@/lib/engine/matching";
 import type { TranslateVars } from "@/lib/i18n/translate";
 import type { Role } from "@/lib/navigation";
 import { getDemoNow } from "./clock-store";
+import { useConnectionStore } from "./connection";
 import * as ops from "./rescue/actions";
 import type { MissionPlace } from "./rescue/actions";
 import { buildScenario } from "./rescue/scenarios";
@@ -29,6 +30,8 @@ export * from "./rescue/selectors";
 export { ALLOWED_TRANSITIONS, FINAL_STATES, PRE_DELIVERY_STATES, canTransition, isFinal } from "./rescue/machine";
 export {
   HOST_CHECK_KEYS,
+  HOST_COLLECT_MINUTES,
+  offerFor,
   PHONE_REPLY_MAX,
   ON_TIME_GRACE_MINUTES,
   REQUIRED_CHECKLIST,
@@ -59,6 +62,8 @@ export interface RescueActions {
   confirmListing: (rescueId: string, now?: Now) => RescueStatus | null;
   fixListing: (rescueId: string, fix: ops.ListingFix, now?: Now) => boolean;
   cancelRescue: (rescueId: string, now?: Now) => boolean;
+  /** The donor confirms each "check" item (screening reason keys); the listing goes live. */
+  resolveChecks: (rescueId: string, confirmed: string[], now?: Now) => boolean;
   runMatching: (rescueId: string, now?: Now) => MatchResult | null;
   offerToVolunteer: (rescueId: string, volunteerId: string, pointId: string, now?: Now) => boolean;
   acceptOffer: (rescueId: string, volunteerId: string, now?: Now) => boolean;
@@ -92,6 +97,10 @@ export interface RescueActions {
   submitQuiz: (personId: string, answers: QuizAnswers, now?: Now) => string[];
   markBadgesSeen: (personId: string, badgeIds: string[]) => void;
   escalate: (rescueId: string, now?: Now) => boolean;
+  /** Escalation: "Can you collect?" → yes / not tonight; then "We have it" when the team is back. */
+  hostCollect: (rescueId: string, pointId: string, now?: Now) => boolean;
+  hostDeclineCollect: (rescueId: string, pointId: string, now?: Now) => boolean;
+  hostCollected: (rescueId: string, pointId: string, now?: Now) => boolean;
   adoptRescue: (rescueId: string, volunteerId: string, now?: Now) => boolean;
   /** Expires rescues whose Safety Clock ran out. Returns how many. */
   expireOverdue: (now?: Now) => number;
@@ -158,6 +167,7 @@ export const useRescueStore = create<RescueState>()(
         confirmListing: (id, now) => run((d) => ops.confirmListing(d, id, time(now))),
         fixListing: (id, fix, now) => run((d) => ops.fixListing(d, id, fix, time(now))),
         cancelRescue: (id, now) => run((d) => ops.cancelRescue(d, id, time(now))),
+        resolveChecks: (id, confirmed, now) => run((d) => ops.resolveChecks(d, id, confirmed, time(now))),
         runMatching: (id, now) => run((d) => ops.runMatching(d, id, time(now))),
         offerToVolunteer: (id, v, p, now) => run((d) => ops.offerToVolunteer(d, id, v, p, time(now))),
         acceptOffer: (id, v, now) => run((d) => ops.acceptOffer(d, id, v, time(now))),
@@ -189,6 +199,9 @@ export const useRescueStore = create<RescueState>()(
         submitQuiz: (personId, answers, now) => run((d) => ops.submitQuiz(d, personId, answers, time(now))),
         markBadgesSeen: (personId, badgeIds) => run((d) => ops.markBadgesSeen(d, personId, badgeIds)),
         escalate: (id, now) => run((d) => ops.escalate(d, id, time(now))),
+        hostCollect: (id, point, now) => run((d) => ops.hostCollect(d, id, point, time(now))),
+        hostDeclineCollect: (id, point, now) => run((d) => ops.hostDeclineCollect(d, id, point, time(now))),
+        hostCollected: (id, point, now) => run((d) => ops.hostCollected(d, id, point, time(now))),
         adoptRescue: (id, v, now) => run((d) => ops.adoptRescue(d, id, v, time(now))),
         expireOverdue: (now) => run((d) => ops.expireOverdue(d, time(now))),
         tick: (now) => run((d) => tick(d, time(now))),
@@ -225,9 +238,12 @@ export function useRescueSelector<T>(selector: (data: RescueData) => T): T {
 
 /** True once the saved state has loaded (after mount). Use it to avoid a "not found" flash. */
 export function useRescueHydrated(): boolean {
-  return useSyncExternalStore(
+  const hydrated = useSyncExternalStore(
     (onChange) => useRescueStore.persist.onFinishHydration(onChange),
     () => useRescueStore.persist.hasHydrated(),
     () => false,
   );
+  // "Simulate poor connection": pages show their loading state for 3 s first.
+  const slowLoading = useConnectionStore((s) => s.slowLoading);
+  return hydrated && !slowLoading;
 }

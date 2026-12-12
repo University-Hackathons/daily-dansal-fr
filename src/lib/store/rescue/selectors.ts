@@ -26,6 +26,7 @@ import {
   type BadgeProgress,
   type StreakEvent,
 } from "@/lib/engine/gamification";
+import { searchStage, type SearchStage } from "@/lib/engine/escalation";
 import { DEFAULT_THANKS, estimateImpact, mealsPerWeek, monthOf, totalImpact, type DatedMeals } from "@/lib/engine/impact";
 import { POINTS_RULES, pointsFor } from "@/lib/engine/points";
 import type { Role } from "@/lib/navigation";
@@ -65,7 +66,9 @@ export const donorMealsServed = (data: RescueData, donorId: string = DEMO_PERSON
 
 /** Offers waiting for this volunteer's answer. */
 export const volunteerOffers = (data: RescueData, volunteerId: string = DEMO_PERSONAS.volunteer) =>
-  rescues(data).filter((r) => r.offer?.volunteerId === volunteerId).sort(byNewest);
+  rescues(data)
+    .filter((r) => r.offer?.volunteerId === volunteerId || r.groupOffers?.some((o) => o.volunteerId === volunteerId))
+    .sort(byNewest);
 
 /** Matched or on the way with this volunteer. */
 export const volunteerActive = (data: RescueData, volunteerId: string = DEMO_PERSONAS.volunteer) =>
@@ -74,8 +77,10 @@ export const volunteerActive = (data: RescueData, volunteerId: string = DEMO_PER
     .sort(byNewest);
 
 /** Escalated rescues anyone nearby can adopt. */
-export const openForAdoption = (data: RescueData) =>
-  rescues(data).filter((r) => r.status === "escalated" && !r.offer).sort(byNewest);
+export const openForAdoption = (data: RescueData, volunteerId: string = DEMO_PERSONAS.volunteer) =>
+  rescues(data)
+    .filter((r) => r.status === "escalated" && !r.offer && !r.groupOffers?.some((o) => o.volunteerId === volunteerId))
+    .sort(byNewest);
 
 export const volunteerAdopted = (data: RescueData, volunteerId: string = DEMO_PERSONAS.volunteer) =>
   rescues(data).filter((r) => r.volunteerId === volunteerId && r.adopted).sort(byNewest);
@@ -623,3 +628,32 @@ export function communityMonth(data: RescueData, now: Date | string) {
     ...totalImpact([COMMUNITY_MONTH_SEED.meals, ...session.map((r) => r.servings ?? 0)]),
   };
 }
+
+/* ───────────────────────── Exception paths ───────────────────────── */
+
+/**
+ * Where a donor's rescue stands while nobody has taken it yet
+ * (engine.searchStage), or null once it is matched, final or flagged.
+ */
+export function donorSearchStage(rescue: Rescue, now: Date | string): SearchStage | "escalated" | null {
+  if (rescue.status === "escalated") return "escalated";
+  if (rescue.status !== "listed" && rescue.status !== "no_volunteer") return null;
+  return searchStage({
+    listedAt: rescue.listedAt ?? rescue.createdAt,
+    safeUntil: rescue.safeUntil,
+    noneEligible: rescue.status === "no_volunteer",
+    now,
+  });
+}
+
+/** "Can you collect?" requests waiting for this Point's answer. */
+export const hostCollectRequests = (data: RescueData, pointId: string = DEMO_PERSONAS.host) =>
+  rescues(data)
+    .filter((r) => r.status === "escalated" && r.hostAsk?.pointId === pointId && !r.hostAsk.declined)
+    .sort(byNewest);
+
+/** Rescues this Point's own team said it will collect, not back yet. */
+export const hostCollecting = (data: RescueData, pointId: string = DEMO_PERSONAS.host) =>
+  rescues(data)
+    .filter((r) => r.collector === "host" && r.pointId === pointId && r.status === "matched")
+    .sort(byNewest);

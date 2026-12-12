@@ -3,18 +3,15 @@
 import { useId, useState } from "react";
 import { KeyboardIcon, ScanLineIcon } from "lucide-react";
 import { toast } from "sonner";
+import { QueuedNote, SendingLabel } from "@/components/shared/pending-sync";
+import { useNetworkAction, useQueued } from "@/hooks/use-network";
 import { ResponsiveDialog } from "@/components/shared/responsive-dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { DEMO_PERSONAS } from "@/lib/data";
 import { useT } from "@/lib/i18n/use-t";
 import { getDemoNow } from "@/lib/store/clock-store";
-import {
-  handoverPin,
-  useRescueStore,
-  type MissionPlace,
-} from "@/lib/store/rescue-store";
+import { handoverPin, type MissionPlace } from "@/lib/store/rescue-store";
 
 export interface CodeCheckInProps {
   rescueId: string;
@@ -37,14 +34,26 @@ export function CodeCheckIn({
 }: CodeCheckInProps) {
   const t = useT();
   const id = useId();
-  const scan = useRescueStore((s) => s.volunteerScan);
+  const network = useNetworkAction();
+  const queued = useQueued(rescueId, "scan");
   const pin = handoverPin(rescueId, place);
   const [open, setOpen] = useState(false);
   const [code, setCode] = useState("");
   const [error, setError] = useState<string | null>(null);
 
-  const submit = (value: string, via: "qr" | "code") => {
-    if (scan(rescueId, DEMO_PERSONAS.volunteer, place, value, getDemoNow())) {
+  const submit = async (value: string, via: "qr" | "code") => {
+    // The code is checked on the phone, so a typo is caught even offline.
+    if (value !== pin) {
+      setError(t("volunteer.mission.checkin.wrongCode"));
+      toast.error(t("volunteer.mission.checkin.wrongCode"));
+      return;
+    }
+    const result = await network.perform({ kind: "scan", rescueId, at: getDemoNow().toISOString(), place, code: value });
+    if (result === "queued") {
+      setOpen(false);
+      return;
+    }
+    if (result === "done") {
       setOpen(false);
       toast.success(
         t(`volunteer.mission.checkin.done.${place}`, { name: placeName }),
@@ -60,6 +69,7 @@ export function CodeCheckIn({
 
   return (
     <div className="grid gap-4 md:grid-cols-2">
+      {queued ? <QueuedNote className="md:col-span-2" /> : null}
       <div className="flex flex-col gap-2 rounded-xl p-4 ring-1 ring-foreground/10">
         <p className="font-medium">
           {t("volunteer.mission.checkin.scanTitle")}
@@ -83,8 +93,8 @@ export function CodeCheckIn({
             name: placeName,
           })}
           footer={
-            <Button className="h-11" onClick={() => submit(pin, "qr")}>
-              {t("volunteer.mission.checkin.simulate")}
+            <Button className="h-11" disabled={network.busy || queued} onClick={() => void submit(pin, "qr")}>
+              {network.busy ? <SendingLabel /> : t("volunteer.mission.checkin.simulate")}
             </Button>
           }
         >
@@ -118,7 +128,7 @@ export function CodeCheckIn({
             setError(t("volunteer.mission.checkin.codeFormat"));
             return;
           }
-          submit(code, "code");
+          void submit(code, "code");
         }}
       >
         <Label htmlFor={`${id}-code`} className="font-medium">
@@ -145,9 +155,15 @@ export function CodeCheckIn({
             className="w-28 text-center font-mono tracking-[0.3em]"
             placeholder="0000"
           />
-          <Button type="submit" variant="outline" className="h-11">
-            <KeyboardIcon aria-hidden data-icon="inline-start" />
-            {t("volunteer.mission.checkin.submitCode")}
+          <Button type="submit" variant="outline" className="h-11" disabled={network.busy || queued}>
+            {network.busy ? (
+              <SendingLabel />
+            ) : (
+              <>
+                <KeyboardIcon aria-hidden data-icon="inline-start" />
+                {t("volunteer.mission.checkin.submitCode")}
+              </>
+            )}
           </Button>
         </div>
         {error ? (

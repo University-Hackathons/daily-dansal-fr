@@ -1,30 +1,22 @@
 "use client";
 
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect } from "react";
 import { WifiOffIcon } from "lucide-react";
+import { useBrowserOnline, useConnectionMode } from "@/hooks/use-network";
 import { useT } from "@/lib/i18n/use-t";
-
-function subscribe(onChange: () => void) {
-  window.addEventListener("online", onChange);
-  window.addEventListener("offline", onChange);
-  return () => {
-    window.removeEventListener("online", onChange);
-    window.removeEventListener("offline", onChange);
-  };
-}
+import { useConnectionStore } from "@/lib/store/connection";
 
 /**
- * Slim strip under the prototype ribbon while the browser is offline.
- * Sets data-offline on <html>, which grows --ribbon-h so sticky and fixed
- * UI moves down instead of being covered.
+ * Two-line strip under the prototype ribbon while offline (the browser's own
+ * state or "Simulate offline" in settings): what still works, how many
+ * actions are waiting, and the SMS fallback. Sets data-offline on <html>,
+ * which grows --ribbon-h so sticky and fixed UI moves down instead of being covered.
  */
 export function OfflineBanner() {
   const t = useT();
-  const online = useSyncExternalStore(
-    subscribe,
-    () => navigator.onLine,
-    () => true,
-  );
+  const browserOnline = useBrowserOnline();
+  const online = useConnectionMode() !== "offline";
+  const waiting = useConnectionStore((s) => s.outbox.length);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -38,10 +30,16 @@ export function OfflineBanner() {
       {online ? null : (
         <div
           data-slot="offline-banner"
-          className="fixed inset-x-0 top-(--ribbon-base) z-40 flex h-(--offline-h) items-center justify-center gap-1.5 overflow-hidden bg-warning px-4 text-center text-xs leading-none font-medium whitespace-nowrap text-warning-foreground"
+          className="fixed inset-x-0 top-(--ribbon-base) z-40 flex h-(--offline-h) flex-col items-center justify-center overflow-hidden bg-warning px-4 text-center text-xs leading-tight text-warning-foreground"
         >
-          <WifiOffIcon className="size-3.5 shrink-0" aria-hidden />
-          <span className="truncate">{t("offline.message")}</span>
+          <span className="flex max-w-full items-center gap-1.5 font-medium">
+            <WifiOffIcon className="size-3.5 shrink-0" aria-hidden />
+            <span className="truncate">
+              {browserOnline ? t("network.simulatedOffline") : t("offline.message")}
+              {waiting > 0 ? ` · ${t(`network.waiting.${waiting === 1 ? "one" : "other"}`, { count: waiting })}` : ""}
+            </span>
+          </span>
+          <span className="max-w-full truncate">{t("network.smsHint")}</span>
         </div>
       )}
     </div>

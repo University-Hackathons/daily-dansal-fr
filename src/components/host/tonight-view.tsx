@@ -18,7 +18,11 @@ import { useDemoNow } from "@/hooks/use-demo-now";
 import { useT } from "@/lib/i18n/use-t";
 import type { TFunction } from "@/lib/i18n/language-provider";
 import { hostStats, hostTonight, useRescueHydrated, useRescueStore, type Rescue, type StoredListing } from "@/lib/store/rescue-store";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { getDemoNow } from "@/lib/store/clock-store";
 import { ArrivalCheck } from "./arrival-check";
+import { CollectRequests } from "./collect-requests";
 import { Confetti } from "./confetti";
 import { allergenLabels, dietLabels } from "./listing-tags";
 import { PrivacyNote } from "./privacy-note";
@@ -41,11 +45,15 @@ function Chips({ items, none, tone }: { items: string[]; none: string; tone?: "w
   );
 }
 
+/** "⚠ Check on arrival", with the items the donor confirmed (allergens, time out of the fridge...). */
 function ScreeningFlag({ rescue, t }: { rescue: Rescue; t: TFunction }) {
   if (rescue.screening?.level !== "check") return null;
   return (
-    <span className="inline-flex items-center rounded-md bg-warning/15 px-2 py-1 text-xs font-medium ring-1 ring-warning/40">
-      {t("host.tonight.checkOnArrival")}
+    <span className="inline-flex flex-col gap-0.5 rounded-md bg-warning/15 px-2 py-1 text-xs ring-1 ring-warning/40">
+      <span className="font-medium">{t("host.tonight.checkOnArrival")}</span>
+      {rescue.checkOnArrival?.map((r) => (
+        <span key={r.key}>{t(r.key, r.vars)}</span>
+      ))}
     </span>
   );
 }
@@ -68,6 +76,7 @@ export function TonightView() {
   const hydrated = useRescueHydrated();
   const state = useRescueStore();
   const [burst, setBurst] = useState(0);
+  const collected = useRescueStore((s) => s.hostCollected);
   const rows = useMemo(() => hostTonight(state, POINT_ID), [state]);
   const stats = useMemo(() => hostStats(state, POINT_ID), [state]);
   const point = DANSAL_POINTS.find((p) => p.id === POINT_ID)!;
@@ -78,7 +87,17 @@ export function TonightView() {
     const donor = getDonor(rescue.donorId)?.name ?? "";
     const volunteer = VOLUNTEERS.find((v) => v.id === rescue.volunteerId)?.name;
     const action: ReactNode =
-      rescue.status === "delivered" ? (
+      rescue.collector === "host" && rescue.status === "matched" ? (
+        <Button
+          className="h-11"
+          onClick={() => {
+            if (collected(rescue.id, POINT_ID, getDemoNow())) toast.success(t("exceptions.collect.backDone"));
+            else toast.error(t("exceptions.failed"));
+          }}
+        >
+          {t("exceptions.collect.back")}
+        </Button>
+      ) : rescue.status === "delivered" ? (
         <ArrivalCheck
           rescue={rescue}
           listing={listing}
@@ -110,6 +129,8 @@ export function TonightView() {
         />
         <StatTile icon={UtensilsIcon} value={hydrated ? stats.servedTonight : "–"} label={t("host.tonight.stats.served")} />
       </section>
+
+      <CollectRequests />
 
       <section aria-labelledby="host-incoming" className="flex flex-col gap-3">
         <h3 id="host-incoming" className="text-lg font-semibold">

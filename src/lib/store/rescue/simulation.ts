@@ -6,6 +6,7 @@ import {
   confirmPickup,
   donorConfirmHandover,
   expireOverdue,
+  followUpSearches,
   handoverFor,
   hostConfirm,
   iso,
@@ -42,10 +43,13 @@ export function simulateOthers(data: RescueData, now: Now): void {
     ms(at) <= nowMs && (safeUntil === undefined || ms(at) < ms(safeUntil));
 
   for (const rescue of Object.values(data.rescues)) {
-    const offer = rescue.offer;
-    if (offer && offer.volunteerId !== DEMO_PERSONAS.volunteer) {
-      const at = addMinutes(offer.offeredAt, SIM_ACCEPT_MINUTES);
-      if (due(at, rescue.safeUntil)) acceptOffer(data, rescue.id, offer.volunteerId, at);
+    // Simulated volunteers say yes 3 minutes after an offer (escalation group offers too; first yes wins).
+    const offers = [rescue.offer, ...(rescue.groupOffers ?? [])]
+      .filter((o) => o && o.volunteerId !== DEMO_PERSONAS.volunteer)
+      .sort((a, b) => ms(a!.offeredAt) - ms(b!.offeredAt));
+    for (const offer of offers) {
+      const at = addMinutes(offer!.offeredAt, SIM_ACCEPT_MINUTES);
+      if (due(at, rescue.safeUntil) && acceptOffer(data, rescue.id, offer!.volunteerId, at)) break;
     }
     const others = rescue.volunteerId && rescue.volunteerId !== DEMO_PERSONAS.volunteer;
     if (others && rescue.status === "matched" && rescue.pickupEta && due(rescue.pickupEta, rescue.safeUntil)) {
@@ -73,9 +77,13 @@ export function simulateOthers(data: RescueData, now: Now): void {
 
 /**
  * What the app runs on every demo-clock change: simulated people act first
- * (their steps are in the past), then overdue rescues expire.
+ * (their steps are in the past), then unanswered offers lapse and short
+ * clocks escalate, then overdue rescues expire.
  */
 export function tick(data: RescueData, now: Now): number {
+  simulateOthers(data, now);
+  followUpSearches(data, now);
+  // Escalation may have asked simulated volunteers who already had time to answer.
   simulateOthers(data, now);
   return expireOverdue(data, iso(now));
 }
