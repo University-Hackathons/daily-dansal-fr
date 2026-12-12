@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useSyncExternalStore } from "react";
-import { MEDIA, type Breakpoint } from "@/lib/design/breakpoints";
 
 /**
  * Subscribe to a CSS media query. Returns false during SSR and the first
@@ -23,9 +22,3 @@ export function useMediaQuery(query: string): boolean {
   );
 }
 
-/** Current layout breakpoint: "mobile" | "tablet" | "desktop". */
-export function useBreakpoint(): Breakpoint {
-  const isTablet = useMediaQuery(MEDIA.md);
-  const isDesktop = useMediaQuery(MEDIA.lg);
-  return isDesktop ? "desktop" : isTablet ? "tablet" : "mobile";
-}

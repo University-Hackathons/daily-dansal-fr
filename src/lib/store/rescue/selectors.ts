@@ -76,15 +76,6 @@ export const volunteerActive = (data: RescueData, volunteerId: string = DEMO_PER
     .filter((r) => r.volunteerId === volunteerId && (r.status === "matched" || r.status === "picked_up"))
     .sort(byNewest);
 
-/** Escalated rescues anyone nearby can adopt. */
-export const openForAdoption = (data: RescueData, volunteerId: string = DEMO_PERSONAS.volunteer) =>
-  rescues(data)
-    .filter((r) => r.status === "escalated" && !r.offer && !r.groupOffers?.some((o) => o.volunteerId === volunteerId))
-    .sort(byNewest);
-
-export const volunteerAdopted = (data: RescueData, volunteerId: string = DEMO_PERSONAS.volunteer) =>
-  rescues(data).filter((r) => r.volunteerId === volunteerId && r.adopted).sort(byNewest);
-
 /* Host */
 
 /** Matched or picked up, heading to this Point. */
@@ -96,11 +87,6 @@ export const hostIncoming = (data: RescueData, pointId: string = DEMO_PERSONAS.h
 /** Arrived and waiting for the host's safety check (shown in Tonight). */
 export const hostAwaitingCheck = (data: RescueData, pointId: string = DEMO_PERSONAS.host) =>
   rescues(data).filter((r) => r.pointId === pointId && r.status === "delivered").sort(byNewest);
-
-export const hostHistory = (data: RescueData, pointId: string = DEMO_PERSONAS.host) =>
-  rescues(data)
-    .filter((r) => r.pointId === pointId && (r.status === "confirmed" || r.status === "rejected_at_hub"))
-    .sort(byNewest);
 
 /** Meals served at the Point (counts only, never who). */
 export const mealsServedAt = (data: RescueData, pointId: string = DEMO_PERSONAS.host) =>

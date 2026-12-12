@@ -2,7 +2,7 @@
 
 Every Sinhala (si) and Tamil (ta) string below is a first draft and is marked `// TODO verify` in `src/lib/i18n/si.ts` and `src/lib/i18n/ta.ts`. Please have a native speaker check each one, fix the text in the dictionary file, and delete the `// TODO verify` comment on that line.
 
-- Keys to check: **1617** (si: 1617, ta: 1617)
+- Keys to check: **1600** (si: 1600, ta: 1600)
 - Keep `{placeholders}` exactly as they are (a unit test checks this).
 - Sinhala and Tamil SMS text fits 70 characters per message, not 160.
 - Names of people, businesses and places stay in English on purpose (fictional proper nouns), so they are not listed.
@@ -12,22 +12,20 @@ Regenerate this file after changes by searching for `TODO verify` in the diction
 ## Sections
 
 - [auth](#auth) (39)
-- [common](#common) (8)
+- [common](#common) (5)
 - [community](#community) (39)
 - [data](#data) (57)
-- [demo](#demo) (3)
 - [demoClock](#democlock) (13)
 - [designSystem](#designsystem) (149)
-- [donor](#donor) (231)
+- [donor](#donor) (221)
 - [engine](#engine) (58)
 - [exceptions](#exceptions) (48)
 - [gamification](#gamification) (93)
 - [guidedDemo](#guideddemo) (25)
-- [home](#home) (1)
 - [host](#host) (93)
 - [impact](#impact) (72)
-- [lab](#lab) (66)
-- [landing](#landing) (58)
+- [lab](#lab) (65)
+- [landing](#landing) (63)
 - [map](#map) (6)
 - [network](#network) (17)
 - [notifications](#notifications) (6)
@@ -36,7 +34,7 @@ Regenerate this file after changes by searching for `TODO verify` in the diction
 - [rescue](#rescue) (66)
 - [ribbon](#ribbon) (1)
 - [roles](#roles) (6)
-- [safetyClock](#safetyclock) (11)
+- [safetyClock](#safetyclock) (10)
 - [settings](#settings) (38)
 - [simulated](#simulated) (2)
 - [sms](#sms) (40)
@@ -44,8 +42,8 @@ Regenerate this file after changes by searching for `TODO verify` in the diction
 - [status](#status) (13)
 - [theme](#theme) (2)
 - [usability](#usability) (143)
-- [volunteer](#volunteer) (167)
-- [workspace](#workspace) (20)
+- [volunteer](#volunteer) (166)
+- [workspace](#workspace) (18)
 
 ## auth
 
@@ -97,12 +95,9 @@ Regenerate this file after changes by searching for `TODO verify` in the diction
 | --- | --- | --- | --- |
 | `common.close` | Close | වසන්න | மூடு |
 | `common.closeMenu` | Close menu | මෙනුව වසන්න | மெனுவை மூடு |
-| `common.comingSoon` | Coming soon | ළඟදීම | விரைவில் |
-| `common.loading` | Loading | පූරණය වෙමින් | ஏற்றுகிறது |
 | `common.more` | More | තවත් | மேலும் |
 | `common.openMenu` | Open menu | මෙනුව විවෘත කරන්න | மெனுவைத் திற |
 | `common.skipToContent` | Skip to main content | ප්‍රධාන අන්තර්ගතයට යන්න | முதன்மை உள்ளடக்கத்திற்குச் செல் |
-| `common.why` | Why? | ඇයි? | ஏன்? |
 
 ## community
 
@@ -209,14 +204,6 @@ Regenerate this file after changes by searching for `TODO verify` in the diction
 | `data.weekdayShort.4` | Thu | බ්‍රහ | வி |
 | `data.weekdayShort.5` | Fri | සිකු | வெ |
 | `data.weekdayShort.6` | Sat | සෙන | ச |
-
-## demo
-
-| Key | English | Sinhala (si) | Tamil (ta) |
-| --- | --- | --- | --- |
-| `demo.backHome` | Back to the home page | මුල් පිටුවට ආපසු | முகப்புப் பக்கத்திற்குத் திரும்பு |
-| `demo.description` | Follow one donation from listing to match, collection and impact. The guided walkthrough is built in a later step. | එක් පරිත්‍යාගයක් ලැයිස්තුගත කිරීමේ සිට ගැළපීම, රැගෙන යාම සහ බලපෑම දක්වා අනුගමනය කරන්න. මඟ පෙන්වන ගමන පසු පියවරකදී ගොඩනැගේ. | ஒரு நன்கொடையைப் பட்டியலிடுவதிலிருந்து பொருத்தம், சேகரிப்பு மற்றும் தாக்கம் வரை பின்தொடருங்கள். வழிகாட்டப்பட்ட பயணம் பிந்தைய கட்டத்தில் உருவாக்கப்படும். |
-| `demo.title` | Guided demo | මඟ පෙන්වන ආදර්ශනය | வழிகாட்டப்பட்ட காட்சி |
 
 ## demoClock
 
@@ -461,7 +448,6 @@ Regenerate this file after changes by searching for `TODO verify` in the diction
 | `donor.new.draft.items` | Food items | ආහාර වර්ග | உணவு வகைகள் |
 | `donor.new.draft.portions` | Portions | කොටස් | பங்குகள் |
 | `donor.new.draft.portionsHint` | A whole number from 1 to 200. | 1 සිට 200 දක්වා පූර්ණ සංඛ්‍යාවක්. | 1 முதல் 200 வரையிலான முழு எண். |
-| `donor.new.draft.redraft` | Draft again | නැවත කෙටුම්පත් කරන්න | மீண்டும் வரை |
 | `donor.new.draft.removeItem` | Remove {item} | {item} ඉවත් කරන්න | {item} ஐ நீக்கு |
 | `donor.new.draft.title` | Check the draft | කෙටුම්පත පරීක්ෂා කරන්න | வரைவைச் சரிபார் |
 | `donor.new.draft.why` | Why these? | ඇයි මේවා? | ஏன் இவை? |
@@ -480,19 +466,12 @@ Regenerate this file after changes by searching for `TODO verify` in the diction
 | `donor.new.next` | Next | ඊළඟ | அடுத்து |
 | `donor.new.safety.cooked` | Cooked or taken off heat at | පිසූ හෝ ගින්නෙන් ඉවත් කළ වේලාව | சமைத்த அல்லது அடுப்பிலிருந்து எடுத்த நேரம் |
 | `donor.new.safety.cookedHint` | Demo time now: {time} | දැන් ආදර්ශන වේලාව: {time} | இப்போதைய டெமோ நேரம்: {time} |
-| `donor.new.safety.expired` | Already past its safe time | දැනටමත් ආරක්ෂිත වේලාව ඉක්මවා ඇත | ஏற்கனவே பாதுகாப்பான நேரம் கடந்துவிட்டது |
-| `donor.new.safety.minutesLeft` | {minutes} min left | විනාඩි {minutes}ක් ඉතිරියි | {minutes} நிமி மீதம் |
 | `donor.new.safety.notes` | Pickup notes (optional) | එකතු කිරීමේ සටහන් (විකල්ප) | சேகரிப்புக் குறிப்புகள் (விருப்பம்) |
 | `donor.new.safety.notesPlaceholder` | e.g. Ask for Ruwan at the back door | උදා: පිටුපස දොරෙන් රුවන්ගෙන් අහන්න | எ.கா. பின்கதவில் ருவனைக் கேளுங்கள் |
 | `donor.new.safety.preview` | Safety Clock preview | ආරක්ෂක ඔරලෝසු පෙරදසුන | பாதுகாப்புக் கடிகார முன்னோட்டம் |
-| `donor.new.safety.safeUntil` | Safe until {time} | {time} දක්වා ආරක්ෂිතයි | {time} வரை பாதுகாப்பானது |
 | `donor.new.safety.storage` | How is it kept? | එය තබා ඇත්තේ කෙසේද? | எப்படி வைக்கப்பட்டுள்ளது? |
 | `donor.new.safety.title` | Food safety | ආහාර ආරක්ෂාව | உணவுப் பாதுகாப்பு |
-| `donor.new.screen.block` | A food-safety rule stopped this listing: | ආහාර ආරක්ෂක නීතියක් මෙම ලැයිස්තුව නැවැත්වුවා: | ஒரு உணவுப் பாதுகாப்பு விதி இந்தப் பட்டியலை நிறுத்தியது: |
-| `donor.new.screen.check` | A host needs to check this before it can be listed: | ලැයිස්තුගත කිරීමට පෙර සත්කාරකයෙකු මෙය පරීක්ෂා කළ යුතුය: | பட்டியலிடும் முன் ஒரு விருந்தோம்புநர் இதைச் சரிபார்க்க வேண்டும்: |
-| `donor.new.screen.title` | This listing can't go live yet | මෙම ලැයිස්තුව තවම සජීවී කළ නොහැක | இந்தப் பட்டியலை இன்னும் வெளியிட முடியாது |
 | `donor.new.steps.capture` | Capture | ග්‍රහණය | பதிவு |
-| `donor.new.steps.current` | current step | වත්මන් පියවර | தற்போதைய படி |
 | `donor.new.steps.done` | done | නිමයි | முடிந்தது |
 | `donor.new.steps.draft` | Check draft | කෙටුම්පත පරීක්ෂා කරන්න | வரைவைச் சரிபார் |
 | `donor.new.steps.label` | Listing steps | ලැයිස්තුගත කිරීමේ පියවර | பட்டியலிடும் படிகள் |
@@ -599,10 +578,8 @@ Regenerate this file after changes by searching for `TODO verify` in the diction
 | `donor.rescue.loading` | Loading rescue… | බේරාගැනීම පූරණය වෙමින්… | மீட்பை ஏற்றுகிறது… |
 | `donor.rescue.match.factors` | Score breakdown | ලකුණු විස්තරය | மதிப்பெண் விவரம் |
 | `donor.rescue.match.panel` | Match details | ගැළපීමේ විස්තර | பொருத்த விவரங்கள் |
-| `donor.rescue.match.point` | Dansal Point | දන්සල් ස්ථානය | தன்சல் இடம் |
 | `donor.rescue.match.score` | Match score {score}/100 | ගැළපීමේ ලකුණු {score}/100 | பொருத்த மதிப்பெண் {score}/100 |
 | `donor.rescue.match.title` | Why this match? | මෙම ගැළපීම ඇයි? | ஏன் இந்தப் பொருத்தம்? |
-| `donor.rescue.match.volunteer` | Volunteer | ස්වේච්ඡා සේවකයා | தன்னார்வலர் |
 | `donor.rescue.match.waiting` | Matching starts as soon as the listing is live. | ලැයිස්තුව සජීවී වූ විගස ගැළපීම ආරම්භ වේ. | பட்டியல் வெளியானதும் பொருத்தம் தொடங்கும். |
 | `donor.rescue.none` | None | නැත | இல்லை |
 | `donor.rescue.notFound` | Rescue not found | බේරාගැනීම හමු නොවීය | மீட்பு கிடைக்கவில்லை |
@@ -870,12 +847,6 @@ Regenerate this file after changes by searching for `TODO verify` in the diction
 | `guidedDemo.steps.whyMatch.body` | The offer goes to Hashini, already riding this way. Every simulated score shows its reasons. | ඉල්ලීම දැනටමත් මෙම මාර්ගයේ යන Hashini වෙත යයි. සෑම අනුකරණ ලකුණක්ම එහි හේතු පෙන්වයි. | வாய்ப்பு ஏற்கனவே இந்த வழியில் செல்லும் Hashini க்குச் செல்கிறது. ஒவ்வொரு உருவக மதிப்பெண்ணும் அதன் காரணங்களைக் காட்டும். |
 | `guidedDemo.steps.whyMatch.title` | Why this match? | මෙම ගැළපීම ඇයි? | ஏன் இந்தப் பொருத்தம்? |
 
-## home
-
-| Key | English | Sinhala (si) | Tamil (ta) |
-| --- | --- | --- | --- |
-| `home.placeholder` | Daily Dansal — prototype coming soon | Daily Dansal — මූලාකෘතිය ළඟදීම | Daily Dansal — முன்மாதிரி விரைவில் |
-
 ## host
 
 | Key | English | Sinhala (si) | Tamil (ta) |
@@ -1088,7 +1059,6 @@ Regenerate this file after changes by searching for `TODO verify` in the diction
 | `lab.matches.fairness` | Fairness −{points} | සාධාරණත්වය −{points} | நியாயம் −{points} |
 | `lab.matches.none` | No eligible volunteer right now | දැන් සුදුසු ස්වේච්ඡා සේවකයෙකු නැත | இப்போது தகுதியான தன்னார்வலர் இல்லை |
 | `lab.matches.noneBody` | Every option breaks at least one hard rule. See the filtered list below. | සෑම විකල්පයක්ම අවම වශයෙන් එක් දැඩි නීතියක් කඩයි. පහත පෙරූ ලැයිස්තුව බලන්න. | ஒவ்வொரு விருப்பமும் குறைந்தது ஒரு கடுமையான விதியை மீறுகிறது. கீழே வடிகட்டப்பட்ட பட்டியலைப் பாருங்கள். |
-| `lab.matches.point` | Dansal Point | දන්සල් ස්ථානය | தன்சல் மையம் |
 | `lab.matches.rank` | Rank | ශ්‍රේණිය | தரம் |
 | `lab.matches.score` | Score | ලකුණු | மதிப்பெண் |
 | `lab.matches.scoreLabel` | Score {score} out of 100 | ලකුණු 100 න් {score} | 100 இல் {score} மதிப்பெண் |
@@ -1140,6 +1110,11 @@ Regenerate this file after changes by searching for `TODO verify` in the diction
 | `landing.hero.previewPicked` | 13:15 · Collected at Sunrise Bakery | 13:15 · Sunrise Bakery වෙතින් රැගෙන ගියා | 13:15 · Sunrise Bakery இல் எடுக்கப்பட்டது |
 | `landing.hero.previewTitle` | One rescue, 42 minutes | එක් බේරා ගැනීමක්, මිනිත්තු 42 | ஒரு மீட்பு, 42 நிமிடங்கள் |
 | `landing.hero.primary` | Start guided demo | මඟ පෙන්වන ආදර්ශනය අරඹන්න | வழிகாட்டப்பட்ட காட்சியைத் தொடங்கு |
+| `landing.hero.reviewerNoLogin` | No login or install needed. It works on a phone, tablet or laptop. | පිවිසීමක් හෝ ස්ථාපනයක් අවශ්‍ය නැත. දුරකථනය, ටැබ්ලටය හෝ ලැප්ටොප් එකෙහි ක්‍රියා කරයි. | உள்நுழைவு அல்லது நிறுவல் தேவையில்லை. தொலைபேசி, டேப்லெட் அல்லது மடிக்கணினியில் வேலை செய்யும். |
+| `landing.hero.reviewerRole` | Or pick a role to explore on your own. | නැතහොත් ඔබම ගවේෂණය කිරීමට භූමිකාවක් තෝරන්න. | அல்லது நீங்களே ஆராய ஒரு பங்கைத் தேர்ந்தெடுக்கவும். |
+| `landing.hero.reviewerStart` | Press “Start guided demo” to follow one donation from listing to impact feedback. | ලැයිස්තුගත කිරීමේ සිට බලපෑම් ප්‍රතිචාරය දක්වා එක් පරිත්‍යාගයක් අනුගමනය කිරීමට “මඟ පෙන්වන ආදර්ශනය අරඹන්න” ඔබන්න. | பட்டியலிடுதல் முதல் தாக்க பின்னூட்டம் வரை ஒரு நன்கொடையைப் பின்தொடர “வழிகாட்டப்பட்ட காட்சியைத் தொடங்கு” என்பதை அழுத்தவும். |
+| `landing.hero.reviewerSynthetic` | All people, places and numbers are synthetic, and the “AI” is simulated by clear, testable rules. | සියලු පුද්ගලයින්, ස්ථාන සහ අංක කෘත්‍රිම වන අතර “AI” පැහැදිලි, පරීක්ෂා කළ හැකි නීති මගින් අනුකරණය කෙරේ. | அனைத்து நபர்கள், இடங்கள் மற்றும் எண்கள் செயற்கையானவை; “AI” தெளிவான, சோதிக்கக்கூடிய விதிகளால் உருவகப்படுத்தப்படுகிறது. |
+| `landing.hero.reviewerTitle` | For reviewers | සමාලෝචකයින් සඳහා | மதிப்பாய்வாளர்களுக்கு |
 | `landing.hero.secondary` | See how it works | එය ක්‍රියා කරන ආකාරය බලන්න | இது எப்படி செயல்படுகிறது என்று பார் |
 | `landing.hero.title` | Tonight's surplus, tomorrow's shared meal. | අද රාත්‍රියේ ඉතිරිය, හෙට බෙදාගන්නා ආහාර වේල. | இன்றிரவின் மீதி, நாளைய பகிர்ந்த உணவு. |
 | `landing.howItWorks.clockDescription` | A fixed rule starts a 2-hour countdown. Expired food is locked and can never be matched. | ස්ථාවර නීතියක් පැය 2ක ගණන් කිරීමක් අරඹයි. කල් ඉකුත් වූ ආහාර අගුළු දමා ඇති අතර කිසිදා ගැළපිය නොහැක. | ஒரு நிலையான விதி 2 மணி நேர எண்ணிக்கையைத் தொடங்குகிறது. காலாவதியான உணவு பூட்டப்பட்டு ஒருபோதும் பொருத்தப்படாது. |
@@ -1359,7 +1334,6 @@ Regenerate this file after changes by searching for `TODO verify` in the diction
 | `safetyClock.announce.expired` | Safety Clock expired. This food can no longer be handed over. | ආරක්ෂිත ඔරලෝසුව ඉකුත් විය. මෙම ආහාර තවදුරටත් භාර දිය නොහැක. | பாதுகாப்புக் கடிகாரம் காலாவதியானது. இந்த உணவை இனி ஒப்படைக்க முடியாது. |
 | `safetyClock.announce.left` | {minutes} minutes left. Safe until {time}. | විනාඩි {minutes}ක් ඉතිරියි. {time} දක්වා ආරක්ෂිතයි. | {minutes} நிமிடம் மீதம். {time} வரை பாதுகாப்பானது. |
 | `safetyClock.expiredAgo` | Expired {minutes} min ago | මිනිත්තු {minutes} කට පෙර කල් ඉකුත් විය | {minutes} நிமிடங்களுக்கு முன் காலாவதியானது |
-| `safetyClock.locked` | Locked: it can't be matched. | අගුළු දමා ඇත: ගැළපිය නොහැක. | பூட்டப்பட்டது: பொருத்த முடியாது. |
 | `safetyClock.min` | min | මිනි. | நிமி. |
 | `safetyClock.minutesLeft` | {minutes} min left | මිනිත්තු {minutes} ක් ඉතිරියි | {minutes} நிமிடங்கள் மீதம் |
 | `safetyClock.safeUntil` | Safe until {time} | {time} දක්වා ආරක්ෂිතයි | {time} வரை பாதுகாப்பானது |
@@ -1646,7 +1620,6 @@ Regenerate this file after changes by searching for `TODO verify` in the diction
 
 | Key | English | Sinhala (si) | Tamil (ta) |
 | --- | --- | --- | --- |
-| `volunteer.active.back` | Back to missions | මෙහෙයුම් වෙත ආපසු | பணிகளுக்குத் திரும்பு |
 | `volunteer.active.backList` | Back to active missions | සක්‍රිය මෙහෙයුම් වෙත ආපසු | செயலில் உள்ள பணிகளுக்குத் திரும்பு |
 | `volunteer.active.current` | Current mission | වත්මන් මෙහෙයුම | தற்போதைய பணி |
 | `volunteer.active.deliveredAt` | delivered at {time} | {time} ට භාර දුන්නා | {time} க்கு ஒப்படைக்கப்பட்டது |
@@ -1831,8 +1804,6 @@ Regenerate this file after changes by searching for `TODO verify` in the diction
 | `workspace.nav.profile` | Profile | පැතිකඩ | சுயவிவரம் |
 | `workspace.nav.records` | Records | වාර්තා | பதிவுகள் |
 | `workspace.nav.tonight` | Tonight | අද රාත්‍රිය | இன்றிரவு |
-| `workspace.placeholderBody` | The layout, navigation and role switching work. The feature itself is built in a later step. | පිරිසැලසුම, සංචාලනය සහ භූමිකා මාරුව ක්‍රියා කරයි. විශේෂාංගය පසු පියවරකදී ගොඩනැගේ. | தளவமைப்பு, வழிசெலுத்தல் மற்றும் பங்கு மாற்றம் செயல்படுகின்றன. இந்த அம்சம் பிந்தைய கட்டத்தில் உருவாக்கப்படும். |
-| `workspace.placeholderTitle` | This screen is coming soon | මෙම තිරය ළඟදීම | இந்தத் திரை விரைவில் வரும் |
 | `workspace.signOut` | Sign out | නික්මෙන්න | வெளியேறு |
 | `workspace.signedOut` | Signed out. | නික්මුණා. | வெளியேறினீர்கள். |
 | `workspace.switchRole` | Switch role | භූමිකාව මාරු කරන්න | பங்கை மாற்று |

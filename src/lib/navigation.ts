@@ -118,12 +118,6 @@ export function getNavGroupsForRole(role: Role | null | undefined): NavGroup[] {
   return role ? [{ id: role, label: ROLE_LABELS[role], items: getNavItemsForRole(role) }] : [];
 }
 
-/** The nav item for an exact path, used for page titles. */
-export function findNavItem(pathname: string): NavItem | undefined {
-  const path = navigationPath(pathname);
-  return NAV_ITEMS.find((item) => item.href === path);
-}
-
 /**
  * Mobile bottom nav: the role's own pages (3–4). The bar adds a "More" button
  * that opens the menu sheet (role switcher, settings, about).

@@ -373,11 +373,8 @@ export const en = {
   },
   common: {
     appName: "Daily Dansal",
-    why: "Why?",
     close: "Close",
     more: "More",
-    loading: "Loading",
-    comingSoon: "Coming soon",
     openMenu: "Open menu",
     closeMenu: "Close menu",
     skipToContent: "Skip to main content",
@@ -409,8 +406,6 @@ export const en = {
     signedOut: "Signed out.",
     viewingAs: "Viewing as",
     backToLanding: "About Daily Dansal",
-    placeholderTitle: "This screen is coming soon",
-    placeholderBody: "The layout, navigation and role switching work. The feature itself is built in a later step.",
     nav: {
       home: "Home",
       newListing: "New listing",
@@ -424,9 +419,6 @@ export const en = {
       broadcast: "Broadcast",
       history: "History",
     },
-  },
-  home: {
-    placeholder: "Daily Dansal — prototype coming soon",
   },
   ribbon: {
     label: "Prototype · synthetic data · AI simulated",
@@ -708,7 +700,6 @@ export const en = {
         label: "Listing steps",
         stepOf: "Step {current} of {total}",
         done: "done",
-        current: "current step",
       },
       back: "Back",
       next: "Next",
@@ -750,7 +741,6 @@ export const en = {
         allergens: "Possible allergens",
         allergensHint: "Tick every allergen that might be in the food.",
         confirm: "I confirm the allergens are correct",
-        redraft: "Draft again",
       },
       safety: {
         title: "Food safety",
@@ -760,9 +750,6 @@ export const en = {
         notes: "Pickup notes (optional)",
         notesPlaceholder: "e.g. Ask for Ruwan at the back door",
         preview: "Safety Clock preview",
-        safeUntil: "Safe until {time}",
-        minutesLeft: "{minutes} min left",
-        expired: "Already past its safe time",
       },
       errors: {
         capture: "Add a photo, a voice note or a short description.",
@@ -776,11 +763,6 @@ export const en = {
         cookedExpired: "That food is already past its safe time and can't be listed.",
         notesLong: "Keep pickup notes under 200 characters.",
         summary: "Please fix the highlighted fields ({count}).",
-      },
-      screen: {
-        title: "This listing can't go live yet",
-        check: "A host needs to check this before it can be listed:",
-        block: "A food-safety rule stopped this listing:",
       },
       live: "Listing live. Finding a rescuer…",
     },
@@ -810,8 +792,6 @@ export const en = {
       match: {
         title: "Why this match?",
         score: "Match score {score}/100",
-        volunteer: "Volunteer",
-        point: "Dansal Point",
         waiting: "Matching starts as soon as the listing is live.",
         factors: "Score breakdown",
         panel: "Match details",
@@ -951,7 +931,6 @@ export const en = {
     safeUntil: "Safe until {time}",
     minutesLeft: "{minutes} min left",
     expiredAgo: "Expired {minutes} min ago",
-    locked: "Locked: it can't be matched.",
     status: {
       safe: "Safe",
       hurry: "Hurry",
@@ -1181,7 +1160,6 @@ export const en = {
       description: "Rescues you've accepted.",
       empty: "No active missions",
       findMissions: "Find missions",
-      back: "Back to missions",
       notFound: "This mission isn't yours or no longer exists.",
     },
     mission: {
@@ -1668,6 +1646,11 @@ export const en = {
       signIn: "Sign in",
     },
     hero: {
+      reviewerTitle: "For reviewers",
+      reviewerStart: "Press “Start guided demo” to follow one donation from listing to impact feedback.",
+      reviewerRole: "Or pick a role to explore on your own.",
+      reviewerNoLogin: "No login or install needed. It works on a phone, tablet or laptop.",
+      reviewerSynthetic: "All people, places and numbers are synthetic, and the “AI” is simulated by clear, testable rules.",
       eyebrow: "Colombo–Moratuwa · safe surplus food",
       title: "Tonight's surplus, tomorrow's shared meal.",
       description:
@@ -1739,12 +1722,6 @@ export const en = {
       resources: "Resources",
       points: "Dansal Points tonight",
     },
-  },
-  demo: {
-    title: "Guided demo",
-    description:
-      "Follow one donation from listing to match, collection and impact. The guided walkthrough is built in a later step.",
-    backHome: "Back to the home page",
   },
   auth: {
     backHome: "Back to home",
@@ -2035,7 +2012,6 @@ export const en = {
       description: "Every volunteer and Dansal Point pair, scored out of 100.",
       rank: "Rank",
       volunteer: "Volunteer",
-      point: "Dansal Point",
       score: "Score",
       breakdown: "Score breakdown",
       trip: "{minutes} min trip · arrives {time}",

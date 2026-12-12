@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { BottomNav } from "@/components/shared/layout/bottom-nav";
-import { PageHeadingLevel } from "@/components/shared/layout/heading-level";
+import { InAppShell, PageHeadingLevel } from "@/components/shared/layout/heading-level";
 import { AppSidebar } from "@/components/shared/layout/sidebar";
 import { TopBar } from "@/components/shared/layout/top-bar";
 import type { LayoutNavGroup, LayoutNavItem } from "@/components/shared/layout/types";
@@ -77,7 +77,9 @@ export function AppShell({
           className="flex w-full min-w-0 flex-1 flex-col gap-4 bg-background py-4 text-foreground max-md:pb-[calc(var(--bottom-nav-offset)+var(--task-panel-h,0px)+1rem)] md:pb-[calc(var(--task-panel-h,0px)+1rem)] lg:gap-6 lg:pt-6 lg:pb-[calc(var(--task-panel-h,0px)+1.5rem)]"
         >
           {/* The TopBar holds the h1 when the page is a nav destination; otherwise the page title is the h1. */}
-          <PageHeadingLevel value={current ? "h2" : "h1"}>{children}</PageHeadingLevel>
+          <InAppShell value>
+            <PageHeadingLevel value={current ? "h2" : "h1"}>{children}</PageHeadingLevel>
+          </InAppShell>
         </div>
       </SidebarInset>
       <BottomNav items={bottomNavItems} />

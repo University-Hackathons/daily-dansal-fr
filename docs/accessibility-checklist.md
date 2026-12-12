@@ -66,7 +66,7 @@ Tables (records, host tonight, results, ledger) scroll inside their own containe
 
 - All user-facing strings go through the dictionaries. The last hard-coded strings ("SUS" column, design-system
   annotations) were moved.
-- `si` and `ta` now have **every** key (1,642 each; 372 were missing and fell back to English). A unit test now
+- `si` and `ta` now have **every** key (1,625 each after unused keys were removed; 372 were missing and fell back to English). A unit test now
   fails if a key is missing, extra, or has different `{placeholders}` from English.
 - Every unverified Sinhala/Tamil string is marked `// TODO verify` and listed in
   [`translations-to-verify.md`](./translations-to-verify.md) for native-speaker review.
