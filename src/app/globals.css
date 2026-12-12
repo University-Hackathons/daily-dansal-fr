@@ -77,7 +77,8 @@
   --secondary: oklch(0.967 0.001 286.375);
   --secondary-foreground: oklch(0.21 0.006 285.885);
   --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
+  /* 0.5 (not 0.556) keeps 4.5:1 on --muted and tinted cards. */
+  --muted-foreground: oklch(0.5 0 0);
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
@@ -114,8 +115,10 @@
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.432 0.095 166.913);
-  --primary-foreground: oklch(0.979 0.021 166.113);
+  /* Lighter green so primary text and links keep 4.5:1 on the dark background;
+     buttons switch to dark text on it. */
+  --primary: oklch(0.696 0.17 162.48);
+  --primary-foreground: oklch(0.2 0.04 172);
   --secondary: oklch(0.274 0.006 286.033);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
@@ -361,4 +364,9 @@
   :root:has([data-slot="bottom-nav"]) {
     --shell-nav-h: calc(4rem + 1px + env(safe-area-inset-bottom));
   }
+}
+
+/* Skip-link target: focusable by script only (tabIndex -1), no ring on the whole page. */
+#main:focus {
+  outline: none;
 }

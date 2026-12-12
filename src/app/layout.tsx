@@ -34,6 +34,9 @@ export const metadata: Metadata = {
   title: "Daily Dansal · Prototype",
   description:
     "Interactive prototype: safe surplus cooked food, handed to volunteers already on the way, served at open community Dansal Points.",
+  applicationName: "Daily Dansal",
+  // iOS home-screen title; the icon comes from app/apple-icon.png.
+  appleWebApp: { capable: true, title: "Daily Dansal", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {

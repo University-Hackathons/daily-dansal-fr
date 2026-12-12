@@ -1,13 +1,14 @@
 "use client";
 
 import { useId, useState } from "react";
+import dynamic from "next/dynamic";
 import { DoorOpenIcon, QrCodeIcon, ScanLineIcon } from "lucide-react";
-import { QRCodeSVG } from "qrcode.react";
 import { toast } from "sonner";
 import { ResponsiveDialog } from "@/components/shared/responsive-dialog";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useDemoNow } from "@/hooks/use-demo-now";
 import { getSafetyClock } from "@/lib/engine/safety";
 import { useT } from "@/lib/i18n/use-t";
@@ -21,6 +22,12 @@ import {
   type StoredListing,
 } from "@/lib/store/rescue-store";
 import { cn } from "@/lib/utils";
+
+// The QR library only loads when a check-in code is shown.
+const QRCodeSVG = dynamic(() => import("qrcode.react").then((m) => m.QRCodeSVG), {
+  ssr: false,
+  loading: () => <Skeleton className="size-40" />,
+});
 
 /** What the volunteer's phone scans. Synthetic: it only names the rescue and check-in. */
 export const handoverCode = (rescueId: string, checkinAt: string) => `DAILYDANSAL:HANDOVER:${rescueId}:${checkinAt}`;

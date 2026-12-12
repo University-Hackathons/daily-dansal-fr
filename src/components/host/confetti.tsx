@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { useReducedMotionPreference } from "@/hooks/use-reduced-motion-preference";
 
 const PIECES = 28;
@@ -21,7 +21,7 @@ export function Confetti({ burst }: { burst: number }) {
         const delay = (i % 7) * 0.04;
         const rotate = ((i * 53) % 360) - 180;
         return (
-          <motion.span
+          <m.span
             key={`${burst}-${i}`}
             className={`absolute top-1/3 left-1/2 block h-2.5 w-1.5 rounded-sm ${TONES[i % TONES.length]}`}
             initial={{ x: 0, y: 0, opacity: 1, rotate: 0 }}

@@ -48,7 +48,7 @@ export interface BottomNavProps {
 export function BottomNav({ items }: BottomNavProps) {
   const t = useT();
   const pathname = usePathname();
-  const { setOpenMobile } = useSidebar();
+  const { openMobile, setOpenMobile } = useSidebar();
   const activeId = activeBottomNavId(pathname, items);
 
   return (
@@ -87,6 +87,8 @@ export function BottomNav({ items }: BottomNavProps) {
           <button
             type="button"
             onClick={() => setOpenMobile(true)}
+            aria-haspopup="dialog"
+            aria-expanded={openMobile}
             className={cn(itemClass, "text-muted-foreground hover:text-foreground")}
           >
             <TabIcon active={false}>

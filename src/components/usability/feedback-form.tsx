@@ -128,7 +128,7 @@ export function FeedbackForm() {
   return (
     <>
       <PublicHeader />
-      <main id="main" className="flex flex-1 flex-col py-6 lg:py-10">
+      <main id="main" tabIndex={-1} className="flex flex-1 flex-col py-6 lg:py-10">
         <PageContainer
           width="narrow"
           title={t("usability.feedback.title")}

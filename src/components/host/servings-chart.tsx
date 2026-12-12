@@ -14,7 +14,8 @@ export default function ServingsChart({ rows, seriesLabel }: { rows: ServingsCha
   const config = { servings: { label: seriesLabel, color: "var(--primary)" } } satisfies ChartConfig;
   return (
     <ChartContainer config={config} className="aspect-auto h-64 w-full md:h-72" aria-hidden>
-      <BarChart data={rows} margin={{ left: -16, right: 8 }}>
+      {/* Decorative: the same numbers are in a table for screen readers, so no keyboard layer. */}
+      <BarChart accessibilityLayer={false} data={rows} margin={{ left: -16, right: 8 }}>
         <CartesianGrid vertical={false} />
         <XAxis dataKey="label" tickLine={false} axisLine={false} interval="preserveStartEnd" />
         <YAxis tickLine={false} axisLine={false} allowDecimals={false} width={40} />

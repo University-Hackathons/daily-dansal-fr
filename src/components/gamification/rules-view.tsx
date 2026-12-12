@@ -59,13 +59,13 @@ export function RulesView() {
   return (
     <>
       <PublicHeader />
-      <main id="main" className="flex flex-1 py-6 lg:py-10">
+      <main id="main" tabIndex={-1} className="flex flex-1 py-6 lg:py-10">
         <PageContainer width="narrow" title={t("community.rules.title")} description={t("community.rules.description")}>
           <RuleList title={t("community.rules.earnsTitle")} items={EARNS} icon={CheckIcon} />
           <RuleList title={t("community.rules.neverTitle")} items={NEVER} icon={XIcon} />
           <RuleList title={t("community.rules.guardsTitle")} items={GUARDS} icon={ShieldAlertIcon} />
           <p className="max-w-prose">{t("community.rules.recipients")}</p>
-          <Link href="/community" className="w-fit font-medium text-primary underline underline-offset-4">
+          <Link href="/community" className="inline-flex min-h-11 w-fit items-center font-medium text-primary underline underline-offset-4">
             {t("community.rules.back")}
           </Link>
         </PageContainer>

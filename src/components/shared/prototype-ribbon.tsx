@@ -15,7 +15,8 @@ export function PrototypeRibbon() {
   return (
     <>
       <div
-        role="note"
+        role="region"
+        aria-label={t("ribbon.label")}
         data-slot="prototype-ribbon"
         className="fixed inset-x-0 top-0 z-40 flex h-(--ribbon-base) items-center justify-center gap-1.5 overflow-hidden bg-foreground px-4 text-center text-[0.6875rem] leading-none md:text-xs font-medium whitespace-nowrap text-background"
       >

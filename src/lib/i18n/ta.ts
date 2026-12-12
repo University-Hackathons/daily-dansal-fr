@@ -7,6 +7,200 @@ import type { PartialDictionary } from "./types";
  * match across languages (they are fictional proper nouns).
  */
 export const ta: PartialDictionary = {
+  designSystem: {
+    layout: {
+      stickyPrimary: "பட்டியலை வெளியிடு", // TODO verify
+      stickySecondary: "வரைவைச் சேமி", // TODO verify
+      stickyFiller: "படிவப் புலங்கள் இங்கே இருக்கும். தொலைபேசியில் உருட்டினாலும் செயல்கள் கைக்கெட்டும் தூரத்தில் இருக்கும்.", // TODO verify
+      stickyBody: "பக்கத்தின் முதன்மைச் செயல். கைபேசியில் திரையின் கீழே, கீழ் வழிசெலுத்தலுக்கு மேலே, முழு அகலப் பொத்தான்களுடன் ஒட்டியிருக்கும். 768px முதல் வரிசையில் வலதுபுறம் இருக்கும்.", // TODO verify
+      stickyTitle: "StickyActionBar",
+      dialogConfirmed: "எடுப்பு உறுதிசெய்யப்பட்டது (எடுத்துக்காட்டு மட்டும்).", // TODO verify
+      dialogConfirm: "எடுப்பை உறுதிசெய்", // TODO verify
+      dialogCancel: "ரத்து செய்", // TODO verify
+      dialogExampleBody: "வெப்பம் காக்கும் பையைக் கொண்டுவாருங்கள். வந்ததும் மையம் உணவைச் சரிபார்க்கும்.", // TODO verify
+      dialogExampleDescription: "Sunrise Bakery · சோறும் கறியும், 40 பங்குகள். இரவு 9:30 வரை பாதுகாப்பானது.", // TODO verify
+      dialogExampleTitle: "எடுப்பை உறுதிசெய்", // TODO verify
+      dialogOpen: "எடுத்துக்காட்டைத் திற", // TODO verify
+      dialogBody: "ஒரே கூறு, அதே props: 768px க்குக் கீழ் கீழ்த்தாள் (Drawer), 768px முதல் மைய Dialog.", // TODO verify
+      dialogTitle: "ResponsiveDialog",
+      sampleKottu: "காய்கறி கொத்து · 18 பங்குகள்", // TODO verify
+      sampleBread: "பாணும் பன்னும் · 25 பங்குகள்", // TODO verify
+      sampleRice: "சோறும் கறியும் · 40 பங்குகள்", // TODO verify
+      colStatus: "நிலை", // TODO verify
+      colSafeUntil: "பாதுகாப்பான நேரம் வரை", // TODO verify
+      colDonor: "நன்கொடையாளர்", // TODO verify
+      colFood: "உணவு", // TODO verify
+      tableCaption: "எடுத்துக்காட்டு மீட்புகள் (செயற்கை)", // TODO verify
+      tableBody: "பதிவுப் பட்டியல்கள் கைபேசியில் அட்டைகளாகவும், நெடுவரிசைகளைப் பார்ப்பது உதவும் 768px முதல் அட்டவணையாகவும் இருக்கும். அகலமான அட்டவணைகள் பக்கம் அல்ல, தங்கள் பகுதிக்குள் உருளும்.", // TODO verify
+      tableTitle: "அட்டைகள் → அட்டவணை", // TODO verify
+      pageContainerWide: "wide · அடர்த்தியான டாஷ்போர்டுகள்", // TODO verify
+      pageContainerDefault: "default · பெரும்பாலான பக்கங்கள்", // TODO verify
+      pageContainerNarrow: "narrow · படிவங்கள், வாசிப்பு", // TODO verify
+      pageContainerBody: "பக்க உள்ளடக்கத்தை மையப்படுத்தி நிலையான ஓரங்களைச் சேர்க்கும் (16px, 640px முதல் 24px, 1024px முதல் 32px). அகலங்கள்: narrow (max-w-3xl), default (max-w-6xl), wide (max-w-7xl).", // TODO verify
+      pageContainerTitle: "PageContainer",
+      appShellLive: "நேரடிப் பணியிடத்தைத் திற", // TODO verify
+      breakpointDesktop: "டெஸ்க்டாப்", // TODO verify
+      breakpointTablet: "டேப்லெட்", // TODO verify
+      breakpointMobile: "கைபேசி", // TODO verify
+      appShellDesktop: "1024px மற்றும் மேல்: லேபிள்களுடன் முழுப் பக்கப்பட்டி, மேல் பட்டி.", // TODO verify
+      appShellTablet: "768–1023px: பக்கப்பட்டி ஐகான் வரிசையாகச் சுருங்கும், லேபிள்கள் குறிப்புகளாக. விரிவாக்கலாம்.", // TODO verify
+      appShellMobile: "768px க்குக் கீழ்: மேல் பட்டி, கீழ் வழிசெலுத்தல். \"மேலும்\" முழு மெனுவைத் தாளாகத் திறக்கும்.", // TODO verify
+      appShellBody: "ஒவ்வொரு பாத்திரப் பணியிடமும் AppShell க்குள் காட்டப்படும். ஒவ்வொரு பாத்திரமும் தனது வழிசெலுத்தல் உருப்படிகளை props ஆகக் கொடுக்கும்.", // TODO verify
+      appShellTitle: "AppShell",
+      description: "உண்மையான பதிலளிக்கும் வலைச் செயலி, ஒருபோதும் தொலைபேசி மாதிரி அல்ல. முதலில் 360px க்கு வடிவமைத்து, பின் md (768px), lg (1024px) மாற்றங்களைச் சேர்க்கவும். ஒவ்வொரு முறையும் மாறுவதைப் பார்க்க இந்தச் சாளரத்தின் அளவை மாற்றவும்.", // TODO verify
+      title: "தளவமைப்பு, பதிலளிக்கும் முறைகள்", // TODO verify
+    },
+    modes: {
+      description: "இந்தச் சாதனத்தில் சேமிக்கப்படும். அவை <html> உறுப்பில் data-text, data-contrast ஐ அமைப்பதால் முழுச் செயலியும் மாறும்.", // TODO verify
+      title: "அணுகல்தன்மைப் பயன்முறைகள்", // TODO verify
+    },
+    cards: {
+      emptyAction: "வழியை மாற்று", // TODO verify
+      emptyBody: "Katubedda, Dehiwala இடையே உணவு பட்டியலிடப்பட்டதும் தெரிவிப்போம்.", // TODO verify
+      emptyTitle: "உங்கள் வழியில் இன்னும் பணிகள் இல்லை", // TODO verify
+      listingAction: "விவரங்களைப் பார்", // TODO verify
+      listingBody: "Hashini க்குப் பரிந்துரை: அவரது Katubedda → Dehiwala வழியில், 4 நிமிட மாற்றுப் பாதை.", // TODO verify
+      listingMeta: "Sunrise Bakery · Moratuwa",
+      listingTitle: "சோறும் கறியும், 20 பங்குகள்", // TODO verify
+      statCo2Note: "சமைத்த சோற்றின் சராசரி உமிழ்வின் அடிப்படையில்.", // TODO verify
+      statCo2: "இந்த வாரம் தவிர்த்த CO₂e", // TODO verify
+      statOnTime: "நேரத்தில் எடுத்தவை", // TODO verify
+      statMeals: "மையத்தில் பரிமாறிய உணவுகள்", // TODO verify
+      sectionAction: "அனைத்தையும் பார்", // TODO verify
+      sectionDescription: "விருப்பச் செயலுடன் கூடிய பகுதித் தலைப்பு.", // TODO verify
+      sectionTitle: "இன்று St. Anne's Hall இல்", // TODO verify
+      description: "பகுதித் தலைப்புகள், புள்ளிவிவர ஓடுகள், அட்டைகள், வெற்று நிலைகள்.", // TODO verify
+      title: "அட்டைகள், தளவமைப்பு", // TODO verify
+    },
+    toasts: {
+      errorBody: "பாதுகாப்பு நேரத்தைக் கடந்த உணவைப் பொருத்த முடியாது.", // TODO verify
+      errorTitle: "இந்தப் பட்டியல் காலாவதியாகிவிட்டது", // TODO verify
+      warningBody: "Hashini 12 நிமிடத் தொலைவில். உணவை மூடி வைக்கவும்.", // TODO verify
+      warningTitle: "பாதுகாப்பான நேரம் 45 நிமிடங்கள் மீதம்", // TODO verify
+      successBody: "Moratuwa வழியிலுள்ள தன்னார்வலர்கள் இப்போது பார்க்கலாம்.", // TODO verify
+      successTitle: "பட்டியல் வெளியிடப்பட்டது", // TODO verify
+      error: "பிழைச் செய்தி", // TODO verify
+      warning: "எச்சரிக்கைச் செய்தி", // TODO verify
+      success: "வெற்றிச் செய்தி", // TODO verify
+      description: "ஒவ்வொரு வெற்றி, எச்சரிக்கை, பிழைக்கான பின்னூட்டமும் sonner வழியாகச் செல்லும்.", // TODO verify
+      title: "அறிவிப்புச் செய்திகள்", // TODO verify
+    },
+    badges: {
+      variant: {
+        destructive: "அழிக்கும்", // TODO verify
+        outline: "கோட்டுரு", // TODO verify
+        secondary: "இரண்டாம் நிலை", // TODO verify
+        default: "இயல்பு", // TODO verify
+      },
+      base: "அடிப்படைப் பதக்க வகைகள்", // TODO verify
+      ai: "AI லேபிள்", // TODO verify
+      status: "மீட்பு நிலை", // TODO verify
+      description: "நிலை எப்போதும் ஐகானையும் சொல்லையும் இணைக்கிறது. வண்ணம் மட்டுமே ஒருபோதும் குறியீடாக இருக்காது.", // TODO verify
+      title: "பதக்கங்கள்", // TODO verify
+    },
+    forms: {
+      voiceReminders: "குரல் குறிப்பு நினைவூட்டல்கள்", // TODO verify
+      pickupOptions: {
+        hour: "1 மணி நேரத்திற்குள்", // TODO verify
+        thirty: "30 நிமிடங்களுக்குள்", // TODO verify
+        now: "இப்போது", // TODO verify
+      },
+      pickup: "எடுக்கும் நேரம்", // TODO verify
+      dairy: "பால் பொருட்கள் உள்ளன", // TODO verify
+      nuts: "கொட்டைகள் உள்ளன", // TODO verify
+      allergens: "ஒவ்வாமைப் பொருட்கள்", // TODO verify
+      storageOptions: {
+        chilled: "குளிர்ச்சியாக, 5 °C க்குக் கீழ்", // TODO verify
+        hot: "சூடாக, 63 °C க்கு மேல்", // TODO verify
+        room: "அறை வெப்பநிலை (2 மணி நேரம்)", // TODO verify
+      },
+      storagePlaceholder: "சேமிப்பைத் தேர்ந்தெடுக்கவும்", // TODO verify
+      storage: "உணவு எப்படிச் சேமிக்கப்பட்டுள்ளது?", // TODO verify
+      notesPlaceholder: "எ.கா. பின் கதவில் Ruwan ஐக் கேளுங்கள்", // TODO verify
+      notes: "தன்னார்வலருக்கான குறிப்புகள்", // TODO verify
+      businessNameError: "உங்கள் வணிகத்தின் பெயரை உள்ளிடவும்", // TODO verify
+      businessNamePlaceholder: "எ.கா. Sunrise Bakery", // TODO verify
+      businessName: "வணிகத்தின் பெயர்", // TODO verify
+      description: "உள்ளீடுகள் 44px உயரம், 16px உரை, எனவே தொலைபேசிகள் பெரிதாக்காது. தேர்வுப்பெட்டிகள், ரேடியோக்கள், சுவிட்சுகளைச் சுற்றி 44px தொடு பகுதி உள்ளது.", // TODO verify
+      title: "படிவக் கட்டுப்பாடுகள்", // TODO verify
+    },
+    buttons: {
+      iconLast: "லேபிள் + ஐகான்", // TODO verify
+      iconFirst: "ஐகான் + லேபிள்", // TODO verify
+      next: "அடுத்த படி", // TODO verify
+      settings: "அமைப்புகள்", // TODO verify
+      add: "பட்டியலைச் சேர்", // TODO verify
+      withIcon: "உணவைப் பட்டியலிடு", // TODO verify
+      disabled: "முடக்கப்பட்டது", // TODO verify
+      size: {
+        lg: "பெரியது", // TODO verify
+        default: "இயல்பு", // TODO verify
+        sm: "சிறியது", // TODO verify
+        xs: "மிகச் சிறியது", // TODO verify
+      },
+      variant: {
+        link: "இணைப்பு", // TODO verify
+        destructive: "அழிக்கும்", // TODO verify
+        ghost: "மங்கலான", // TODO verify
+        outline: "கோட்டுரு", // TODO verify
+        secondary: "இரண்டாம் நிலை", // TODO verify
+        default: "முதன்மை", // TODO verify
+      },
+      states: "நிலைகள்", // TODO verify
+      icons: "ஐகான் பொத்தான்கள்", // TODO verify
+      sizes: "அளவுகள்", // TODO verify
+      variants: "வகைகள்", // TODO verify
+      description: "ஒவ்வொரு அளவும் குறைந்தது 44px உயரம். அவற்றின் வழியே நகரவும் கவன வளையத்தைப் பார்க்கவும் Tab ஐ அழுத்தவும்.", // TODO verify
+      title: "பொத்தான்கள்", // TODO verify
+    },
+    type: {
+      tamilSample: "பாதுகாப்பான உணவு, தன்சல் மையத்திற்கு",
+      sinhalaSample: "සෞඛ්‍යාරක්ෂිත ආහාර, දන්සල වෙත",
+      tamil: "தமிழ்", // TODO verify
+      sinhala: "சிங்களம்", // TODO verify
+      scripts: "உள்ளூர் எழுத்துகள்", // TODO verify
+      scale: {
+        caption: "தலைப்புக் குறிப்பு", // TODO verify
+        small: "சிறியது", // TODO verify
+        body: "உரை", // TODO verify
+        bodyLarge: "பெரிய உரை", // TODO verify
+        h3: "தலைப்பு 3", // TODO verify
+        h2: "தலைப்பு 2", // TODO verify
+        h1: "தலைப்பு 1", // TODO verify
+        display: "காட்சி", // TODO verify
+      },
+      sample: "புதிய சோறும் கறியும், பிற்பகல் 2:30 வரை பாதுகாப்பானது", // TODO verify
+      description: "லத்தீன் உரைக்கு Inter, உள்ளூர் எழுத்துகளுக்கு Noto Sans Sinhala, Noto Sans Tamil, ஒரே எழுத்துரு வரிசையில். அடிப்படை 16px, வரி உயரம் 1.5.", // TODO verify
+      title: "எழுத்துருவியல்", // TODO verify
+    },
+    colours: {
+      wcag: {
+        Fail: "AA க்குக் கீழ்", // TODO verify
+        AA: "AA",
+        "AA Large": "AA பெரியது", // TODO verify
+        AAA: "AAA",
+      },
+      measuring: "அளவிடுகிறது…", // TODO verify
+      decorative: "அலங்காரப் பிரிப்புக் கோடுகள் மட்டும்", // TODO verify
+      uiFail: "3:1 க்குக் கீழ்", // TODO verify
+      uiPass: "UI க்கு 3:1 பூர்த்தி", // TODO verify
+      vsBackground: "பின்னணிக்கு எதிராக", // TODO verify
+      onSurface: "மேற்பரப்பில் உரை", // TODO verify
+      text: "உரை", // TODO verify
+      surface: "மேற்பரப்பு", // TODO verify
+      groups: {
+        charts: "வரைபடங்கள்", // TODO verify
+        lines: "கோடுகள், கவனம்", // TODO verify
+        status: "நிலை", // TODO verify
+        brand: "பிராண்ட், மேற்பரப்புகள்", // TODO verify
+      },
+      description: "Hex மதிப்பு globals.css இலுள்ள OKLCH டோக்கன்களிலிருந்து மாற்றப்பட்டது. விகிதம் என்பது அதன் மேற்பரப்பில் உரை வண்ணம்: சாதாரண உரைக்கு AA குறைந்தபட்சம் 4.5:1, பெரிய உரை, UI பகுதிகளுக்கு 3:1.", // TODO verify
+      title: "வண்ணம்", // TODO verify
+    },
+    nav: "இந்தப் பக்கத்தில்", // TODO verify
+    intro: "Daily Dansal முன்மாதிரிக்கான டோக்கன்கள், எழுத்துரு, கூறுகள். வண்ண மதிப்புகளும் வேறுபாட்டு விகிதங்களும் பக்கத்திலிருந்து நேரடியாகப் படிக்கப்படுகின்றன; மீண்டும் சரிபார்க்கப் பயன்முறையை மாற்றவும்.", // TODO verify
+    title: "வடிவமைப்பு அமைப்பு", // TODO verify
+  },
   guidedDemo: {
     steps: {
       end: {
@@ -77,6 +271,7 @@ export const ta: PartialDictionary = {
         auto: "✓", // TODO verify
       },
       cols: {
+        sus: "SUS",
         status: "நிலை", // TODO verify
         ease: "எளிமை", // TODO verify
         stuck: "சிக்கல்", // TODO verify
@@ -395,6 +590,10 @@ export const ta: PartialDictionary = {
     volunteer: "தன்னார்வலர்", // TODO verify
     host: "தன்சல் மைய நடத்துநர்", // TODO verify
     personas: {
+      host: "St. Anne's Hall",
+      volunteer: "Hashini Perera",
+      donorOrg: "Sunrise Bakery, Moratuwa",
+      donor: "Ruwan Fernando",
       volunteerOrg: "Katubedda ↔ Dehiwala",
       hostOrg: "தன்சல் மையம், Moratuwa", // TODO verify
       recipient: "SMS மட்டும் · கணக்கு இல்லை", // TODO verify
@@ -455,6 +654,11 @@ export const ta: PartialDictionary = {
     estimate: "மதிப்பீடு", // TODO verify
   },
   settings: {
+    languages: {
+      ta: "தமிழ்",
+      si: "සිංහල",
+      en: "English",
+    },
     scenario: {
       hints: {
         rejected_at_hub: "St. Anne's ஆல் Sunrise இன் பன்களை ஏற்க முடியவில்லை. நன்கொடையாளர் மற்றும் Hashini க்கான குறிப்புகளையும் உறுதிப் பதிவையும் பாருங்கள்.", // TODO verify
@@ -530,6 +734,17 @@ export const ta: PartialDictionary = {
       defaultTitle: "மிகை உணவு", // TODO verify
     },
     notify: {
+      volunteerWithdrew: {
+        body: "{volunteer} {dish} க்கு நேரத்தில் வர முடியாது. இப்போது மற்ற தன்னார்வலர்களிடம் கேட்கிறோம்.", // TODO verify
+        title: "வேறு தன்னார்வலரைத் தேடுகிறோம்", // TODO verify
+      },
+      rejectedDonor: {
+        temperature: "{dish} {point} இல் பாதுகாப்பான வெப்பநிலையில் இல்லாததால் பரிமாறப்படவில்லை. பகிர்ந்ததற்கு நன்றி. உணவை உரம் அல்லது கால்நடைத் தீவனமாகப் பயன்படுத்தலாம். இந்த மீட்புக்குப் புள்ளிகள் இல்லை.", // TODO verify
+        other: "{dish} குறித்து {point} க்கு பாதுகாப்புக் கவலை இருந்ததால் பரிமாறப்படவில்லை. பகிர்ந்ததற்கு நன்றி. உணவை உரம் அல்லது கால்நடைத் தீவனமாகப் பயன்படுத்தலாம். எங்கள் குழு அன்புடன் உங்களைத் தொடர்புகொள்ளும். இந்த மீட்புக்குப் புள்ளிகள் இல்லை.", // TODO verify
+        not_as_listed: "{dish} {point} இல் பட்டியலுடன் பொருந்தாததால் பரிமாறப்படவில்லை. பகிர்ந்ததற்கு நன்றி. உணவை உரம் அல்லது கால்நடைத் தீவனமாகப் பயன்படுத்தலாம். எங்கள் குழு அன்புடன் உங்களைத் தொடர்புகொள்ளும். இந்த மீட்புக்குப் புள்ளிகள் இல்லை.", // TODO verify
+        packaging: "{dish} சேதமடைந்த பொதியுடன் {point} வந்ததால் பரிமாறப்படவில்லை. பகிர்ந்ததற்கு நன்றி. உணவை உரம் அல்லது கால்நடைத் தீவனமாகப் பயன்படுத்தலாம். அடுத்த முறை மூடிய கொள்கலன்கள் உதவும். இந்த மீட்புக்குப் புள்ளிகள் இல்லை.", // TODO verify
+        time: "{dish} {point} வந்தடைந்தபோது பாதுகாப்பான நேரம் கடந்துவிட்டதால் பரிமாறப்படவில்லை. பகிர்ந்ததற்கு நன்றி: இப்போது இதை மக்களுக்குக் கொடுக்க வேண்டாம். அதற்குப் பதிலாக உரம் அல்லது கால்நடைத் தீவனமாகப் பயன்படுத்தலாம். இந்த மீட்புக்குப் புள்ளிகள் இல்லை.", // TODO verify
+      },
       flaggedCheck: {
         body: "யாரிடமும் எடுத்துச் செல்லக் கேட்கும் முன் {dish} உங்கள் சரிபார்ப்புக்காகக் காத்திருக்கிறது.", // TODO verify
         title: "சில விஷயங்களை உறுதிசெய்யவும்", // TODO verify
@@ -592,6 +807,7 @@ export const ta: PartialDictionary = {
         body: "{dish} பாதுகாப்பானது என {point} உறுதிசெய்தது: {meals} உணவுகள் வழங்கப்பட்டன.", // TODO verify
       },
       rejected: {
+        not_as_listed: "{dish} பட்டியலுடன் பொருந்தவில்லை. இந்த மீட்புக்குப் புள்ளிகள் இல்லை.", // TODO verify
         title: "{point} இல் ஏற்கப்படவில்லை", // TODO verify
         temperature: "{dish} பாதுகாப்பான வெப்பநிலையில் இல்லை. இந்த மீட்புக்குப் புள்ளிகள் இல்லை.", // TODO verify
         packaging: "{dish} சேதமடைந்த அல்லது திறந்த பொதியுடன் வந்தது. இந்த மீட்புக்குப் புள்ளிகள் இல்லை.", // TODO verify
@@ -608,6 +824,7 @@ export const ta: PartialDictionary = {
       },
     },
     reject: {
+      not_as_listed: "பட்டியலின்படி இல்லை", // TODO verify
       temperature: "போதுமான சூடு அல்லது குளிர் இல்லை", // TODO verify
       packaging: "பொதி சேதமடைந்தது அல்லது திறந்துள்ளது", // TODO verify
       time: "தாமதமாக வந்தது", // TODO verify
@@ -912,6 +1129,7 @@ export const ta: PartialDictionary = {
       no: "இல்லை", // TODO verify
       trail: "ஒப்படைப்புத் தடம்", // TODO verify
       kind: {
+        point_checkin: "தன்னார்வலர் மையத்தில் வருகையைப் பதிவுசெய்தார்", // TODO verify
         checkin: "தன்னார்வலர் வந்தார்", // TODO verify
         donor_handover: "நன்கொடையாளர் ஒப்படைப்பை உறுதிப்படுத்தினார்", // TODO verify
         pickup: "தன்னார்வலர் சேகரிப்பை உறுதிப்படுத்தினார்", // TODO verify
@@ -940,28 +1158,133 @@ export const ta: PartialDictionary = {
     },
   },
   host: {
+    diet: {
+      no_pork: "பன்றி இறைச்சி இல்லை", // TODO verify
+    },
     privacy: "பெறுநர்களின் பெயர்கள், புகைப்படங்கள் அல்லது அடையாள அட்டைகளை நாங்கள் ஒருபோதும் சேகரிப்பதில்லை.", // TODO verify
     tonight: {
+      eta: "வருகை {time}", // TODO verify
+      arrived: "{time} க்கு வந்தது", // TODO verify
+      none: "இல்லை", // TODO verify
+      cols: {
+        action: "செயல்", // TODO verify
+        safety: "பாதுகாப்புக் கடிகாரம்", // TODO verify
+        allergens: "ஒவ்வாமைப் பொருட்கள்", // TODO verify
+        diet: "உணவு முறை", // TODO verify
+        portions: "பங்குகள்", // TODO verify
+        items: "பொருட்கள்", // TODO verify
+        donor: "நன்கொடையாளர்", // TODO verify
+        when: "வருகை நேரம்", // TODO verify
+      },
+      emptyBody: "அருகிலுள்ள நன்கொடையாளர் உணவைப் பட்டியலிட்டு, தன்னார்வலர் ஏற்றுக்கொண்டதும் அது இங்கே தோன்றும்.", // TODO verify
+      empty: "இன்னும் எதுவும் வரவில்லை", // TODO verify
+      stats: {
+        served: "இன்றிரவு பரிமாறிய உணவுகள்", // TODO verify
+        peopleHow: "அநாமதேய SMS பதில்களிலிருந்து (ஒரு எண் மட்டும்)", // TODO verify
+        people: "SMS பதில்களின்படி எதிர்பார்க்கப்படும் நபர்கள்", // TODO verify
+        portions: "வரவிருக்கும் பங்குகள்", // TODO verify
+        arrivals: "எதிர்பார்க்கப்படும் வருகைகள்", // TODO verify
+      },
+      loading: "இன்றிரவு மீட்புகள் ஏற்றப்படுகின்றன…", // TODO verify
+      summary: "இன்றிரவு எண்களில்", // TODO verify
+      description: "உங்களை நோக்கி வரும் உணவு. {until} வரை அனைவருக்கும் திறந்திருக்கும்.", // TODO verify
       title: "இன்றிரவு {point}", // TODO verify
       incoming: "வரும் உணவு", // TODO verify
       checkOnArrival: "⚠ வந்ததும் சரிபார்க்கவும்", // TODO verify
     },
     check: {
+      errors: {
+        servingsMax: "பட்டியலிட்ட பங்குகளை விட அதிகமாக இருக்க முடியாது.", // TODO verify
+        servings: "முழு எண்ணை உள்ளிடவும்.", // TODO verify
+      },
+      failed: "அது வேலை செய்யவில்லை. பட்டியலையும் பாதுகாப்புக் கடிகாரத்தையும் சரிபார்க்கவும்.", // TODO verify
+      rejectedBody: "{donor} க்கு உணவை என்ன செய்யலாம் என்ற அன்பான குறிப்பு அனுப்பப்படும்.", // TODO verify
+      rejected: "ஏற்கப்படவில்லை. நிராகரிக்கப்பட்ட உணவுக்குப் புள்ளிகள் இல்லை.", // TODO verify
+      confirmReject: "உறுதிசெய்: ஏற்க முடியாது", // TODO verify
+      rejectExplain: "நிராகரிக்கப்பட்ட உணவுக்குப் புள்ளிகள் இல்லை. நன்கொடையாளருக்கு உணவுக்கான யோசனைகளுடன் (உரம் அல்லது கால்நடைத் தீவனம்) அன்பான குறிப்பு அனுப்பப்படும், எங்கள் குழு நடந்ததை மதிப்பாய்வு செய்யும். யாரும் குறை சொல்லப்பட மாட்டார்கள்.", // TODO verify
+      reasons: {
+        temperature: "பாதுகாப்பான வெப்பநிலையில் இல்லை", // TODO verify
+        other: "மற்றவை", // TODO verify
+        not_as_listed: "பட்டியலின்படி இல்லை", // TODO verify
+        packaging: "பொதி சேதமடைந்துள்ளது", // TODO verify
+        time: "காலாவதியானது (பாதுகாப்புக் கடிகாரத்தைக் கடந்தது)", // TODO verify
+      },
+      reason: "காரணம்", // TODO verify
+      rejectTitle: "இந்த உணவை ஏற்க முடியாது", // TODO verify
+      acceptedBody: "{donor} மற்றும் {volunteer} க்குப் புள்ளிகள் வழங்கப்பட்டன. தாக்கம் பதிவுசெய்யப்பட்டது.", // TODO verify
+      accepted: "ஏற்கப்பட்டது: பரிமாற {meals} உணவுகள்", // TODO verify
+      back: "சோதனைகளுக்குத் திரும்பு", // TODO verify
+      servingsHint: "பட்டியலிட்ட {portions} பங்குகள் வரை.", // TODO verify
+      servings: "பரிமாற வேண்டியவை", // TODO verify
+      readyHint: "எல்லாச் சோதனைகளும் சரி. பரிமாறல்களை எண்ணி ஏற்கவும்.", // TODO verify
+      requiredHint: "ஏற்க எல்லாச் சோதனைகளையும் குறிக்கவும்.", // TODO verify
+      expiredHint: "பாதுகாப்புக் கடிகாரத்தைக் கடந்துவிட்டது. இந்த உணவைப் பரிமாற வேண்டாம்.", // TODO verify
+      items: {
+        matchesListing: "பட்டியலுடன் பொருந்துகிறது", // TODO verify
+        looksNormal: "தோற்றமும் மணமும் இயல்பாக உள்ளன", // TODO verify
+        packagingIntact: "பொதி சேதமின்றி உள்ளது", // TODO verify
+        withinSafeTime: "இன்னும் பாதுகாப்பான நேரத்திற்குள்", // TODO verify
+      },
+      checks: "வருகைச் சோதனைகள்", // TODO verify
+      description: "{donor} இடமிருந்து {portions} பங்குகள், {volunteer} கொண்டுவந்தார். பரிமாறும் முன் சரிபார்க்கவும்.", // TODO verify
+      title: "வருகைச் சோதனை: {dish}", // TODO verify
       open: "வருகையைச் சரிபார்", // TODO verify
       accept: "ஏற்று பரிமாறு", // TODO verify
       cantAccept: "ஏற்க முடியாது", // TODO verify
       noPoints: "நிராகரிக்கப்பட்ட உணவுக்குப் புள்ளிகள் இல்லை.", // TODO verify
     },
     broadcast: {
+      errors: {
+        summary: "முன்னிலைப்படுத்திய புலங்களைச் சரிபார்க்கவும்.", // TODO verify
+        foods: "குறைந்தது ஒரு உணவு வகையைத் தேர்ந்தெடுக்கவும்.", // TODO verify
+        sameTime: "தொடக்கமும் முடிவும் வேறாக இருக்க வேண்டும்.", // TODO verify
+        time: "18:00 போன்ற நேரத்தை உள்ளிடவும்.", // TODO verify
+      },
+      sentRow: "{time} · {count} தொலைபேசிகளுக்கு அனுப்பப்பட்டது", // TODO verify
+      history: "இன்றிரவு அனுப்பியவை", // TODO verify
+      unicodeNote: "சிங்கள, தமிழ் எழுத்துகள் ஒரு SMS இல் 160 அல்ல, 70 எழுத்துகள் மட்டுமே.", // TODO verify
+      counter: "{length}/{limit} · {messages} SMS", // TODO verify
+      previewHint: "ஒவ்வொரு தொலைபேசிக்கும் ஒரு மொழி. SI அல்லது TA என பதிலளித்தால் மாறும்.", // TODO verify
+      preview: "சாதாரண தொலைபேசிக்கு வருவது", // TODO verify
+      failed: "அனுப்ப முடியவில்லை. நேர இடைவெளியையும் உணவு வகையையும் சரிபார்க்கவும்.", // TODO verify
+      sent: "சந்தா செலுத்திய {count} தொலைபேசிகளுக்கு அனுப்பப்பட்டது.", // TODO verify
+      subscribers: "சந்தா செலுத்திய {count} தொலைபேசிகள்", // TODO verify
+      fixedParts: "ஒவ்வொரு செய்தியிலும் “அனைவரும் வரவேற்கப்படுகிறார்கள்” மற்றும் பதில் சொற்கள்: BATH <எண்>, SI, TA.", // TODO verify
+      foods: "உணவு வகை", // TODO verify
+      place: "இடம்", // TODO verify
+      until: "வரை", // TODO verify
+      from: "முதல்", // TODO verify
+      compose: "செய்தி", // TODO verify
+      description: "உணவு தயார் என்று சந்தா செலுத்திய சாதாரண தொலைபேசிகளுக்குச் சொல்லுங்கள். சாதாரண SMS, செயலி தேவையில்லை.", // TODO verify
       title: "SMS அனுப்பு", // TODO verify
       send: "சந்தாதாரர்களுக்கு அனுப்பு", // TODO verify
     },
     history: {
+      countsOnly: "எண்ணிக்கை மட்டுமே. யார் சாப்பிட்டார் என்பதை நாங்கள் பதிவு செய்வதில்லை, பெறுபவர்களுக்கு ஒருபோதும் கணக்கு தேவையில்லை.", // TODO verify
+      lowData: "குறைந்த தரவு பயன்முறை: வரைபடம் மறைக்கப்பட்டது, அதே எண்கள் கீழே.", // TODO verify
+      showTable: "அட்டவணையாகக் காட்டு", // TODO verify
+      tonight: "இன்றிரவு", // TODO verify
+      night: "இரவு", // TODO verify
+      servings: "பரிமாறல்கள்", // TODO verify
+      chartTitle: "ஒரு இரவுக்குப் பரிமாறல்கள்", // TODO verify
+      average: "ஒரு இரவுக்குச் சராசரி (இன்றிரவுக்கு முன்)", // TODO verify
+      total: "கடந்த {nights} இரவுகளில் பரிமாறிய உணவுகள்", // TODO verify
+      summary: "மொத்தம்", // TODO verify
+      description: "மையத்தில் ஒவ்வொரு இரவும் பரிமாறிய உணவுகள்.", // TODO verify
       title: "வரலாறு", // TODO verify
     },
   },
   volunteer: {
     setup: {
+      skipped: "தவிர்க்கப்பட்டது. சுயவிவரத்திலிருந்து எப்போது வேண்டுமானாலும் அமைக்கலாம்.", // TODO verify
+      quietRange: "அமைதி நேரம்", // TODO verify
+      quietHint: "இந்த நேரங்களில் வாய்ப்புகளோ அறிவிப்புகளோ இல்லை.", // TODO verify
+      capHint: "வாரத்திற்கு இதை விட அதிக வாய்ப்புகளை ஒருபோதும் அனுப்ப மாட்டோம். மறுப்பது உங்களுக்கு எதிராகக் கணக்கிடப்படாது.", // TODO verify
+      between: "ஓய்வு நேரம்", // TODO verify
+      freeHint: "நீங்கள் வழக்கமாகப் பயணத்தில் இருந்து உதவத் தயாராக இருக்கும் நேரம்.", // TODO verify
+      routeHint: "தொடங்கும், முடிக்கும் இடங்களைத் தேர்ந்தெடுக்கவும். இடையிலுள்ள நிறுத்தங்கள் வழியாக உங்கள் வழியை அமைப்போம்.", // TODO verify
+      capacityHint: "பெட்டியுடன் கூடிய ஸ்கூட்டர் பொதுவாக சுமார் 30 எடுத்துச் செல்லும்.", // TODO verify
+      description: "நீங்கள் எப்படிப் பயணிக்கிறீர்கள், எப்போது ஓய்வாக இருக்கிறீர்கள் என்று சொல்லுங்கள். உங்கள் வழியில் உள்ள மீட்புகளை மட்டுமே வழங்குவோம், உங்கள் வாராந்திர வரம்புக்கு மேல் ஒருபோதும் இல்லை.", // TODO verify
       title: "உங்கள் நேரங்கள்", // TODO verify
       welcomeTitle: "வணக்கம் ஹஷினி — உங்கள் வழியை அமைக்கவும்", // TODO verify
       vehicle: "நீங்கள் எப்படிப் பயணிக்கிறீர்கள்?", // TODO verify
@@ -981,11 +1304,30 @@ export const ta: PartialDictionary = {
       skip: "இப்போது தவிர்", // TODO verify
       saved: "சேமிக்கப்பட்டது. இனி அழைப்புகள் உங்கள் வழி மற்றும் நேரத்தைப் பின்பற்றும்.", // TODO verify
       errors: {
+        summary: "முன்னிலைப்படுத்திய புலங்களைச் சரிபார்க்கவும் ({count}).", // TODO verify
+        cap: "வாரத்திற்கு 1 முதல் 10 வாய்ப்புகளைத் தேர்ந்தெடுக்கவும்.", // TODO verify
+        sameTime: "தொடக்க, முடிவு நேரங்கள் வேறாக இருக்க வேண்டும்.", // TODO verify
+        time: "18:30 போன்ற நேரத்தை உள்ளிடவும்.", // TODO verify
+        area: "ஒரு நிறுத்தத்தைத் தேர்ந்தெடுக்கவும்.", // TODO verify
+        capacity: "1 முதல் 200 வரை ஒரு எண்ணை உள்ளிடவும்.", // TODO verify
+        vehicle: "நீங்கள் எப்படிப் பயணிக்கிறீர்கள் என்பதைத் தேர்ந்தெடுக்கவும்.", // TODO verify
         days: "குறைந்தது ஒரு நாளைத் தேர்ந்தெடுக்கவும்.", // TODO verify
         sameArea: "தொடக்கமும் முடிவும் வேறுபட வேண்டும்.", // TODO verify
       },
     },
     missions: {
+      change: "மாற்று", // TODO verify
+      declineFailed: "இந்த வாய்ப்பு ஏற்கனவே மூடப்பட்டுவிட்டது.", // TODO verify
+      acceptFailed: "இந்த வாய்ப்பு இனி கிடைக்காது.", // TODO verify
+      accepted: "பணி ஏற்கப்பட்டது. நீங்கள் வருவதை நன்கொடையாளர் பார்க்கலாம்.", // TODO verify
+      pickup: "சுமார் {time} க்கு எடுக்கவும்", // TODO verify
+      deliverByLabel: "ஒப்படைக்க வேண்டிய நேரம்", // TODO verify
+      portionsLabel: "பங்குகள்", // TODO verify
+      detourLabel: "மாற்றுப் பாதை", // TODO verify
+      to: "க்கு", // TODO verify
+      listLabel: "உங்களுக்கான வாய்ப்புகள்", // TODO verify
+      loading: "பணிகள் ஏற்றப்படுகின்றன…", // TODO verify
+      description: "இன்றிரவு உங்கள் வழிக்குப் பொருந்தும் மீட்புகள். உங்களுக்கு ஏற்றவற்றை எடுங்கள்.", // TODO verify
       title: "உங்கள் வழியில் உள்ள பணிகள்", // TODO verify
       detour: "+{minutes} நிமி. மாற்றுப்பாதை", // TODO verify
       portions: "{count} பங்குகள்", // TODO verify
@@ -997,28 +1339,69 @@ export const ta: PartialDictionary = {
       quiet: "அமைதி நேரம் {start}–{end}", // TODO verify
       changeAvailability: "நேரங்களை மாற்றவும்", // TODO verify
       empty: {
+        body: "உங்கள் வழிக்கும் ஓய்வு நேரத்திற்கும் பொருந்தும் உணவை அருகிலுள்ள நன்கொடையாளர் பட்டியலிட்டதும் புதிய வாய்ப்புகள் இங்கே தோன்றும்.", // TODO verify
         title: "இப்போது உங்கள் வழியில் பணிகள் இல்லை", // TODO verify
       },
       panel: {
+        offersHint: "வாய்ப்புகள் மட்டுமே கணக்கிடப்படும். மறுப்பது உங்கள் தொடர்ச்சியை ஒருபோதும் பாதிக்காது.", // TODO verify
+        offersValue: "{cap} இல் {used}", // TODO verify
         title: "உங்கள் வழி", // TODO verify
         offers: "இந்த வார அழைப்புகள்", // TODO verify
       },
     },
     adopt: {
+      failed: "இந்த நேரத்தை ஏற்கனவே ஏற்றுள்ளீர்கள்.", // TODO verify
+      view: "பார்", // TODO verify
+      done: "நேரம் ஏற்கப்பட்டது. ஏற்றவை பகுதியில் காணலாம்.", // TODO verify
+      why: "இந்தப் பரிந்துரை ஏன்?", // TODO verify
+      body: "வாராந்திர நிலையான எடுப்பு. யாரோ வருவார் என்று நன்கொடையாளருக்குத் தெரியும், உணவு காத்திருக்கிறது என்று உங்களுக்குத் தெரியும்.", // TODO verify
       question: "{donor} இல் {days} {time} ஐ ஏற்றுக்கொள்வீர்களா?", // TODO verify
       accept: "இந்த நேரத்தை ஏற்கவும்", // TODO verify
       notNow: "இப்போது இல்லை", // TODO verify
     },
     adopted: {
+      released: "{when} ஏற்பதை நிறுத்திவிட்டீர்கள். புள்ளிகள் இழக்கப்படவில்லை.", // TODO verify
+      howItWorks: "ஒவ்வொரு வாரமும் மீட்பு முதலில் உங்களுக்கு வழங்கப்படும்.", // TODO verify
+      usualPoint: "வழக்கமாக {point} க்கு ஒப்படைக்கப்படும்.", // TODO verify
+      emptyBody: "பணிகள் உங்கள் வழியில் வாராந்திர நேரத்தைப் பரிந்துரைத்தால், அதை ஏற்றுக்கொள்ளுங்கள், அது இங்கே தோன்றும்.", // TODO verify
+      empty: "இன்னும் ஏற்ற நேரங்கள் இல்லை", // TODO verify
+      description: "உங்கள் வாராந்திர நிலையான எடுப்புகள்.", // TODO verify
       title: "ஏற்றுக்கொண்ட மீட்புகள்", // TODO verify
       when: "{days} {time} க்கு", // TODO verify
       release: "ஏற்பதை நிறுத்து", // TODO verify
     },
     active: {
+      notFound: "இந்தப் பணி உங்களுடையது அல்ல அல்லது இனி இல்லை.", // TODO verify
+      findMissions: "பணிகளைத் தேடு", // TODO verify
+      empty: "செயலில் உள்ள பணிகள் இல்லை", // TODO verify
+      description: "நீங்கள் ஏற்ற மீட்புகள்.", // TODO verify
+      deliveredAt: "{time} க்கு ஒப்படைக்கப்பட்டது", // TODO verify
+      waitingHost: "ஒப்படைக்கப்பட்டது, மையத்திற்காகக் காத்திருக்கிறது", // TODO verify
+      emptyBody: "உங்கள் வழியிலுள்ள ஒரு பணியை ஏற்றால் அது இங்கே தோன்றும்.", // TODO verify
+      current: "தற்போதைய பணி", // TODO verify
+      backList: "செயலில் உள்ள பணிகளுக்குத் திரும்பு", // TODO verify
       title: "செயலில் உள்ள பணிகள்", // TODO verify
       back: "பணிகளுக்குத் திரும்பு", // TODO verify
     },
     mission: {
+      summary: {
+        dropoff: "ஒப்படைக்கும் இடம்", // TODO verify
+        pickup: "எடுக்கும் இடம்", // TODO verify
+        food: "உணவு", // TODO verify
+        title: "பணிச் சுருக்கம்", // TODO verify
+      },
+      handedBackBody: "நேரத்தில் சொன்னதற்கு நன்றி. இப்போது இது மற்ற தன்னார்வலர்களிடம் உள்ளது.", // TODO verify
+      handedBack: "இந்த மீட்பைத் திருப்பித் தந்தீர்கள்", // TODO verify
+      withdraw: {
+        done: "திருப்பித் தரப்பட்டது. மற்ற தன்னார்வலர்களிடம் கேட்கப்படுகிறது.", // TODO verify
+        confirm: "திருப்பித் தா", // TODO verify
+        keep: "வைத்துக்கொள்", // TODO verify
+        noPenalty: "காலக்கெடுவுக்கு முன் சொல்வது உங்கள் தொடர்ச்சியையோ புள்ளிகளையோ ஒருபோதும் பாதிக்காது.", // TODO verify
+        body: "உடனே மற்ற தன்னார்வலர்களிடம் கேட்போம்.", // TODO verify
+        title: "இந்த மீட்பைத் திருப்பித் தரவா?", // TODO verify
+      },
+      failed: "அது வேலை செய்யவில்லை. படியையும் பாதுகாப்புக் கடிகாரத்தையும் சரிபார்க்கவும்.", // TODO verify
+      address: "முகவரி", // TODO verify
       steps: {
         label: "பணி படிகள்", // TODO verify
         toDonor: "நன்கொடையாளரிடம் செல்லவும்", // TODO verify
@@ -1027,31 +1410,78 @@ export const ta: PartialDictionary = {
         done: "முடிந்தது", // TODO verify
       },
       toDonor: {
+        arrived: "நீங்கள் {donor} இல் உள்ளீர்கள். ஒப்படைப்பைத் தொடங்க வருகையைப் பதிவுசெய்யவும்.", // TODO verify
+        noNotes: "நன்கொடையாளரிடமிருந்து குறிப்புகள் இல்லை.", // TODO verify
+        notes: "எடுப்புக் குறிப்புகள்", // TODO verify
+        etaValue: "சுமார் {time} ({minutes} நிமிடங்களில்)", // TODO verify
+        eta: "எடுப்பு", // TODO verify
         arrive: "நான் வந்துவிட்டேன்", // TODO verify
       },
       handover: {
+        pickedUp: "எடுக்கப்பட்டது. {point} க்குச் செல்லவும்.", // TODO verify
+        ready: "எல்லாம் தயார். எடுக்க உறுதிசெய்யவும்.", // TODO verify
+        checkIntro: "{donor} உறுதிசெய்தார். எடுப்பதற்கு முன் உணவை நீங்களே சரிபார்க்கவும்.", // TODO verify
+        openAsDonor: "நன்கொடையாளர் திரையைத் திற", // TODO verify
+        waitingDonorBody: "நன்கொடையாளர் முதலில் தனது சரிபார்ப்புப் பட்டியலைக் குறிப்பார். இது தானாகவே புதுப்பிக்கப்படும்.", // TODO verify
+        waitingDonor: "{donor} ஒப்படைப்பை உறுதிசெய்யக் காத்திருக்கிறது", // TODO verify
+        checkinIntro: "{donor} திரையிலுள்ள குறியீட்டை ஸ்கேன் செய்யவும், அல்லது 4 இலக்கக் குறியீட்டை உள்ளிடவும்.", // TODO verify
         confirm: "பெறுதலை உறுதிசெய்", // TODO verify
       },
       toPoint: {
+        delivered: "{point} க்கு ஒப்படைக்கப்பட்டது. நன்றி!", // TODO verify
+        handoverIntro: "{point} இல் உணவை மையத்திடம் ஒப்படைக்கவும். பரிமாறும் முன் அவர்கள் சரிபார்ப்பார்கள்.", // TODO verify
+        checkinIntro: "{point} இலுள்ள குறியீட்டை ஸ்கேன் செய்யவும், அல்லது 4 இலக்கக் குறியீட்டை உள்ளிடவும்.", // TODO verify
+        arrived: "நீங்கள் {point} இல் உள்ளீர்கள். மையத்தில் வருகையைப் பதிவுசெய்யவும்.", // TODO verify
         arrive: "இடத்தை அடைந்தேன்", // TODO verify
         handover: "விருந்தோம்புநரிடம் ஒப்படை", // TODO verify
       },
       checkin: {
+        done: {
+          point: "{name} இல் வருகை பதிவுசெய்யப்பட்டது.", // TODO verify
+          donor: "{name} இல் வருகை பதிவுசெய்யப்பட்டது.", // TODO verify
+        },
+        failed: "வருகைப் பதிவு வேலை செய்யவில்லை. மீண்டும் முயலவும்.", // TODO verify
+        wrongCode: "அந்தக் குறியீடு பொருந்தவில்லை. சரிபார்த்து மீண்டும் முயலவும்.", // TODO verify
+        codeFormat: "4 இலக்கங்களை உள்ளிடவும்.", // TODO verify
+        demoCode: "டெமோ: அவர்கள் திரையிலுள்ள குறியீடு {code}.", // TODO verify
+        codeTitle: "அல்லது 4 இலக்கக் குறியீட்டை உள்ளிடவும்", // TODO verify
+        cameraHint: "உருவகப்படுத்திய கேமரா · புகைப்படம் எடுக்கப்படாது", // TODO verify
+        cameraAlt: "உருவகப்படுத்திய கேமரா காட்சி", // TODO verify
+        scannerBody: "கேமராவை {name} இன் குறியீட்டை நோக்கிக் காட்டவும். இந்த முன்மாதிரியில், ஸ்கேன் உருவகப்படுத்து என்பதைத் தட்டவும்.", // TODO verify
+        scannerTitle: "QR குறியீட்டை ஸ்கேன் செய்", // TODO verify
+        scanBody: {
+          point: "{name} மையம் QR குறியீட்டைக் காட்டும்.", // TODO verify
+          donor: "{name} தங்கள் திரையில் QR குறியீட்டைக் காட்டுவார்.", // TODO verify
+        },
+        scanTitle: "QR குறியீட்டை ஸ்கேன் செய்யவும்", // TODO verify
         scan: "QR ஸ்கேன் செய்", // TODO verify
         simulate: "ஸ்கேனை உருவகப்படுத்து", // TODO verify
         submitCode: "வருகையைப் பதிவு செய்", // TODO verify
       },
       hurry: {
+        calling: "{host} க்கு உருவகப்படுத்திய அழைப்பு ({phone}).", // TODO verify
+        body: "{host} ஐ நேரத்தில் அடைய முடியாமல் போகலாம் என்றால், இப்போதே சொல்லுங்கள்.", // TODO verify
+        title: "விரைவாக: பாதுகாப்புக் கடிகாரத்தில் {minutes} நிமிடங்கள் மீதம்", // TODO verify
         call: "விருந்தோம்புநரை அழை", // TODO verify
         cantMakeIt: "வர முடியாது", // TODO verify
       },
       done: {
+        next: "இன்னொரு பணியைத் தேடு", // TODO verify
+        streakValue: "நேரத்தில் செய்த {count} மீட்புகள்", // TODO verify
+        streak: "தற்போதைய தொடர்ச்சி", // TODO verify
+        earned: "+{points} புள்ளிகள்", // TODO verify
+        points: "புள்ளிகள்", // TODO verify
+        rejected: "{point} இந்த உணவை ஏற்க முடியவில்லை.", // TODO verify
+        confirmed: "உணவு பாதுகாப்பாக வந்ததை {point} உறுதிசெய்தது.", // TODO verify
         waiting: "வழங்கப்பட்டது! {point} உறுதிசெய்யக் காத்திருக்கிறது.", // TODO verify
         release: "உணவு பாதுகாப்பாக வந்ததை விருந்தோம்புநர் உறுதிசெய்ததும் புள்ளிகள் வழங்கப்படும்.", // TODO verify
         pending: "விருந்தோம்புநர் சரிபார்ப்புக்காக +{points} புள்ளிகள் நிலுவையில்", // TODO verify
       },
     },
     profile: {
+      notSet: "இவை உங்கள் தொடக்க விவரங்கள். எப்போது வேண்டுமானாலும் மாற்றலாம்.", // TODO verify
+      setupTitle: "உங்கள் அமைப்பு", // TODO verify
+      description: "உங்கள் வாய்ப்புகளைத் தேர்ந்தெடுக்கப் பொருத்தம் பயன்படுத்துவது.", // TODO verify
       edit: "அமைப்பை மாற்றவும்", // TODO verify
     },
   },
@@ -1427,6 +1857,13 @@ export const ta: PartialDictionary = {
     },
   },
   engine: {
+    adopt: {
+      reason: {
+        history: "இதுவரை {count} பாதுகாப்பான ஒப்படைப்புகள்.", // TODO verify
+        onRoute: "உங்கள் வழக்கமான வழியிலிருந்து சுமார் {km} கி.மீ.", // TODO verify
+        surplus: "அந்த மாலை வழக்கமாக சுமார் {portions} பங்குகள் மீதமிருக்கும் (கடந்த {weeks} வாரங்கள், போயா, மழை நாட்கள் தவிர).", // TODO verify
+      },
+    },
     draft: {
       reason: {
         itemsFromText: "உங்கள் விவரத்தில் {count} உணவு வகைகள் அடையாளம் காணப்பட்டன.", // TODO verify
@@ -1512,6 +1949,13 @@ export const ta: PartialDictionary = {
     },
   },
   data: {
+    area: {
+      dehiwala: "Dehiwala",
+      mountLavinia: "Mount Lavinia",
+      ratmalana: "Ratmalana",
+      katubedda: "Katubedda",
+      moratuwa: "Moratuwa",
+    },
     weekdayShort: {
       "0": "ஞா", // TODO verify
       "1": "தி", // TODO verify
@@ -1691,6 +2135,7 @@ export const ta: PartialDictionary = {
     },
   },
   landing: {
+    brand: "Daily Dansal",
     nav: {
       about: "இது ஏன் முக்கியம்", // TODO verify
       howItWorks: "இது எப்படி செயல்படுகிறது", // TODO verify

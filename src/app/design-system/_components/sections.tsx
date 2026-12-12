@@ -210,14 +210,14 @@ export function ButtonsSection() {
               <PlusIcon data-icon="inline-start" aria-hidden />
               {t("designSystem.buttons.withIcon")}
             </Button>
-            <span className="font-mono text-xs text-muted-foreground">icon + label</span>
+            <span className="font-mono text-xs text-muted-foreground">{t("designSystem.buttons.iconFirst")}</span>
           </div>
           <div className="flex flex-col items-start gap-1">
             <Button variant="secondary">
               {t("designSystem.buttons.next")}
               <ArrowRightIcon data-icon="inline-end" aria-hidden />
             </Button>
-            <span className="font-mono text-xs text-muted-foreground">label + icon</span>
+            <span className="font-mono text-xs text-muted-foreground">{t("designSystem.buttons.iconLast")}</span>
           </div>
         </div>
       </div>

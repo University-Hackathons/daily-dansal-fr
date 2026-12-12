@@ -74,7 +74,7 @@ export function SmsInbox() {
 
   // Keep the newest message in view (instant scroll: no motion to respect).
   useEffect(() => {
-    const el = listRef.current?.parentElement;
+    const el = listRef.current?.closest<HTMLElement>("[role=region]");
     if (el) el.scrollTop = el.scrollHeight;
   }, [last]);
 
@@ -94,7 +94,7 @@ export function SmsInbox() {
   return (
     <>
       <PublicHeader />
-      <main id="main" className="flex flex-1 py-6 lg:py-10">
+      <main id="main" tabIndex={-1} className="flex flex-1 py-6 lg:py-10">
         <PageContainer title={t("sms.title")} description={t("sms.description")}>
           <p className="flex items-start gap-3 rounded-xl border border-primary/30 bg-primary/5 p-4 text-sm">
             <InfoIcon aria-hidden className="mt-0.5 size-5 shrink-0 text-primary" />
@@ -124,22 +124,24 @@ export function SmsInbox() {
                       <Skeleton className="h-14 w-2/3" />
                     </div>
                   ) : (
-                    <ol ref={listRef} role="log" aria-live="polite" className="flex flex-col gap-4">
-                      {thread.map((item, i) => {
-                        const day = dayLabel(item.at, today, t);
-                        const newDay = i === 0 || dayLabel(thread[i - 1].at, today, t) !== day;
-                        return (
-                          <Fragment key={item.id}>
-                            {newDay ? (
-                              <li aria-hidden className="text-center text-xs font-medium text-muted-foreground">
-                                {day}
-                              </li>
-                            ) : null}
-                            <Bubble item={item} />
-                          </Fragment>
-                        );
-                      })}
-                    </ol>
+                    <div role="log" aria-live="polite">
+                      <ol ref={listRef} className="flex flex-col gap-4">
+                        {thread.map((item, i) => {
+                          const day = dayLabel(item.at, today, t);
+                          const newDay = i === 0 || dayLabel(thread[i - 1].at, today, t) !== day;
+                          return (
+                            <Fragment key={item.id}>
+                              {newDay ? (
+                                <li aria-hidden className="text-center text-xs font-medium text-muted-foreground">
+                                  {day}
+                                </li>
+                              ) : null}
+                              <Bubble item={item} />
+                            </Fragment>
+                          );
+                        })}
+                      </ol>
+                    </div>
                   )}
                 </div>
 

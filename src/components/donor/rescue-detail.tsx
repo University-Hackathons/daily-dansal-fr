@@ -211,7 +211,7 @@ export function DonorRescueDetail({ id }: { id: string }) {
       <BackLink label={t("donor.rescue.back")} />
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_22rem] lg:grid-rows-[repeat(7,auto)_1fr] lg:gap-6">
         <div className="min-w-0 lg:col-start-1" data-tour="safety-clock">
-          <SafetyClock cookedAt={listing.cookedAt} storage={listing.storage} size="lg" />
+          <SafetyClock cookedAt={listing.cookedAt} storage={listing.storage} size="lg" headingLevel="h2" />
         </div>
 
         <Card className="lg:col-start-1">

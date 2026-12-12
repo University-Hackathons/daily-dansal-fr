@@ -42,7 +42,7 @@ export function AppSidebar({ groups, brandHref = "/", footer, ...props }: AppSid
   };
 
   return (
-    <Sidebar collapsible="icon" aria-label={t("workspace.mainNav")} {...props}>
+    <Sidebar collapsible="icon" role="navigation" aria-label={t("workspace.mainNav")} {...props}>
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>

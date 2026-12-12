@@ -13,7 +13,8 @@ export default function MealsWeekChart({ rows, seriesLabel }: { rows: MealsWeekR
   const config = { meals: { label: seriesLabel, color: "var(--primary)" } } satisfies ChartConfig;
   return (
     <ChartContainer config={config} className="aspect-auto h-60 w-full" aria-hidden>
-      <BarChart data={rows} margin={{ left: -16, right: 8 }}>
+      {/* Decorative: the same numbers are in a table for screen readers, so no keyboard layer. */}
+      <BarChart accessibilityLayer={false} data={rows} margin={{ left: -16, right: 8 }}>
         <CartesianGrid vertical={false} />
         <XAxis dataKey="label" tickLine={false} axisLine={false} interval={0} fontSize={12} />
         <YAxis tickLine={false} axisLine={false} allowDecimals={false} width={40} />

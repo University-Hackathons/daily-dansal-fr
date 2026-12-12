@@ -1,5 +1,8 @@
+"use client";
+
 import type { ReactNode } from "react";
 import { SectionHeader } from "@/components/shared/section-header";
+import { usePageHeadingLevel } from "./heading-level";
 import { cn } from "@/lib/utils";
 
 const WIDTHS = {
@@ -9,8 +12,10 @@ const WIDTHS = {
 } as const;
 
 export interface PageContainerProps {
-  /** Page heading (h2: the TopBar holds the h1 on tablet/desktop). */
+  /** Page heading: the h1, unless AppShell's TopBar already holds it (then h2). */
   title?: ReactNode;
+  /** Override the heading level from PageHeadingLevel. */
+  titleAs?: "h1" | "h2";
   description?: ReactNode;
   /** Trailing control next to the heading, e.g. a primary button. */
   actions?: ReactNode;
@@ -27,10 +32,12 @@ export function PageContainer({
   title,
   description,
   actions,
+  titleAs,
   width = "default",
   className,
   children,
 }: PageContainerProps) {
+  const level = usePageHeadingLevel();
   return (
     <div
       data-slot="page-container"
@@ -44,6 +51,7 @@ export function PageContainer({
       {title ? (
         <SectionHeader
           title={title}
+          as={titleAs ?? level}
           description={description}
           action={actions}
         />

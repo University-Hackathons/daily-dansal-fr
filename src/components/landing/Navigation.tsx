@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { MenuIcon, XIcon } from "lucide-react";
-import { motion, useMotionValueEvent, useScroll } from "motion/react";
+import { m, useMotionValueEvent, useScroll } from "motion/react";
 import { GUIDED_DEMO_HREF, SIGN_IN_HREF, landingSectionIds } from "@/components/landing/sections";
 import { BrandMark } from "@/components/shared/layout/brand-mark";
 import { LanguageSwitcher } from "@/components/shared/language-switcher";
@@ -47,14 +47,14 @@ export const Navigation = () => {
   return (
     // Reduced motion is handled by the app-wide MotionConfig in <Providers>.
     <>
-      <motion.div
+      <m.div
         initial={{ opacity: 0 }}
         animate={{ opacity: isScrolled ? 1 : 0 }}
         transition={{ duration: 0.5, ease: "easeInOut" }}
         className="pointer-events-none fixed inset-x-0 top-(--ribbon-h) z-40 h-6 bg-gradient-to-b from-background to-transparent"
       />
       <header className="pointer-events-none fixed inset-x-0 top-(--ribbon-h) z-40 flex w-full justify-center px-0 py-3">
-        <motion.nav
+        <m.nav
           layout
           initial={{ width: "800px", backgroundColor: "rgba(0, 0, 0, 0)" }}
           animate={
@@ -118,7 +118,7 @@ export const Navigation = () => {
               <MenuIcon aria-hidden className="size-6" />
             </Button>
           </div>
-        </motion.nav>
+        </m.nav>
       </header>
 
       <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>

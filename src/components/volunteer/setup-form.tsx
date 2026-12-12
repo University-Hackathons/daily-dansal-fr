@@ -217,9 +217,9 @@ export function VolunteerSetupForm({ firstVisit }: { firstVisit: boolean }) {
         aria-labelledby={`${id}-route-title`}
       >
         <div>
-          <h3 id={`${id}-route-title`} className="font-semibold">
+          <h2 id={`${id}-route-title`} className="font-semibold">
             {t("volunteer.setup.route")}
-          </h3>
+          </h2>
           <p className="text-sm text-muted-foreground">
             {t("volunteer.setup.routeHint")}
           </p>
@@ -250,9 +250,9 @@ export function VolunteerSetupForm({ firstVisit }: { firstVisit: boolean }) {
         aria-labelledby={`${id}-free-title`}
       >
         <div>
-          <h3 id={`${id}-free-title`} className="font-semibold">
+          <h2 id={`${id}-free-title`} className="font-semibold">
             {t("volunteer.setup.free")}
-          </h3>
+          </h2>
           <p className="text-sm text-muted-foreground">
             {t("volunteer.setup.freeHint")}
           </p>
@@ -308,9 +308,9 @@ export function VolunteerSetupForm({ firstVisit }: { firstVisit: boolean }) {
         aria-labelledby={`${id}-cap-title`}
       >
         <div className="flex items-baseline justify-between gap-3">
-          <h3 id={`${id}-cap-title`} className="font-semibold">
+          <h2 id={`${id}-cap-title`} className="font-semibold">
             {t("volunteer.setup.cap")}
-          </h3>
+          </h2>
           <span className="text-sm font-medium tabular-nums" aria-hidden>
             {t("volunteer.setup.capValue", { count: values.weeklyCap })}
           </span>
@@ -343,9 +343,9 @@ export function VolunteerSetupForm({ firstVisit }: { firstVisit: boolean }) {
         aria-labelledby={`${id}-quiet-title`}
       >
         <div>
-          <h3 id={`${id}-quiet-title`} className="font-semibold">
+          <h2 id={`${id}-quiet-title`} className="font-semibold">
             {t("volunteer.setup.quiet")}
-          </h3>
+          </h2>
           <p className="text-sm text-muted-foreground">
             {t("volunteer.setup.quietHint")}
           </p>

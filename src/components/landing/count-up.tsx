@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { animate, motion, useInView, useMotionValue, useTransform } from "motion/react";
+import { animate, m, useInView, useMotionValue, useTransform } from "motion/react";
 import { useReducedMotionPreference } from "@/hooks/use-reduced-motion-preference";
 
 export interface CountUpProps {
@@ -33,7 +33,7 @@ export function CountUp({ to, from = 0, duration = 1, className }: CountUpProps)
 
   return (
     <span ref={ref} className={className}>
-      <motion.span aria-hidden>{text}</motion.span>
+      <m.span aria-hidden>{text}</m.span>
       <span className="sr-only">{to.toLocaleString()}</span>
     </span>
   );
