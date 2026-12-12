@@ -43,7 +43,7 @@ export function PointsList() {
   return (
     <>
       <PublicHeader />
-      <main id="main" className="flex flex-1 py-6 lg:py-10">
+      <main id="main" tabIndex={-1} className="flex flex-1 py-6 lg:py-10">
         <PageContainer title={t("publicPoints.title")} description={t("publicPoints.description")}>
           <p className="max-w-prose rounded-xl border border-primary/30 bg-primary/5 p-4 text-base font-medium">
             {t("publicPoints.welcome")}

@@ -59,7 +59,7 @@ export function TopBar({ title, brandHref = "/", contextLabel, actions }: TopBar
           </span>
         </Link>
         {title ? (
-          <h1 className="min-w-0 truncate text-lg font-semibold max-md:hidden">{title}</h1>
+          <h1 className="min-w-0 truncate text-lg font-semibold max-md:sr-only">{title}</h1>
         ) : null}
         <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
           {actions ?? (

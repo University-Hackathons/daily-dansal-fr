@@ -40,7 +40,7 @@ export function DesignSystemView() {
         </nav>
       </header>
 
-      <main className="space-y-16 pt-10">
+      <main id="main" tabIndex={-1} className="space-y-16 pt-10">
         <DocSection
           id="colour"
           title="designSystem.colours.title"

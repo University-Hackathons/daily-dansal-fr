@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useMemo, useState, type ReactNode } from "react";
 import { MessageSquareTextIcon, PackageIcon, TruckIcon, UtensilsIcon } from "lucide-react";
 import { EmptyState } from "@/components/shared/empty-state";
@@ -23,9 +24,11 @@ import { Button } from "@/components/ui/button";
 import { getDemoNow } from "@/lib/store/clock-store";
 import { ArrivalCheck } from "./arrival-check";
 import { CollectRequests } from "./collect-requests";
-import { Confetti } from "./confetti";
 import { allergenLabels, dietLabels } from "./listing-tags";
 import { PrivacyNote } from "./privacy-note";
+
+// Loaded on first use: most visits never accept food.
+const Confetti = dynamic(() => import("./confetti").then((m) => m.Confetti), { ssr: false });
 
 const POINT_ID = DEMO_PERSONAS.host;
 const firstName = (name?: string) => name?.split(" ")[0] ?? "";

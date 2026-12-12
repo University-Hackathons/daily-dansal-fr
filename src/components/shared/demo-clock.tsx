@@ -60,6 +60,11 @@ export function DemoClock({ className }: { className?: string }) {
         className,
       )}
     >
+      {/* Play/pause is announced; jumps are announced by their toast. The minute
+          ticking is not, so screen readers aren't interrupted every minute. */}
+      <span className="sr-only" aria-live="polite">
+        {running ? t("demoClock.running") : t("demoClock.paused")}
+      </span>
       {collapsed ? (
         <Button
           variant="outline"

@@ -7,7 +7,7 @@ import { useT } from "@/lib/i18n/use-t";
 import { DASHBOARD_BY_ROLE, ROLE_LABELS, ROLES } from "@/lib/navigation";
 
 const linkClass =
-  "inline-flex min-h-11 w-fit items-center text-sm text-muted-foreground underline underline-offset-4 transition-colors hover:text-primary";
+  "inline-flex min-h-11 min-w-11 w-fit items-center text-sm text-muted-foreground underline underline-offset-4 transition-colors hover:text-primary";
 
 export const Footer = () => {
   const t = useT();

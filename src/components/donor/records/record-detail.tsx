@@ -76,7 +76,7 @@ export function RecordDetail({ id }: { id: string }) {
         <header className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex flex-col gap-1">
             <p className="text-sm font-medium text-muted-foreground">{t("donor.records.title")}</p>
-            <h2 className="text-2xl font-semibold tracking-tight">{listingName(listing, t)}</h2>
+            <h1 className="text-2xl font-semibold tracking-tight">{listingName(listing, t)}</h1>
             <p className="text-muted-foreground">
               {t("donor.records.detailMeta", {
                 donor: donor?.name ?? "",

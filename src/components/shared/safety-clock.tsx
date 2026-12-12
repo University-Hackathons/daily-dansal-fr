@@ -54,6 +54,8 @@ export interface SafetyClockProps {
   now?: Date;
   /** sm: compact, for cards and previews. lg: detail pages. */
   size?: "sm" | "lg";
+  /** Heading level for the "Safety Clock" label, to keep the page outline in order. */
+  headingLevel?: "h2" | "h3";
   /** Heading text; defaults to "Safety Clock". */
   title?: string;
   className?: string;
@@ -71,6 +73,7 @@ export function SafetyClock({
   now,
   size = "lg",
   title,
+  headingLevel: Heading = "h3",
   className,
 }: SafetyClockProps) {
   const t = useT();
@@ -183,14 +186,14 @@ export function SafetyClock({
           )}
         >
           <div className="flex flex-wrap items-center gap-2">
-            <h3
+            <Heading
               className={cn(
                 "font-medium text-muted-foreground",
                 large ? "text-sm" : "text-xs",
               )}
             >
               {heading}
-            </h3>
+            </Heading>
             <span
               className={cn(
                 "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium",

@@ -11,7 +11,7 @@ export default function LandingPage() {
     <div className="flex min-h-full flex-1 flex-col">
       <Navigation />
 
-      <main id="main" className="flex grow flex-col gap-12 pb-16 lg:gap-16">
+      <main id="main" tabIndex={-1} className="flex grow flex-col gap-12 pb-16 lg:gap-16">
         <Hero />
 
         <section

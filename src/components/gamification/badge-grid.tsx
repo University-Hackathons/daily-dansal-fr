@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { AwardIcon, LockIcon, ShieldCheckIcon, SnowflakeIcon, TimerIcon, type LucideIcon } from "lucide-react";
 import { toast } from "sonner";
 import { Progress } from "@/components/ui/progress";
@@ -70,7 +70,7 @@ export function BadgeGrid({ personId, role }: { personId: string; role: "donor" 
           const pop = fresh.includes(badge.id) && !reduce;
           return (
             <li key={badge.id}>
-              <motion.div
+              <m.div
                 initial={pop ? { scale: 0.85, opacity: 0.6 } : false}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ type: "spring", stiffness: 260, damping: 14 }}
@@ -113,7 +113,7 @@ export function BadgeGrid({ personId, role }: { personId: string; role: "donor" 
                     </>
                   )}
                 </div>
-              </motion.div>
+              </m.div>
             </li>
           );
         })}

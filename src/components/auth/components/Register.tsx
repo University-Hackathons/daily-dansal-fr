@@ -71,7 +71,9 @@ export function Register({ onSwitchToLogin }: RegisterProps) {
   return (
     <Card className="w-full">
       <CardHeader className="gap-1">
-        <CardTitle className="text-2xl font-bold sm:text-3xl">{t("auth.register.title")}</CardTitle>
+        <CardTitle className="text-2xl font-bold sm:text-3xl">
+          <h1>{t("auth.register.title")}</h1>
+        </CardTitle>
         <CardDescription>{t("auth.register.description")}</CardDescription>
       </CardHeader>
       <CardContent>

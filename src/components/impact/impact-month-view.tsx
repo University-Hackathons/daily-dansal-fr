@@ -122,7 +122,7 @@ export function ImpactMonthView() {
             ) : (
               <>
                 <MealsWeekChart rows={rows} seriesLabel={seriesLabel} />
-                <div className="sr-only">{table}</div>
+                <div className="sr-only [&_[data-slot=table-container]]:overflow-visible">{table}</div>
               </>
             )}
           </CardContent>
@@ -172,7 +172,7 @@ export function ImpactMonthView() {
                 }}
               />
             </div>
-            <Link href="/community#zero-waste-wall" className="self-start text-sm font-medium underline underline-offset-4">
+            <Link href="/community#zero-waste-wall" className="inline-flex min-h-11 items-center self-start text-sm font-medium underline underline-offset-4">
               {t("impact.wall.see")}
             </Link>
           </CardContent>

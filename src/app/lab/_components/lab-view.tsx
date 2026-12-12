@@ -218,7 +218,7 @@ export function LabView() {
     <>
       <header className="border-b border-border">
         <div className="mx-auto flex h-14 w-full max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
-          <Link href="/" className={cn(buttonVariants({ variant: "ghost" }), "-ml-2 gap-2 px-2")}>
+          <Link href="/" className={cn(buttonVariants({ variant: "ghost" }), "-ml-2 min-w-11 gap-2 px-2")}>
             <ArrowLeftIcon aria-hidden />
             <span className="max-sm:sr-only">{t("lab.backHome")}</span>
           </Link>
@@ -229,7 +229,7 @@ export function LabView() {
         </div>
       </header>
 
-      <main id="main" className="flex flex-1 py-8 lg:py-10">
+      <main id="main" tabIndex={-1} className="flex flex-1 py-8 lg:py-10">
         <PageContainer width="wide" title={t("lab.title")} description={t("lab.intro")}>
           <Alert>
             <InfoIcon aria-hidden />
@@ -253,7 +253,7 @@ export function LabView() {
                     onValueChange={(v) => v && selectListing(v)}
                     items={SAMPLE_LISTINGS.map((l) => ({ value: l.id, label: t(l.title) }))}
                   >
-                    <SelectTrigger aria-labelledby={ids.listing} className="w-full">
+                    <SelectTrigger aria-labelledby={ids.listing} className="h-11 w-full">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent alignItemWithTrigger={false}>

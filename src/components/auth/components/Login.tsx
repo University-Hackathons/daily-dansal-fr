@@ -47,7 +47,9 @@ export function Login({ onSwitchToSignup }: LoginProps) {
   return (
     <Card className="w-full">
       <CardHeader className="gap-1">
-        <CardTitle className="text-2xl font-bold sm:text-3xl">{t("auth.login.title")}</CardTitle>
+        <CardTitle className="text-2xl font-bold sm:text-3xl">
+          <h1>{t("auth.login.title")}</h1>
+        </CardTitle>
         <CardDescription>{t("auth.login.description")}</CardDescription>
       </CardHeader>
       <CardContent>

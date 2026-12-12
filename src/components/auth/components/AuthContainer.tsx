@@ -42,7 +42,7 @@ export function AuthContainer({ initialMode }: { initialMode: AuthMode }) {
 
   return (
     <div className="relative flex min-h-[calc(100svh-var(--ribbon-h))] w-full flex-col bg-background text-foreground lg:flex-row">
-      <div className="absolute inset-x-0 top-0 z-30 flex items-center justify-between gap-2 px-4 py-3 sm:px-6">
+      <header className="absolute inset-x-0 top-0 z-30 flex items-center justify-between gap-2 px-4 py-3 sm:px-6">
         <Link
           href="/"
           className={cn(buttonVariants({ variant: "ghost" }), "-ml-2 gap-2 px-2")}
@@ -55,11 +55,12 @@ export function AuthContainer({ initialMode }: { initialMode: AuthMode }) {
           <LanguageSwitcher />
           <ThemeToggle />
         </div>
-      </div>
+      </header>
 
       {/* Form column */}
       <main
         id="main"
+        tabIndex={-1}
         className={cn(
           "z-10 flex w-full flex-1 justify-center bg-background px-4 pt-20 pb-10 transition-transform duration-700 ease-in-out motion-reduce:transition-none sm:px-6 lg:w-1/2 lg:px-12 lg:pt-24",
           isSignup ? "lg:translate-x-full" : "lg:translate-x-0",

@@ -62,7 +62,7 @@ export function CommunityView() {
   return (
     <>
       <PublicHeader />
-      <main id="main" className="flex flex-1 py-6 lg:py-10">
+      <main id="main" tabIndex={-1} className="flex flex-1 py-6 lg:py-10">
         <PageContainer title={t("community.title")} description={t("community.description")}>
           <div className="grid items-start gap-6 lg:grid-cols-2">
             <Card>

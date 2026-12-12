@@ -147,18 +147,17 @@ export function RoleSwitcher({ role }: { role: Role }) {
         <DropdownMenu>
           <DropdownMenuTrigger
             render={
-              <SidebarMenuButton
-                size="lg"
-                aria-label={`${t("workspace.switchRole")}: ${name}, ${roleLabel}`}
-              />
+              <SidebarMenuButton size="lg" />
             }
           >
-            <Avatar>
+            <Avatar aria-hidden>
               <AvatarFallback className="bg-primary/15 font-semibold text-foreground">
                 {initials(name)}
               </AvatarFallback>
             </Avatar>
             <div className="grid flex-1 text-left text-sm leading-tight">
+              {/* Visible text stays inside the accessible name (WCAG 2.5.3). */}
+              <span className="sr-only">{t("workspace.switchRole")}: </span>
               <span className="truncate font-medium">{name}</span>
               <span className="truncate text-xs text-muted-foreground">{roleLabel}</span>
             </div>

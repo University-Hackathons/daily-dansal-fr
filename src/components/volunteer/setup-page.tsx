@@ -19,11 +19,11 @@ export function VolunteerSetupPage() {
     <PageContainer width="narrow">
       <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
         <header className="flex flex-col gap-1">
-          <h2 className="text-2xl font-semibold tracking-tight">
+          <h1 className="text-2xl font-semibold tracking-tight">
             {firstVisit
               ? t("volunteer.setup.welcomeTitle")
               : t("volunteer.setup.title")}
-          </h2>
+          </h1>
           <p className="max-w-prose text-muted-foreground">
             {t("volunteer.setup.description")}
           </p>

@@ -101,7 +101,7 @@ export function ResultsView() {
   return (
     <>
       <PublicHeader />
-      <main id="main" className="flex flex-1 flex-col py-6 lg:py-10">
+      <main id="main" tabIndex={-1} className="flex flex-1 flex-col py-6 lg:py-10">
         <PageContainer
           width="wide"
           title={t("usability.results.title")}
@@ -183,7 +183,7 @@ export function ResultsView() {
                           </p>
                           <p>
                             {t("usability.results.cols.ease")}:{" "}
-                            {s.feedback?.ease ?? "–"} · SUS: {sum.sus ?? "–"} ·{" "}
+                            {s.feedback?.ease ?? "–"} · {t("usability.results.cols.sus")}: {sum.sus ?? "–"} ·{" "}
                             {status(s)}
                           </p>
                           <TaskChips session={s} t={t} />
@@ -223,7 +223,7 @@ export function ResultsView() {
                       <TableHead className="text-end">
                         {t("usability.results.cols.ease")}
                       </TableHead>
-                      <TableHead className="text-end">SUS</TableHead>
+                      <TableHead className="text-end">{t("usability.results.cols.sus")}</TableHead>
                       <TableHead>
                         {t("usability.results.cols.status")}
                       </TableHead>

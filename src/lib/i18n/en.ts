@@ -73,6 +73,7 @@ export const en = {
         auto: "✓",
       },
       cols: {
+        sus: "SUS",
         status: "Status",
         ease: "Ease",
         stuck: "Stuck",
@@ -2137,6 +2138,8 @@ export const en = {
       tamilSample: "பாதுகாப்பான உணவு, தன்சல் மையத்திற்கு",
     },
     buttons: {
+      iconLast: "label + icon",
+      iconFirst: "icon + label",
       title: "Buttons",
       description:
         "Every size is at least 44px tall. Press Tab to move through them and see the focus ring.",
