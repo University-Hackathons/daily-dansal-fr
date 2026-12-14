@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Noto_Sans_Sinhala, Noto_Sans_Tamil } from "next/font/google";
 import Script from "next/script";
-import { PrototypeRibbon } from "@/components/shared/prototype-ribbon";
 import { Providers } from "@/components/shared/providers";
 import { SkipLink } from "@/components/shared/skip-link";
 import { Toaster } from "@/components/ui/sonner";
@@ -68,7 +67,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </Script>
         <Providers>
           <SkipLink />
-          <PrototypeRibbon />
           {children}
           {/* Top centre: the bottom belongs to the bottom nav and the demo clock. */}
           <Toaster position="top-center" />

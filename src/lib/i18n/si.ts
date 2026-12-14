@@ -618,9 +618,6 @@ export const si: PartialDictionary = {
       history: "ඉතිහාසය", // TODO verify
     },
   },
-  ribbon: {
-    label: "මූලාකෘතිය · කෘත්‍රිම දත්ත · AI අනුකරණය", // TODO verify
-  },
   simulated: {
     label: "AI · අනුකරණය", // TODO verify
     tooltip:
@@ -2181,6 +2178,7 @@ export const si: PartialDictionary = {
       recipientLink: "SMS එන ලිපි බලන්න", // TODO verify
     },
     footer: {
+      disclosure: "කෘත්‍රිම දත්ත සහිත මූලාකෘතියකි. AI විශේෂාංග නීති මගින් අනුකරණය කෙරේ.", // TODO verify
       copyright: "© 2026 Team Blind Bandits · NEXUS 2026 මූලාකෘතිය · සියලු දත්ත කෘත්‍රිමයි", // TODO verify
       platform: "වේදිකාව", // TODO verify
       workspaces: "වැඩබිම්", // TODO verify

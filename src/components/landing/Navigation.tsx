@@ -51,9 +51,9 @@ export const Navigation = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: isScrolled ? 1 : 0 }}
         transition={{ duration: 0.5, ease: "easeInOut" }}
-        className="pointer-events-none fixed inset-x-0 top-(--ribbon-h) z-40 h-6 bg-gradient-to-b from-background to-transparent"
+        className="pointer-events-none fixed inset-x-0 top-(--offline-offset) z-40 h-6 bg-gradient-to-b from-background to-transparent"
       />
-      <header className="pointer-events-none fixed inset-x-0 top-(--ribbon-h) z-40 flex w-full justify-center px-0 py-3">
+      <header className="pointer-events-none fixed inset-x-0 top-(--offline-offset) z-40 flex w-full justify-center px-0 py-3">
         <m.nav
           layout
           initial={{ width: "800px", backgroundColor: "rgba(0, 0, 0, 0)" }}

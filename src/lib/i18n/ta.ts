@@ -618,9 +618,6 @@ export const ta: PartialDictionary = {
       history: "வரலாறு", // TODO verify
     },
   },
-  ribbon: {
-    label: "முன்மாதிரி · செயற்கை தரவு · AI உருவகப்படுத்தப்பட்டது", // TODO verify
-  },
   simulated: {
     label: "AI · உருவகப்படுத்தப்பட்டது", // TODO verify
     tooltip:
@@ -2181,6 +2178,7 @@ export const ta: PartialDictionary = {
       recipientLink: "SMS உள்பெட்டியைப் பார்", // TODO verify
     },
     footer: {
+      disclosure: "செயற்கை தரவுகளுடன் கூடிய முன்மாதிரி. AI அம்சங்கள் விதிகளால் உருவகப்படுத்தப்படுகின்றன.", // TODO verify
       copyright: "© 2026 Team Blind Bandits · NEXUS 2026 முன்மாதிரி · அனைத்து தரவும் செயற்கையானவை", // TODO verify
       platform: "தளம்", // TODO verify
       workspaces: "பணியிடங்கள்", // TODO verify

@@ -41,7 +41,7 @@ export function AuthContainer({ initialMode }: { initialMode: AuthMode }) {
   };
 
   return (
-    <div className="relative flex min-h-[calc(100svh-var(--ribbon-h))] w-full flex-col bg-background text-foreground lg:flex-row">
+    <div className="relative flex min-h-[calc(100svh-var(--offline-offset))] w-full flex-col bg-background text-foreground lg:flex-row">
       <header className="absolute inset-x-0 top-0 z-30 flex items-center justify-between gap-2 px-4 py-3 sm:px-6">
         <Link
           href="/"
@@ -80,7 +80,7 @@ export function AuthContainer({ initialMode }: { initialMode: AuthMode }) {
       <aside
         aria-labelledby="auth-panel-title"
         className={cn(
-          "sticky top-(--ribbon-h) z-20 hidden h-[calc(100svh-var(--ribbon-h))] w-1/2 flex-col items-center justify-center overflow-clip border-border bg-muted transition-transform duration-700 ease-in-out motion-reduce:transition-none lg:flex",
+          "sticky top-(--offline-offset) z-20 hidden h-[calc(100svh-var(--offline-offset))] w-1/2 flex-col items-center justify-center overflow-clip border-border bg-muted transition-transform duration-700 ease-in-out motion-reduce:transition-none lg:flex",
           isSignup ? "-translate-x-full border-r" : "translate-x-0 border-l",
         )}
       >

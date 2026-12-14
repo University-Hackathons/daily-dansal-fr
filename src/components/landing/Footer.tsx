@@ -70,6 +70,9 @@ export const Footer = () => {
             </Link>
           </nav>
         </div>
+        <p className="mt-8 border-t border-border pt-6 text-sm text-muted-foreground">
+          {t("landing.footer.disclosure")}
+        </p>
       </div>
     </footer>
   );

@@ -240,7 +240,7 @@ export function LabView() {
 
           <div className="grid items-start gap-6 lg:grid-cols-[18rem_minmax(0,1fr)] xl:grid-cols-[20rem_minmax(0,1fr)]">
             {/* Controls */}
-            <Card className="lg:sticky lg:top-[calc(var(--ribbon-h)+1rem)]">
+            <Card className="lg:sticky lg:top-[calc(var(--offline-offset)+1rem)]">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-lg">
                   <FlaskConicalIcon aria-hidden className="size-5 text-primary" />

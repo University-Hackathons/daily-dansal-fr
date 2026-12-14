@@ -25,14 +25,13 @@ Regenerate this file after changes by searching for `TODO verify` in the diction
 - [host](#host) (93)
 - [impact](#impact) (72)
 - [lab](#lab) (65)
-- [landing](#landing) (63)
+- [landing](#landing) (64)
 - [map](#map) (6)
 - [network](#network) (17)
 - [notifications](#notifications) (6)
 - [offline](#offline) (1)
 - [publicPoints](#publicpoints) (24)
 - [rescue](#rescue) (66)
-- [ribbon](#ribbon) (1)
 - [roles](#roles) (6)
 - [safetyClock](#safetyclock) (10)
 - [settings](#settings) (38)
@@ -1096,6 +1095,7 @@ Regenerate this file after changes by searching for `TODO verify` in the diction
 
 | Key | English | Sinhala (si) | Tamil (ta) |
 | --- | --- | --- | --- |
+| `landing.footer.disclosure` | Prototype with synthetic data. AI features are simulated with rules. | කෘත්‍රිම දත්ත සහිත මූලාකෘතියකි. AI විශේෂාංග නීති මගින් අනුකරණය කෙරේ. | செயற்கை தரவுகளுடன் கூடிய முன்மாதிரி. AI அம்சங்கள் விதிகளால் உருவகப்படுத்தப்படுகின்றன. |
 | `landing.footer.copyright` | © 2026 Team Blind Bandits · NEXUS 2026 prototype · all data synthetic | © 2026 Team Blind Bandits · NEXUS 2026 මූලාකෘතිය · සියලු දත්ත කෘත්‍රිමයි | © 2026 Team Blind Bandits · NEXUS 2026 முன்மாதிரி · அனைத்து தரவும் செயற்கையானவை |
 | `landing.footer.platform` | Platform | වේදිකාව | தளம் |
 | `landing.footer.points` | Dansal Points tonight | අද රෑ දන්සල් ස්ථාන | இன்றிரவு தன்சல் மையங்கள் |
@@ -1310,11 +1310,6 @@ Regenerate this file after changes by searching for `TODO verify` in the diction
 | `rescue.sms.mealsReady` | Daily Dansal: {meals} meals ready now at {point}. Open to all until {until}. | Daily Dansal: {point} හි දැන් ආහාර වේල් {meals}ක් සූදානම්. {until} දක්වා සැමට විවෘතයි. | Daily Dansal: {point} இல் இப்போது {meals} உணவுகள் தயார். {until} வரை அனைவருக்கும் திறந்திருக்கும். |
 | `rescue.sms.openTonight` | Daily Dansal: {point} is open tonight until {until}. Free food for anyone. | Daily Dansal: {point} අද රාත්‍රී {until} දක්වා විවෘතයි. ඕනෑම අයෙකුට නොමිලේ ආහාර. | Daily Dansal: {point} இன்றிரவு {until} வரை திறந்திருக்கும். எவருக்கும் இலவச உணவு. |
 
-## ribbon
-
-| Key | English | Sinhala (si) | Tamil (ta) |
-| --- | --- | --- | --- |
-| `ribbon.label` | Prototype · synthetic data · AI simulated | මූලාකෘතිය · කෘත්‍රිම දත්ත · AI අනුකරණය | முன்மாதிரி · செயற்கை தரவு · AI உருவகப்படுத்தப்பட்டது |
 
 ## roles
 

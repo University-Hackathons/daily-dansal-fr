@@ -22,7 +22,7 @@ export interface TopBarProps {
 }
 
 /**
- * Sticky top bar inside AppShell, below the prototype ribbon.
+ * Sticky top bar inside AppShell, below the offline banner when it shows.
  * Tablet/desktop: sidebar toggle + page title. Mobile: brand (+ context,
  * e.g. the role) + controls.
  */
@@ -33,7 +33,7 @@ export function TopBar({ title, brandHref = "/", contextLabel, actions }: TopBar
   return (
     <header
       data-slot="top-bar"
-      className="sticky top-(--ribbon-h) z-20 flex h-14 shrink-0 items-center border-b border-sidebar-border bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/80 md:h-16"
+      className="sticky top-(--offline-offset) z-20 flex h-14 shrink-0 items-center border-b border-sidebar-border bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/80 md:h-16"
     >
       <div className="flex w-full min-w-0 items-center gap-2 px-4 lg:px-6">
         <Button

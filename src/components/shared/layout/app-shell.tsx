@@ -61,7 +61,7 @@ export function AppShell({
     <SidebarProvider
       open={isTablet ? tabletOpen : desktopOpen}
       onOpenChange={isTablet ? setTabletOpen : setDesktopOpen}
-      className="min-h-[calc(100svh-var(--ribbon-h))] [--bottom-nav-offset:calc(4rem+1px+env(safe-area-inset-bottom))] md:[--bottom-nav-offset:0px]"
+      className="min-h-[calc(100svh-var(--offline-offset))] [--bottom-nav-offset:calc(4rem+1px+env(safe-area-inset-bottom))] md:[--bottom-nav-offset:0px]"
     >
       <AppSidebar groups={navGroups} brandHref={brandHref} footer={sidebarFooter} />
       <SidebarInset>

@@ -420,9 +420,6 @@ export const en = {
       history: "History",
     },
   },
-  ribbon: {
-    label: "Prototype · synthetic data · AI simulated",
-  },
   simulated: {
     label: "AI · simulated",
     tooltip:
@@ -1716,6 +1713,7 @@ export const en = {
       recipientLink: "See the SMS inbox",
     },
     footer: {
+      disclosure: "Prototype with synthetic data. AI features are simulated with rules.",
       copyright: "© 2026 Team Blind Bandits · NEXUS 2026 prototype · all data synthetic",
       platform: "Platform",
       workspaces: "Workspaces",

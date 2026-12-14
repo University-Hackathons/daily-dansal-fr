@@ -25,8 +25,9 @@ simulate a phone screen. Every page must work and look intentional from 360 px t
    validate with zod in the browser, then `useSession` (`lib/store/session.ts`) keeps name, phone and
    role on the device. Passwords are never stored or sent. Workspaces are **never gated** behind
    sign-in, and "Quick demo access" buttons open each role directly. Recipients never get an account.
-2. **Synthetic data only.** Every person, business, phone number and address is fictional. Keep the slim
-   "Prototype · synthetic data · AI simulated" bar visible on every page.
+2. **Synthetic data only.** Every person, business, phone number and address is fictional. The disclosure
+   lives in the landing page footer ("Prototype with synthetic data. AI features are simulated with rules."),
+   the `SimulatedBadge` chips next to every AI output, the README and the report. There is no global bar.
 3. **AI is simulated with clear, deterministic rules** in `src/lib/engine/*` (pure TypeScript
    functions, unit-tested). Every AI output shown in the UI has a "Why?" explanation and a "Simulated" label.
 4. **Food safety is decided by rules, never by AI or points.** The Safety Clock is

@@ -24,15 +24,12 @@ interface Box {
 const PAD = 6;
 const CARD_W = 352;
 
-/** Top of the usable viewport: under the prototype ribbon (and offline banner). */
-function ribbonHeight() {
-  const ribbon = document.querySelector<HTMLElement>(
-    "[data-slot=prototype-ribbon]",
-  );
+/** Top of the usable viewport: under the offline banner, if it shows. */
+function offlineBannerHeight() {
   const banner = document.querySelector<HTMLElement>(
     "[data-slot=offline-banner]",
   );
-  return (ribbon?.offsetHeight ?? 0) + (banner?.offsetHeight ?? 0);
+  return banner?.offsetHeight ?? 0;
 }
 
 /**
@@ -100,7 +97,7 @@ export function CoachMarks() {
         } else {
           // Phones: the element goes to the top (under the sticky top bar), the card sits below it.
           const bar = document.querySelector<HTMLElement>("[data-slot=top-bar]")?.offsetHeight ?? 0;
-          const top = window.scrollY + el.getBoundingClientRect().top - ribbonHeight() - bar - 12;
+          const top = window.scrollY + el.getBoundingClientRect().top - offlineBannerHeight() - bar - 12;
           window.scrollTo({ top: Math.max(0, top), behavior });
         }
       }
@@ -154,7 +151,7 @@ export function CoachMarks() {
     const vp = {
       width: window.innerWidth,
       height: window.innerHeight,
-      top: ribbonHeight(),
+      top: offlineBannerHeight(),
     };
     const target = box
       ? { top: box.top, bottom: box.top + box.height, left: box.left, right: box.left + box.width }
@@ -166,7 +163,7 @@ export function CoachMarks() {
     // element was scrolled to the top of the screen. With no element, centred.
     style = box
       ? { bottom: "calc(var(--shell-nav-h) + 0.75rem)", left: 12, right: 12 }
-      : { top: Math.max(ribbonHeight() + 12, (window.innerHeight - cardH) / 2), left: 12, right: 12 };
+      : { top: Math.max(offlineBannerHeight() + 12, (window.innerHeight - cardH) / 2), left: 12, right: 12 };
   }
 
   return (

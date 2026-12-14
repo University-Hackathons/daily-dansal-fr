@@ -83,8 +83,8 @@ The same scenarios can be picked when starting a usability session at `/test`.
 
 ## Synthetic data and simulated AI
 
-- **All data is synthetic.** Every person, business, phone number and address is fictional. A
-  "Prototype · synthetic data · AI simulated" bar stays visible on every page.
+- **All data is synthetic.** Every person, business, phone number and address is fictional. The landing page footer
+  says so, and every AI output carries a **Simulated** chip.
 - **There is no backend.** There's no database, no real authentication, no API keys and no external AI calls. Demo data
   lives in the browser (`localStorage`). The demo sign-in only keeps a name, phone and role on the device, and
   passwords are never stored or sent.
