@@ -9,7 +9,7 @@ recipients only need a basic phone.
 
 This repository is a **frontend-only, high-fidelity, responsive working prototype**.
 
-**Live demo:** <VERCEL_URL>
+**Live demo:** https://daily-dansal.vercel.app/
 
 > **No login needed. It works on a phone, tablet or laptop.** Open the link and press **Start guided demo**, or pick a
 > role. "Quick demo access" opens each role directly. Nothing needs installing (you can add it to your home screen if you

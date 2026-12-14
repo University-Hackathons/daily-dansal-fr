@@ -78,7 +78,7 @@ export function BottomNav({ items }: BottomNavProps) {
                 <TabIcon active={active}>
                   <item.icon className="size-5" strokeWidth={active ? 2.4 : 2} aria-hidden />
                 </TabIcon>
-                <span className="max-w-full truncate">{t(item.label)}</span>
+                <span className="line-clamp-2 max-w-full text-center leading-tight wrap-break-word">{t(item.label)}</span>
               </Link>
             </li>
           );
@@ -94,7 +94,7 @@ export function BottomNav({ items }: BottomNavProps) {
             <TabIcon active={false}>
               <EllipsisIcon className="size-5" aria-hidden />
             </TabIcon>
-            <span className="max-w-full truncate">{t("common.more")}</span>
+            <span className="line-clamp-2 max-w-full text-center leading-tight wrap-break-word">{t("common.more")}</span>
           </button>
         </li>
       </ul>

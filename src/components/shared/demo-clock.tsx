@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { useShallow } from "zustand/react/shallow";
 import { Button } from "@/components/ui/button";
 import { useDemoNow } from "@/hooks/use-demo-now";
+import { useTextEntryFocus } from "@/hooks/use-text-entry-focus";
 import { formatSlTime } from "@/lib/engine/time";
 import { useLanguage } from "@/lib/i18n/language-provider";
 import type { Locale } from "@/lib/i18n/types";
@@ -25,7 +26,8 @@ function formatDay(date: Date, language: Locale) {
 /**
  * Floating demo-clock control, shown in every role. Bottom-right on
  * tablet/desktop; on phones it sits above the bottom navigation
- * (--bottom-nav-offset) so it never covers it. Folds down to a small pill.
+ * (--bottom-nav-offset) so it never covers it, and steps aside while a text
+ * field has focus. Folds down to a small pill.
  */
 export function DemoClock({ className }: { className?: string }) {
   const { t, language } = useLanguage();
@@ -41,6 +43,7 @@ export function DemoClock({ className }: { className?: string }) {
       setCollapsed: s.setCollapsed,
     })),
   );
+  const typing = useTextEntryFocus();
   const time = formatSlTime(now);
 
   const jumpBy = (minutes: number) => {
@@ -57,6 +60,7 @@ export function DemoClock({ className }: { className?: string }) {
       data-slot="demo-clock"
       className={cn(
         "fixed right-3 bottom-[calc(var(--bottom-nav-offset,0px)+var(--sticky-action-h,0px)+var(--task-panel-h,0px)+0.75rem)] z-30 print:hidden md:right-4 md:bottom-[calc(var(--task-panel-h,0px)+1rem)]",
+        typing && "max-md:hidden",
         className,
       )}
     >

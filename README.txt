@@ -6,7 +6,7 @@ cooked food within its 2-hour safety window. Volunteers already travelling that
 way carry it to open-to-all community hubs ("Dansal Points"), where anyone can
 receive a meal with dignity, with no account needed.
 
-LIVE PROTOTYPE:  <VERCEL_URL>
+LIVE PROTOTYPE:  https://daily-dansal.vercel.app/
 
 No login needed. It works on a phone, tablet or laptop. Nothing to install.
 

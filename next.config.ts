@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // The dev-mode "N" badge sits over the sidebar footer and bottom nav in
+  // local screenshots; production builds never show it.
+  devIndicators: false,
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
